@@ -1,0 +1,3775 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LEMMON - Line Stop Machine Monitoring</title> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="author" content="">
+
+        <script type="text/javascript" src="js/jquery-latest.js"></script>
+        <script type="text/javascript" src="js/bootstrap.js"></script>
+        <script type="text/javascript" src="js/ism-2.2.min.js"></script>
+
+        <link href="css/table/bootstrap.css" type="text/css" rel="stylesheet">
+        <link href="css/table/main.css" rel="stylesheet" type="text/css" >
+
+        <link rel="shortcut icon" type="image/png" href="img/icon-lemmon.png"/>
+    </head>
+    <body class="body-layout">
+
+            <script src="/socket.io/socket.io.js"></script>
+            <script src="https://code.jquery.com/jquery-1.11.1.js"></script>
+
+            <script>
+                $(function () {
+                    
+                    var socket_ascc01 = io.connect('http://172.16.37.112:8080');
+                    var socket_ascc02 = io.connect('http://172.16.37.101:8080');
+                    var socket_ascc03 = io.connect('http://172.16.37.103:8080');
+                    var socket_ascc04 = io.connect('http://172.16.37.102:8080');
+                    var socket_ascc05 = io.connect('http://172.16.37.102:8081');
+                    var socket_ascd01 = io.connect('http://172.16.37.105:8080');
+                    var socket_ascd02 = io.connect('http://172.16.37.131:8080');
+                    var socket_ascd03 = io.connect('http://172.16.37.104:8080');
+                    var socket_asim01 = io.connect('http://172.16.38.52:8080');
+                    var socket_asim02 = io.connect('http://172.16.38.53:8080');
+                    var socket_asim03 = io.connect('http://172.16.38.54:8080');
+                    var socket_asim04 = io.connect('http://172.16.38.55:8080');
+                    var socket_asrh01 = io.connect('http://172.16.38.79:8080');
+                    var socket_ashl01 = io.connect('http://172.16.38.80:8080');
+                    var socket_ashl02 = io.connect('http://172.16.38.81:8080');
+                    var socket_asca01 = io.connect('http://172.16.38.82:8080');
+                    var socket_asca02 = io.connect('http://172.16.38.83:8080');
+                    var socket_asdh01 = io.connect('http://172.16.38.84:8080');
+                    var socket_asdh02 = io.connect('http://172.16.38.85:8080');
+                    var socket_asch01 = io.connect('http://172.16.38.86:8080');
+
+                    var socket_asdl03 = io.connect('http://172.16.38.59:8080');
+                    var socket_asdl04 = io.connect('http://172.16.38.60:8080');
+                    var socket_asdl05 = io.connect('http://172.16.38.56:8080');
+                    var socket_asdl07 = io.connect('http://172.16.38.57:8080');
+                    var socket_asdl08 = io.connect('http://172.16.38.58:8080');
+                    var socket_asdl09 = io.connect('http://172.16.38.61:8080');
+                    var socket_asdl10 = io.connect('http://172.16.38.62:8080');
+                    var socket_asdl12 = io.connect('http://172.16.38.87:8080');
+                    var socket_asdl13 = io.connect('http://172.16.38.87:8082');
+
+                    var socket_asdf01 = io.connect('http://172.16.37.121:8080');
+                    var socket_asdf02 = io.connect('http://172.16.37.120:8080');
+                    var socket_asdf03 = io.connect('http://172.16.37.122:8080');
+                    var socket_asdf04 = io.connect('http://172.16.37.123:8080');
+                    var socket_asdf05 = io.connect('http://172.16.37.124:8080');
+                    var socket_asdf06 = io.connect('http://172.16.37.125:8080');
+                    var socket_asdf07 = io.connect('http://172.16.37.207:8080');
+                    var socket_asdf08 = io.connect('http://172.16.37.156:8080');
+                    var socket_asdf09 = io.connect('http://172.16.37.157:8080');
+                    var socket_asdf10 = io.connect('http://172.16.37.158:8080');
+
+                    var socket_rfdf01 = io.connect('http://172.16.38.84:8081');
+                    var socket_rfdf02 = io.connect('http://172.16.38.85:8081');
+                    var socket_rfdf03 = io.connect('http://172.16.38.80:8081');
+                    var socket_rfdf04 = io.connect('http://172.16.38.81:8081');
+                    var socket_rfdf05 = io.connect('http://172.16.38.79:8081');
+
+                    var socket_wedf01 = io.connect('http://172.16.38.84:8082');
+                    var socket_wedf04 = io.connect('http://172.16.38.85:8082');
+                    var socket_wedf08 = io.connect('http://172.16.38.80:8082');
+                    var socket_wedf10 = io.connect('http://172.16.38.81:8082');
+                    var socket_wedf15 = io.connect('http://172.16.38.79:8082');
+
+                    var socket_pr002c = io.connect('http://172.16.37.233:8080');
+                    var socket_pr002b = io.connect('http://172.16.37.234:8080');
+                    var socket_pr006q = io.connect('http://172.16.37.237:8080');
+                    var socket_pr007c = io.connect('http://172.16.37.238:8080');
+                    var socket_pr008b = io.connect('http://172.16.37.239:8080');
+                    var socket_pr009b = io.connect('http://172.16.37.240:8080');
+
+                    var socket_pc001a = io.connect('http://172.16.38.52:8081');
+                    var socket_pc001b = io.connect('http://172.16.38.53:8081');
+                    var socket_pc001c = io.connect('http://172.16.38.54:8081');
+                    var socket_pc001d = io.connect('http://172.16.38.55:8081');
+
+                    var socket_pc002p = io.connect('http://172.16.37.103:8081');
+                    var socket_pc002q = io.connect('http://172.16.38.82:8081');
+                    var socket_pc002a = io.connect('http://172.16.37.105:8081');
+                    var socket_pc002f = io.connect('http://172.16.37.131:8081');
+                    var socket_pc002l = io.connect('http://172.16.37.104:8081');
+                    var socket_pc002m = io.connect('http://172.16.37.112:8081');
+                    var socket_pc002o = io.connect('http://172.16.37.101:8081');
+                    var socket_pc002r = io.connect('http://172.16.38.83:8081');
+                    
+                    var socket_pr003a = io.connect('http://172.16.37.235:8080');
+                    var socket_pr003b = io.connect('http://172.16.37.235:8081');
+                    var socket_pr003c = io.connect('http://172.16.37.235:8082');
+
+                    socket_ascc01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascc01').hide();
+                        }else{
+                            $('#tr-ascc01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascc01').css('background','#A72185');
+                                $('#td-ascc01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascc01').css('background','#2F318B');
+                                    $('#td-ascc01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascc01').css('background','#ec3838');
+                                    $('#td-ascc01').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascc01').css('background','#FFF842');
+                                    $('#td-ascc01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascc01').text(data.chr_wcenter);
+                            $('#td-start-time-ascc01').text(data.CHR_LS_START);
+                            $('#td-problem-ascc01').text(data.chr_linestop);
+                            $('#td-losstime-ascc01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascc01').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_ascc01.connected == false){
+                        $('#tr-ascc01').hide();
+                    }
+
+                    socket_ascc02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascc02').hide();
+                        }else{
+                            $('#tr-ascc02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascc02').css('background','#A72185');
+                                $('#td-ascc02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascc02').css('background','#2F318B');
+                                    $('#td-ascc02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascc02').css('background','#ec3838');
+                                    $('#td-ascc02').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascc02').css('background','#FFF842');
+                                    $('#td-ascc02').css('color','#403E10');
+                                }
+
+                            }
+                            
+                            $('#td-ascc02').text(data.chr_wcenter);
+                            $('#td-start-time-ascc02').text(data.CHR_LS_START);
+                            $('#td-problem-ascc02').text(data.chr_linestop);
+                            $('#td-losstime-ascc02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascc02').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_ascc02.connected == false){
+                        $('#tr-ascc02').hide();
+                    }
+
+                    socket_ascc03.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascc03').hide();
+                        }else{
+                            $('#tr-ascc03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascc03').css('background','#A72185');
+                                $('#td-ascc03').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascc03').css('background','#2F318B');
+                                    $('#td-ascc03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascc03').css('background','#ec3838');
+                                    $('#td-ascc03').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascc03').css('background','#FFF842');
+                                    $('#td-ascc03').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascc03').text(data.chr_wcenter);
+                            $('#td-start-time-ascc03').text(data.CHR_LS_START);
+                            $('#td-problem-ascc03').text(data.chr_linestop);
+                            $('#td-losstime-ascc03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascc03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_ascc03.connected == false){
+                        $('#tr-ascc03').hide();
+                    }
+
+                    socket_ascc04.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascc04').hide();
+                        }else{
+                            $('#tr-ascc04').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascc04').css('background','#A72185');
+                                $('#td-ascc04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascc04').css('background','#2F318B');
+                                    $('#td-ascc04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascc04').css('background','#ec3838');
+                                    $('#td-ascc04').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascc04').css('background','#FFF842');
+                                    $('#td-ascc04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascc04').text(data.chr_wcenter);
+                            $('#td-start-time-ascc04').text(data.CHR_LS_START);
+                            $('#td-problem-ascc04').text(data.chr_linestop);
+                            $('#td-losstime-ascc04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascc04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+                    
+                    if (socket_ascc04.connected == false){
+                        $('#tr-ascc04').hide();
+                    }
+
+                    console.log(socket_ascc05.connected);
+                    socket_ascc05.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascc05').hide();
+                        }else{
+                            $('#tr-ascc05').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascc05').css('background','#A72185');
+                                $('#td-ascc05').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascc05').css('background','#2F318B');
+                                    $('#td-ascc05').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascc05').css('background','#ec3838');
+                                    $('#td-ascc05').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascc05').css('background','#FFF842');
+                                    $('#td-ascc05').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascc05').text(data.chr_wcenter);
+                            $('#td-start-time-ascc05').text(data.CHR_LS_START);
+                            $('#td-problem-ascc05').text(data.chr_linestop);
+                            $('#td-losstime-ascc05').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascc05').text(data.CHR_USERNAME);
+                        }
+
+                    });
+                    
+                    if (socket_ascc05.connected == false){
+                        $('#tr-ascc05').hide();
+                    }
+
+                    socket_ascd01.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-ascd01').hide();
+                        }else{
+                            $('#tr-ascd01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascd01').css('background','#A72185');
+                                $('#td-ascd01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascd01').css('background','#2F318B');
+                                    $('#td-ascd01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascd01').css('background','#ec3838');
+                                    $('#td-ascd01').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascd01').css('background','#FFF842');
+                                    $('#td-ascd01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascd01').text(data.chr_wcenter);
+                            $('#td-start-time-ascd01').text(data.CHR_LS_START);
+                            $('#td-problem-ascd01').text(data.chr_linestop);
+                            $('#td-losstime-ascd01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascd01').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_ascd01.connected == false){
+                        $('#tr-ascd01').hide();
+                    }
+
+                    socket_ascd02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascd02').hide();
+                        }else{
+                            $('#tr-ascd02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascd02').css('background','#A72185');
+                                $('#td-ascd02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascd02').css('background','#2F318B');
+                                    $('#td-ascd02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascd02').css('background','#ec3838');
+                                    $('#td-ascd02').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascd02').css('background','#FFF842');
+                                    $('#td-ascd02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascd02').text(data.chr_wcenter);
+                            $('#td-start-time-ascd02').text(data.CHR_LS_START);
+                            $('#td-problem-ascd02').text(data.chr_linestop);
+                            $('#td-losstime-ascd02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascd02').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_ascd02.connected == false){
+                        $('#tr-ascd02').hide();
+                    }
+
+                    socket_ascd03.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ascd03').hide();
+                        }else{
+                            $('#tr-ascd03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ascd02').css('background','#A72185');
+                                $('#td-ascd02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ascd03').css('background','#2F318B');
+                                    $('#td-ascd03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ascd03').css('background','#ec3838');
+                                    $('#td-ascd03').css('color','#ffffff');
+                                }else{
+                                    $('#td-ascd03').css('background','#FFF842');
+                                    $('#td-ascd03').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ascd03').text(data.chr_wcenter);
+                            $('#td-start-time-ascd03').text(data.CHR_LS_START);
+                            $('#td-problem-ascd03').text(data.chr_linestop);
+                            $('#td-losstime-ascd03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ascd03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_ascd03.connected == false){
+                        $('#tr-ascd03').hide();
+                    }
+
+                    socket_asim01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asim01').hide();
+                        }else{
+                            $('#tr-asim01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asim01').css('background','#A72185');
+                                $('#td-asim01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asim01').css('background','#2F318B');
+                                    $('#td-asim01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asim01').css('background','#ec3838');
+                                    $('#td-asim01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asim01').css('background','#FFF842');
+                                    $('#td-asim01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asim01').text(data.chr_wcenter);
+                            $('#td-start-time-asim01').text(data.CHR_LS_START);
+                            $('#td-problem-asim01').text(data.chr_linestop);
+                            $('#td-losstime-asim01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asim01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asim01.connected == false){
+                        $('#tr-asim01').hide();
+                    }
+
+                    socket_asim02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asim02').hide();
+                        }else{
+                            $('#tr-asim02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asim02').css('background','#A72185');
+                                $('#td-asim02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asim02').css('background','#2F318B');
+                                    $('#td-asim02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asim02').css('background','#ec3838');
+                                    $('#td-asim02').css('color','#ffffff');
+                                }else{
+                                    $('#td-asim02').css('background','#FFF842');
+                                    $('#td-asim02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asim02').text(data.chr_wcenter);
+                            $('#td-start-time-asim02').text(data.CHR_LS_START);
+                            $('#td-problem-asim02').text(data.chr_linestop);
+                            $('#td-losstime-asim02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asim02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asim02.connected == false){
+                        $('#tr-asim02').hide();
+                    }
+
+                    socket_asim03.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asim03').hide();
+                        }else{
+                            $('#tr-asim03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asim03').css('background','#A72185');
+                                $('#td-asim03').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asim03').css('background','#2F318B');
+                                    $('#td-asim03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asim03').css('background','#ec3838');
+                                    $('#td-asim03').css('color','#ffffff');
+                                }else{
+                                    $('#td-asim03').css('background','#FFF842');
+                                    $('#td-asim03').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asim03').text(data.chr_wcenter);
+                            $('#td-start-time-asim03').text(data.CHR_LS_START);
+                            $('#td-problem-asim03').text(data.chr_linestop);
+                            $('#td-losstime-asim03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asim03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asim03.connected == false){
+                        $('#tr-asim03').hide();
+                    }
+
+                    socket_asim04.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asim04').hide();
+                        }else{
+                            $('#tr-asim04').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asim04').css('background','#A72185');
+                                $('#td-asim04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asim04').css('background','#2F318B');
+                                    $('#td-asim04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asim04').css('background','#ec3838');
+                                    $('#td-asim04').css('color','#ffffff');
+                                }else{
+                                    $('#td-asim04').css('background','#FFF842');
+                                    $('#td-asim04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asim04').text(data.chr_wcenter);
+                            $('#td-start-time-asim04').text(data.CHR_LS_START);
+                            $('#td-problem-asim04').text(data.chr_linestop);
+                            $('#td-losstime-asim04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asim04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asim04.connected == false){
+                        $('#tr-asim04').hide();
+                    }
+
+                    socket_asch01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asch01').hide();
+                        }else{
+                            $('#tr-asch01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asch01').css('background','#A72185');
+                                $('#td-asch01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asch01').css('background','#2F318B');
+                                    $('#td-asch01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asch01').css('background','#ec3838');
+                                    $('#td-asch01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asch01').css('background','#FFF842');
+                                    $('#td-asch01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asch01').text(data.chr_wcenter);
+                            $('#td-start-time-asch01').text(data.CHR_LS_START);
+                            $('#td-problem-asch01').text(data.chr_linestop);
+                            $('#td-losstime-asch01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asch01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asch01.connected == false){
+                        $('#tr-asch01').hide();
+                    }
+
+                    socket_asrh01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asrh01').hide();
+                        }else{
+                            $('#tr-asrh01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asrh01').css('background','#A72185');
+                                $('#td-asrh01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asrh01').css('background','#2F318B');
+                                    $('#td-asrh01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asrh01').css('background','#ec3838');
+                                    $('#td-asrh01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asrh01').css('background','#FFF842');
+                                    $('#td-asrh01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asrh01').text(data.chr_wcenter);
+                            $('#td-start-time-asrh01').text(data.CHR_LS_START);
+                            $('#td-problem-asrh01').text(data.chr_linestop);
+                            $('#td-losstime-asrh01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asrh01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asrh01.connected == false){
+                        $('#tr-asrh01').hide();
+                    }
+
+                    socket_asca01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asca01').hide();
+                        }else{
+                            $('#tr-asca01').show();
+
+                            
+                            if(data.TOTAL >= 7200){
+                                $('#td-asca01').css('background','#A72185');
+                                $('#td-asca01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asca01').css('background','#2F318B');
+                                    $('#td-asca01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asca01').css('background','#ec3838');
+                                    $('#td-asca01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asca01').css('background','#FFF842');
+                                    $('#td-asca01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asca01').text(data.chr_wcenter);
+                            $('#td-start-time-asca01').text(data.CHR_LS_START);
+                            $('#td-problem-asca01').text(data.chr_linestop);
+                            $('#td-losstime-asca01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asca01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asca01.connected == false){
+                        $('#tr-asca01').hide();
+                    }
+
+                    socket_asca02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asca02').hide();
+                        }else{
+                            $('#tr-asca02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asca02').css('background','#A72185');
+                                $('#td-asca02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asca02').css('background','#2F318B');
+                                    $('#td-asca02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asca02').css('background','#ec3838');
+                                    $('#td-asca02').css('color','#ffffff');
+                                }else{
+                                    $('#td-asca02').css('background','#FFF842');
+                                    $('#td-asca02').css('color','#403E10');
+                                }
+                            }
+                            
+                            $('#td-asca02').text(data.chr_wcenter);
+                            $('#td-start-time-asca02').text(data.CHR_LS_START);
+                            $('#td-problem-asca02').text(data.chr_linestop);
+                            $('#td-losstime-asca02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asca02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asca02.connected == false){
+                        $('#tr-asca02').hide();
+                    }
+
+                    socket_ashl01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ashl01').hide();
+                        }else{
+                            $('#tr-ashl01').show();
+                            
+                            if(data.TOTAL >= 7200){
+                                $('#td-ashl01').css('background','#A72185');
+                                $('#td-ashl01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ashl01').css('background','#2F318B');
+                                    $('#td-ashl01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ashl01').css('background','#ec3838');
+                                    $('#td-ashl01').css('color','#ffffff');
+                                }else{
+                                    $('#td-ashl01').css('background','#FFF842');
+                                    $('#td-ashl01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ashl01').text(data.chr_wcenter);
+                            $('#td-start-time-ashl01').text(data.CHR_LS_START);
+                            $('#td-problem-ashl01').text(data.chr_linestop);
+                            $('#td-losstime-ashl01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ashl01').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_ashl01.connected == false){
+                        $('#tr-ashl01').hide();
+                    }
+
+                    socket_ashl02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-ashl02').hide();
+                        }else{
+                            $('#tr-ashl02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-ashl02').css('background','#A72185');
+                                $('#td-ashl02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-ashl02').css('background','#2F318B');
+                                    $('#td-ashl02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-ashl02').css('background','#ec3838');
+                                    $('#td-ashl02').css('color','#ffffff');
+                                }else{
+                                    $('#td-ashl02').css('background','#FFF842');
+                                    $('#td-ashl02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-ashl02').text(data.chr_wcenter);
+                            $('#td-start-time-ashl02').text(data.CHR_LS_START);
+                            $('#td-problem-ashl02').text(data.chr_linestop);
+                            $('#td-losstime-ashl02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-ashl02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_ashl02.connected == false){
+                        $('#tr-ashl02').hide();
+                    }
+
+                    socket_asdh01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdh01').hide();
+                        }else{
+                            $('#tr-asdh01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdh01').css('background','#A72185');
+                                $('#td-asdh01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdh01').css('background','#2F318B');
+                                    $('#td-asdh01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdh01').css('background','#ec3838');
+                                    $('#td-asdh01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdh01').css('background','#FFF842');
+                                    $('#td-asdh01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdh01').text(data.chr_wcenter);
+                            $('#td-start-time-asdh01').text(data.CHR_LS_START);
+                            $('#td-problem-asdh01').text(data.chr_linestop);
+                            $('#td-losstime-asdh01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdh01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdh01.connected == false){
+                        $('#tr-asdh01').hide();
+                    }
+
+                    socket_asdh02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdh02').hide();
+                        }else{
+                            $('#tr-asdh02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdh02').css('background','#A72185');
+                                $('#td-asdh02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdh02').css('background','#2F318B');
+                                    $('#td-asdh02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdh02').css('background','#ec3838');
+                                    $('#td-asdh02').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdh02').css('background','#FFF842');
+                                    $('#td-asdh02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdh02').text(data.chr_wcenter);
+                            $('#td-start-time-asdh02').text(data.CHR_LS_START);
+                            $('#td-problem-asdh02').text(data.chr_linestop);
+                            $('#td-losstime-asdh02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdh02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdh02.connected == false){
+                        $('#tr-asdh02').hide();
+                    }
+
+                    socket_asdl03.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl03').hide();
+                        }else{
+                            $('#tr-asdl03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl03').css('background','#A72185');
+                                $('#td-asdl03').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl03').css('background','#2F318B');
+                                    $('#td-asdl03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl03').css('background','#ec3838');
+                                    $('#td-asdl03').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl03').css('background','#FFF842');
+                                    $('#td-asdl03').css('color','#403E10');
+                                }
+                            }
+                            
+
+                            $('#td-asdl03').text(data.chr_wcenter);
+                            $('#td-start-time-asdl03').text(data.CHR_LS_START);
+                            $('#td-problem-asdl03').text(data.chr_linestop);
+                            $('#td-losstime-asdl03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl03.connected == false){
+                        $('#tr-asdl03').hide();
+                    }
+
+                    socket_asdl04.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl04').hide();
+                        }else{
+                            $('#tr-asdl04').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl04').css('background','#A72185');
+                                $('#td-asdl04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl04').css('background','#2F318B');
+                                    $('#td-asdl04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl04').css('background','#ec3838');
+                                    $('#td-asdl04').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl04').css('background','#FFF842');
+                                    $('#td-asdl04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdl04').text(data.chr_wcenter);
+                            $('#td-start-time-asdl04').text(data.CHR_LS_START);
+                            $('#td-problem-asdl04').text(data.chr_linestop);
+                            $('#td-losstime-asdl04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl04.connected == false){
+                        $('#tr-asdl04').hide();
+                    }
+
+                    socket_asdl05.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl05').hide();
+                        }else{
+                            $('#tr-asdl05').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl05').css('background','#A72185');
+                                $('#td-asdl05').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl05').css('background','#2F318B');
+                                    $('#td-asdl05').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl05').css('background','#ec3838');
+                                    $('#td-asdl05').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl05').css('background','#FFF842');
+                                    $('#td-asdl05').css('color','#403E10');
+                                }
+                            }
+                            
+
+                            $('#td-asdl05').text(data.chr_wcenter);
+                            $('#td-start-time-asdl05').text(data.CHR_LS_START);
+                            $('#td-problem-asdl05').text(data.chr_linestop);
+                            $('#td-losstime-asdl05').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl05').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl05.connected == false){
+                        $('#tr-asdl05').hide();
+                    }
+
+                    socket_asdl07.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl07').hide();
+                        }else{
+                            $('#tr-asdl07').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl07').css('background','#A72185');
+                                $('#td-asdl07').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl07').css('background','#2F318B');
+                                    $('#td-asdl07').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl07').css('background','#ec3838');
+                                    $('#td-asdl07').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl07').css('background','#FFF842');
+                                    $('#td-asdl07').css('color','#403E10');
+                                }
+                            }
+                           
+                            $('#td-asdl07').text(data.chr_wcenter);
+                            $('#td-start-time-asdl07').text(data.CHR_LS_START);
+                            $('#td-problem-asdl07').text(data.chr_linestop);
+                            $('#td-losstime-asdl07').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl07').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl07.connected == false){
+                        $('#tr-asdl07').hide();
+                    }
+
+                    socket_asdl08.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl08').hide();
+                        }else{
+                            $('#tr-asdl08').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl08').css('background','#A72185');
+                                $('#td-asdl08').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl08').css('background','#2F318B');
+                                    $('#td-asdl08').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl08').css('background','#ec3838');
+                                    $('#td-asdl08').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl08').css('background','#FFF842');
+                                    $('#td-asdl08').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdl08').text(data.chr_wcenter);
+                            $('#td-start-time-asdl08').text(data.CHR_LS_START);
+                            $('#td-problem-asdl08').text(data.chr_linestop);
+                            $('#td-losstime-asdl08').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl08').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl08.connected == false){
+                        $('#tr-asdl08').hide();
+                    }
+
+                    socket_asdl09.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl09').hide();
+                        }else{
+                            $('#tr-asdl09').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl09').css('background','#A72185');
+                                $('#td-asdl09').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl09').css('background','#2F318B');
+                                    $('#td-asdl09').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl09').css('background','#ec3838');
+                                    $('#td-asdl09').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl09').css('background','#FFF842');
+                                    $('#td-asdl09').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdl09').text(data.chr_wcenter);
+                            $('#td-start-time-asdl09').text(data.CHR_LS_START);
+                            $('#td-problem-asdl09').text(data.chr_linestop);
+                            $('#td-losstime-asdl09').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl09').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl09.connected == false){
+                        $('#tr-asdl09').hide();
+                    }
+
+                    socket_asdl10.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl10').hide();
+                        }else{
+                            $('#tr-asdl10').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl10').css('background','#A72185');
+                                $('#td-asdl10').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl10').css('background','#2F318B');
+                                    $('#td-asdl10').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl10').css('background','#ec3838');
+                                    $('#td-asdl10').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl10').css('background','#FFF842');
+                                    $('#td-asdl10').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdl10').text(data.chr_wcenter);
+                            $('#td-start-time-asdl10').text(data.CHR_LS_START);
+                            $('#td-problem-asdl10').text(data.chr_linestop);
+                            $('#td-losstime-asdl10').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl10').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl10.connected == false){
+                        $('#tr-asdl10').hide();
+                    }
+
+                    socket_asdl12.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl12').hide();
+                        }else{
+                            $('#tr-asdl12').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl12').css('background','#A72185');
+                                $('#td-asdl12').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl12').css('background','#2F318B');
+                                    $('#td-asdl12').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl12').css('background','#ec3838');
+                                    $('#td-asdl12').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl12').css('background','#FFF842');
+                                    $('#td-asdl12').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdl12').text(data.chr_wcenter);
+                            $('#td-start-time-asdl12').text(data.CHR_LS_START);
+                            $('#td-problem-asdl12').text(data.chr_linestop);
+                            $('#td-losstime-asdl12').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl12').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl12.connected == false){
+                        $('#tr-asdl12').hide();
+                    }
+
+                    socket_asdl13.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdl13').hide();
+                        }else{
+                            $('#tr-asdl13').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdl13').css('background','#A72185');
+                                $('#td-asdl13').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdl13').css('background','#2F318B');
+                                    $('#td-asdl13').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdl13').css('background','#ec3838');
+                                    $('#td-asdl13').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdl13').css('background','#FFF842');
+                                    $('#td-asdl13').css('color','#403E10');
+                                }
+                            }
+                            
+                            $('#td-asdl13').text(data.chr_wcenter);
+                            $('#td-start-time-asdl13').text(data.CHR_LS_START);
+                            $('#td-problem-asdl13').text(data.chr_linestop);
+                            $('#td-losstime-asdl13').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdl13').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdl13.connected == false){
+                        $('#tr-asdl13').hide();
+                    }
+
+                    socket_asdf01.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf01').hide();
+                        }else{
+                            $('#tr-asdf01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf01').css('background','#A72185');
+                                $('#td-asdf01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf01').css('background','#2F318B');
+                                    $('#td-asdf01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf01').css('background','#ec3838');
+                                    $('#td-asdf01').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf01').css('background','#FFF842');
+                                    $('#td-asdf01').css('color','#403E10');
+                                }
+                            }
+                            
+                            $('#td-asdf01').text(data.chr_wcenter);
+                            $('#td-start-time-asdf01').text(data.CHR_LS_START);
+                            $('#td-problem-asdf01').text(data.chr_linestop);
+                            $('#td-losstime-asdf01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf01.connected == false){
+                        $('#tr-asdf01').hide();
+                    }
+
+                     socket_asdf02.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf02').hide();
+                        }else{
+                            $('#tr-asdf02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf02').css('background','#A72185');
+                                $('#td-asdf02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf02').css('background','#2F318B');
+                                    $('#td-asdf02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf02').css('background','#ec3838');
+                                    $('#td-asdf02').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf02').css('background','#FFF842');
+                                    $('#td-asdf02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdf02').text(data.chr_wcenter);
+                            $('#td-start-time-asdf02').text(data.CHR_LS_START);
+                            $('#td-problem-asdf02').text(data.chr_linestop);
+                            $('#td-losstime-asdf02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf02.connected == false){
+                        $('#tr-asdf02').hide();
+                    }
+
+                    socket_asdf03.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf03').hide();
+                        }else{
+                            $('#tr-asdf03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf03').css('background','#A72185');
+                                $('#td-asdf03').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf03').css('background','#2F318B');
+                                    $('#td-asdf03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf03').css('background','#ec3838');
+                                    $('#td-asdf03').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf03').css('background','#FFF842');
+                                    $('#td-asdf03').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdf03').text(data.chr_wcenter);
+                            $('#td-start-time-asdf03').text(data.CHR_LS_START);
+                            $('#td-problem-asdf03').text(data.chr_linestop);
+                            $('#td-losstime-asdf03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf03.connected == false){
+                        $('#tr-asdf03').hide();
+                    }
+
+                    socket_asdf04.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf04').hide();
+                        }else{
+                            $('#tr-asdf04').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf04').css('background','#A72185');
+                                $('#td-asdf04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf04').css('background','#2F318B');
+                                    $('#td-asdf04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf04').css('background','#ec3838');
+                                    $('#td-asdf04').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf04').css('background','#FFF842');
+                                    $('#td-asdf04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdf04').text(data.chr_wcenter);
+                            $('#td-start-time-asdf04').text(data.CHR_LS_START);
+                            $('#td-problem-asdf04').text(data.chr_linestop);
+                            $('#td-losstime-asdf04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf04.connected == false){
+                        $('#tr-asdf04').hide();
+                    }
+
+                    socket_asdf05.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf05').hide();
+                        }else{
+                            $('#tr-asdf05').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf05').css('background','#A72185');
+                                $('#td-asdf05').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf05').css('background','#2F318B');
+                                    $('#td-asdf05').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf05').css('background','#ec3838');
+                                    $('#td-asdf05').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf05').css('background','#FFF842');
+                                    $('#td-asdf05').css('color','#403E10');
+                                }
+                            }
+                            
+
+                            $('#td-asdf05').text(data.chr_wcenter);
+                            $('#td-start-time-asdf05').text(data.CHR_LS_START);
+                            $('#td-problem-asdf05').text(data.chr_linestop);
+                            $('#td-losstime-asdf05').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf05').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf05.connected == false){
+                        $('#tr-asdf05').hide();
+                    }
+
+                    socket_asdf06.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf06').hide();
+                        }else{
+                            $('#tr-asdf06').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf06').css('background','#A72185');
+                                $('#td-asdf06').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf06').css('background','#2F318B');
+                                    $('#td-asdf06').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf06').css('background','#ec3838');
+                                    $('#td-asdf06').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf06').css('background','#FFF842');
+                                    $('#td-asdf06').css('color','#403E10');
+                                }
+                            }
+                            
+
+                            $('#td-asdf06').text(data.chr_wcenter);
+                            $('#td-start-time-asdf06').text(data.CHR_LS_START);
+                            $('#td-problem-asdf06').text(data.chr_linestop);
+                            $('#td-losstime-asdf06').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf06').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf06.connected == false){
+                        $('#tr-asdf06').hide();
+                    }
+
+                    socket_asdf07.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf07').hide();
+                        }else{
+                            $('#tr-asdf07').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf07').css('background','#A72185');
+                                $('#td-asdf07').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf07').css('background','#2F318B');
+                                    $('#td-asdf07').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf07').css('background','#ec3838');
+                                    $('#td-asdf07').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf07').css('background','#FFF842');
+                                    $('#td-asdf07').css('color','#403E10');
+                                }
+                            }
+                            
+
+                            $('#td-asdf07').text(data.chr_wcenter);
+                            $('#td-start-time-asdf07').text(data.CHR_LS_START);
+                            $('#td-problem-asdf07').text(data.chr_linestop);
+                            $('#td-losstime-asdf07').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf07').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf07.connected == false){
+                        $('#tr-asdf07').hide();
+                    }
+
+                    socket_asdf08.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf08').hide();
+                        }else{
+                            $('#tr-asdf08').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf08').css('background','#A72185');
+                                $('#td-asdf08').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf08').css('background','#2F318B');
+                                    $('#td-asdf08').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf08').css('background','#ec3838');
+                                    $('#td-asdf08').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf08').css('background','#FFF842');
+                                    $('#td-asdf08').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdf08').text(data.chr_wcenter);
+                            $('#td-start-time-asdf08').text(data.CHR_LS_START);
+                            $('#td-problem-asdf08').text(data.chr_linestop);
+                            $('#td-losstime-asdf08').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf08').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf08.connected == false){
+                        $('#tr-asdf08').hide();
+                    }
+
+                    socket_asdf09.on('ls_detail', function(data){
+                        if(data == 0){ 
+                            $('#tr-asdf09').hide();
+                        }else{
+                            $('#tr-asdf09').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf09').css('background','#A72185');
+                                $('#td-asdf09').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf09').css('background','#2F318B');
+                                    $('#td-asdf09').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf09').css('background','#ec3838');
+                                    $('#td-asdf09').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf09').css('background','#FFF842');
+                                    $('#td-asdf09').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-asdf09').text(data.chr_wcenter);
+                            $('#td-start-time-asdf09').text(data.CHR_LS_START);
+                            $('#td-problem-asdf09').text(data.chr_linestop);
+                            $('#td-losstime-asdf09').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-asdf09').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_asdf09.connected == false){
+                        $('#tr-asdf09').hide();
+                    }
+
+                    if (socket_asdf10.connected == false){
+                        $('#tr-asdf10').hide();
+                    }
+                        
+                    socket_asdf10.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-asdf10').hide();
+                        }else{
+                            $('#tr-asdf10').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-asdf10').css('background','#A72185');
+                                $('#td-asdf10').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-asdf10').css('background','#2F318B');
+                                    $('#td-asdf10').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-asdf10').css('background','#ec3838');
+                                    $('#td-asdf10').css('color','#ffffff');
+                                }else{
+                                    $('#td-asdf10').css('background','#FFF842');
+                                    $('#td-asdf10').css('color','#403E10');
+                                }
+                            }
+
+                        $('#td-asdf10').text(data.chr_wcenter);
+                        $('#td-start-time-asdf10').text(data.CHR_LS_START);
+                        $('#td-problem-asdf10').text(data.chr_linestop);
+                        $('#td-losstime-asdf10').text(data.TOTAL_IN_MINUTE);
+                        $('#td-followup-asdf10').text(data.CHR_USERNAME);
+                        
+                        }
+
+                    });
+
+                    if (socket_rfdf01.connected == false){
+                        $('#tr-rfdf01').hide();
+                    }
+                        
+                    socket_rfdf01.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-rfdf01').hide();
+                        }else{
+                            $('#tr-rfdf01').show();
+                            
+                            if(data.TOTAL >= 7200){
+                                $('#td-rfdf01').css('background','#A72185');
+                                $('#td-rfdf01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-rfdf01').css('background','#2F318B');
+                                    $('#td-rfdf01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-rfdf01').css('background','#ec3838');
+                                    $('#td-rfdf01').css('color','#ffffff');
+                                }else{
+                                    $('#td-rfdf01').css('background','#FFF842');
+                                    $('#td-rfdf01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-rfdf01').text(data.chr_wcenter);
+                            $('#td-start-time-rfdf01').text(data.CHR_LS_START);
+                            $('#td-problem-rfdf01').text(data.chr_linestop);
+                            $('#td-losstime-rfdf01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-rfdf01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_rfdf02.connected == false){
+                        $('#tr-rfdf02').hide();
+                    }
+                        
+                    socket_rfdf02.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-rfdf02').hide();
+                        }else{
+                            $('#tr-rfdf02').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-rfdf02').css('background','#A72185');
+                                $('#td-rfdf02').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-rfdf02').css('background','#2F318B');
+                                    $('#td-rfdf02').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-rfdf02').css('background','#ec3838');
+                                    $('#td-rfdf02').css('color','#ffffff');
+                                }else{
+                                    $('#td-rfdf02').css('background','#FFF842');
+                                    $('#td-rfdf02').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-rfdf02').text(data.chr_wcenter);
+                            $('#td-start-time-rfdf02').text(data.CHR_LS_START);
+                            $('#td-problem-rfdf02').text(data.chr_linestop);
+                            $('#td-losstime-rfdf02').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-rfdf02').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_rfdf03.connected == false){
+                        $('#tr-rfdf03').hide();
+                    }
+                        
+                    socket_rfdf03.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-rfdf03').hide();
+                        }else{
+                            $('#tr-rfdf03').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-rfdf03').css('background','#A72185');
+                                $('#td-rfdf03').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-rfdf03').css('background','#2F318B');
+                                    $('#td-rfdf03').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-rfdf03').css('background','#ec3838');
+                                    $('#td-rfdf03').css('color','#ffffff');
+                                }else{
+                                    $('#td-rfdf03').css('background','#FFF842');
+                                    $('#td-rfdf03').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-rfdf03').text(data.chr_wcenter);
+                            $('#td-start-time-rfdf03').text(data.CHR_LS_START);
+                            $('#td-problem-rfdf03').text(data.chr_linestop);
+                            $('#td-losstime-rfdf03').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-rfdf03').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_rfdf04.connected == false){
+                        $('#tr-rfdf04').hide();
+                    }
+                        
+                    socket_rfdf04.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-rfdf04').hide();
+                        }else{
+                            $('#tr-rfdf04').show();
+
+                            
+                            if(data.TOTAL >= 7200){
+                                $('#td-rfdf04').css('background','#A72185');
+                                $('#td-rfdf04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-rfdf04').css('background','#2F318B');
+                                    $('#td-rfdf04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-rfdf04').css('background','#ec3838');
+                                    $('#td-rfdf04').css('color','#ffffff');
+                                }else{
+                                    $('#td-rfdf04').css('background','#FFF842');
+                                    $('#td-rfdf04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-rfdf04').text(data.chr_wcenter);
+                            $('#td-start-time-rfdf04').text(data.CHR_LS_START);
+                            $('#td-problem-rfdf04').text(data.chr_linestop);
+                            $('#td-losstime-rfdf04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-rfdf04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_rfdf05.connected == false){
+                        $('#tr-rfdf05').hide();
+                    }
+                        
+                    socket_rfdf05.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-rfdf05').hide();
+                        }else{
+                            $('#tr-rfdf05').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-rfdf05').css('background','#A72185');
+                                $('#td-rfdf05').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-rfdf05').css('background','#2F318B');
+                                    $('#td-rfdf05').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-rfdf05').css('background','#ec3838');
+                                    $('#td-rfdf05').css('color','#ffffff');
+                                }else{
+                                    $('#td-rfdf05').css('background','#FFF842');
+                                    $('#td-rfdf05').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-rfdf05').text(data.chr_wcenter);
+                            $('#td-start-time-rfdf05').text(data.CHR_LS_START);
+                            $('#td-problem-rfdf05').text(data.chr_linestop);
+                            $('#td-losstime-rfdf05').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-rfdf05').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_wedf01.connected == false){
+                        $('#tr-wedf01').hide();
+                    }
+                        
+                    socket_wedf01.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-wedf01').hide();
+                        }else{
+                            $('#tr-wedf01').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-wedf01').css('background','#A72185');
+                                $('#td-wedf01').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-wedf01').css('background','#2F318B');
+                                    $('#td-wedf01').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-wedf01').css('background','#ec3838');
+                                    $('#td-wedf01').css('color','#ffffff');
+                                }else{
+                                    $('#td-wedf01').css('background','#FFF842');
+                                    $('#td-wedf01').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-wedf01').text(data.chr_wcenter);
+                            $('#td-start-time-wedf01').text(data.CHR_LS_START);
+                            $('#td-problem-wedf01').text(data.chr_linestop);
+                            $('#td-losstime-wedf01').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-wedf01').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_wedf04.connected == false){
+                        $('#tr-wedf04').hide();
+                    }
+                        
+                    socket_wedf04.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-wedf04').hide();
+                        }else{
+                            $('#tr-wedf04').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-wedf04').css('background','#A72185');
+                                $('#td-wedf04').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-wedf04').css('background','#2F318B');
+                                    $('#td-wedf04').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-wedf04').css('background','#ec3838');
+                                    $('#td-wedf04').css('color','#ffffff');
+                                }else{
+                                    $('#td-wedf04').css('background','#FFF842');
+                                    $('#td-wedf04').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-wedf04').text(data.chr_wcenter);
+                            $('#td-start-time-wedf04').text(data.CHR_LS_START);
+                            $('#td-problem-wedf04').text(data.chr_linestop);
+                            $('#td-losstime-wedf04').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-wedf04').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_wedf08.connected == false){
+                        $('#tr-wedf08').hide();
+                    }
+                        
+                    socket_wedf08.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-wedf08').hide();
+                        }else{
+                            $('#tr-wedf08').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-wedf08').css('background','#A72185');
+                                $('#td-wedf08').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-wedf08').css('background','#2F318B');
+                                    $('#td-wedf08').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-wedf08').css('background','#ec3838');
+                                    $('#td-wedf08').css('color','#ffffff');
+                                }else{
+                                    $('#td-wedf08').css('background','#FFF842');
+                                    $('#td-wedf08').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-wedf08').text(data.chr_wcenter);
+                            $('#td-start-time-wedf08').text(data.CHR_LS_START);
+                            $('#td-problem-wedf08').text(data.chr_linestop);
+                            $('#td-losstime-wedf08').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-wedf08').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_wedf10.connected == false){
+                        $('#tr-wedf10').hide();
+                    }
+                        
+                    socket_wedf10.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-wedf10').hide();
+                        }else{
+                            $('#tr-wedf10').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-wedf10').css('background','#A72185');
+                                $('#td-wedf10').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-wedf10').css('background','#2F318B');
+                                    $('#td-wedf10').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-wedf10').css('background','#ec3838');
+                                    $('#td-wedf10').css('color','#ffffff');
+                                }else{
+                                    $('#td-wedf10').css('background','#FFF842');
+                                    $('#td-wedf10').css('color','#403E10');
+                                }
+                            }
+                            
+                            $('#td-wedf10').text(data.chr_wcenter);
+                            $('#td-start-time-wedf10').text(data.CHR_LS_START);
+                            $('#td-problem-wedf10').text(data.chr_linestop);
+                            $('#td-losstime-wedf10').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-wedf10').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_wedf15.connected == false){
+                        $('#tr-wedf15').hide();
+                    }
+                        
+                    socket_wedf15.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-wedf15').hide();
+                        }else{
+                            $('#tr-wedf15').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-wedf15').css('background','#A72185');
+                                $('#td-wedf15').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-wedf15').css('background','#2F318B');
+                                    $('#td-wedf15').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-wedf15').css('background','#ec3838');
+                                    $('#td-wedf15').css('color','#ffffff');
+                                }else{
+                                    $('#td-wedf15').css('background','#FFF842');
+                                    $('#td-wedf15').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-wedf15').text(data.chr_wcenter);
+                            $('#td-start-time-wedf15').text(data.CHR_LS_START);
+                            $('#td-problem-wedf15').text(data.chr_linestop);
+                            $('#td-losstime-wedf15').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-wedf15').text(data.CHR_USERNAME);
+                        }
+
+                    });
+                    
+                    if (socket_pc001a.connected == false){
+                        $('#tr-pc001a').hide();
+                    }
+                        
+                    socket_pc001a.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc001a').hide();
+                        }else{
+                            $('#tr-pc001a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc001a').css('background','#A72185');
+                                $('#td-pc001a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc001a').css('background','#2F318B');
+                                    $('#td-pc001a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc001a').css('background','#ec3838');
+                                    $('#td-pc001a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc001a').css('background','#FFF842');
+                                    $('#td-pc001a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc001a').text(data.chr_wcenter);
+                            $('#td-start-time-pc001a').text(data.CHR_LS_START);
+                            $('#td-problem-pc001a').text(data.chr_linestop);
+                            $('#td-losstime-pc001a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc001a').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc001b.connected == false){
+                        $('#tr-pc001b').hide();
+                    }
+                    
+                    socket_pc001b.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc001b').hide();
+                        }else{
+                            $('#tr-pc001b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc001b').css('background','#A72185');
+                                $('#td-pc001b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc001b').css('background','#2F318B');
+                                    $('#td-pc001b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc001b').css('background','#ec3838');
+                                    $('#td-pc001b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc001b').css('background','#FFF842');
+                                    $('#td-pc001b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc001b').text(data.chr_wcenter);
+                            $('#td-start-time-pc001b').text(data.CHR_LS_START);
+                            $('#td-problem-pc001b').text(data.chr_linestop);
+                            $('#td-losstime-pc001b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc001b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc001c.connected == false){
+                        $('#tr-pc001c').hide();
+                    }
+                        
+                    socket_pc001c.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc001c').hide();
+                        }else{
+                            $('#tr-pc001c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc001c').css('background','#A72185');
+                                $('#td-pc001c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc001c').css('background','#2F318B');
+                                    $('#td-pc001c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc001c').css('background','#ec3838');
+                                    $('#td-pc001c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc001c').css('background','#FFF842');
+                                    $('#td-pc001c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc001c').text(data.chr_wcenter);
+                            $('#td-start-time-pc001c').text(data.CHR_LS_START);
+                            $('#td-problem-pc001c').text(data.chr_linestop);
+                            $('#td-losstime-pc001c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc001c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc001d.connected == false){
+                        $('#tr-pc001d').hide();
+                    }
+                        
+                    socket_pc001d.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc001d').hide();
+                        }else{
+                            $('#tr-pc001d').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc001d').css('background','#A72185');
+                                $('#td-pc001d').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc001d').css('background','#2F318B');
+                                    $('#td-pc001d').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc001d').css('background','#ec3838');
+                                    $('#td-pc001d').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc001d').css('background','#FFF842');
+                                    $('#td-pc001d').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc001d').text(data.chr_wcenter);
+                            $('#td-start-time-pc001d').text(data.CHR_LS_START);
+                            $('#td-problem-pc001d').text(data.chr_linestop);
+                            $('#td-losstime-pc001d').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc001d').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr002c.connected == false){
+                        $('#tr-pr002c').hide();
+                    }
+                        
+                    socket_pr002c.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr002c').hide();
+                        }else{
+                            $('#tr-pr002c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr002c').css('background','#A72185');
+                                $('#td-pr002c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr002c').css('background','#2F318B');
+                                    $('#td-pr002c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr002c').css('background','#ec3838');
+                                    $('#td-pr002c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr002c').css('background','#FFF842');
+                                    $('#td-pr002c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr002c').text(data.chr_wcenter);
+                            $('#td-start-time-pr002c').text(data.CHR_LS_START);
+                            $('#td-problem-pr002c').text(data.chr_linestop);
+                            $('#td-losstime-pr002c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr002c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr002b.connected == false){
+                        $('#tr-pr002b').hide();
+                    }
+                        
+                    socket_pr002b.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr002b').hide();
+                        }else{
+                            $('#tr-pr002b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr002b').css('background','#A72185');
+                                $('#td-pr002b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr002b').css('background','#2F318B');
+                                    $('#td-pr002b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr002b').css('background','#ec3838');
+                                    $('#td-pr002b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr002b').css('background','#FFF842');
+                                    $('#td-pr002b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr002b').text(data.chr_wcenter);
+                            $('#td-start-time-pr002b').text(data.CHR_LS_START);
+                            $('#td-problem-pr002b').text(data.chr_linestop);
+                            $('#td-losstime-pr002b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr002b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr006q.connected == false){
+                        $('#tr-pr006q').hide();
+                    }
+                        
+                    socket_pr006q.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr006q').hide();
+                        }else{
+                            $('#tr-pr006q').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr006q').css('background','#A72185');
+                                $('#td-pr006q').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr006q').css('background','#2F318B');
+                                    $('#td-pr006q').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr006q').css('background','#ec3838');
+                                    $('#td-pr006q').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr006q').css('background','#FFF842');
+                                    $('#td-pr006q').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr006q').text(data.chr_wcenter);
+                            $('#td-start-time-pr006q').text(data.CHR_LS_START);
+                            $('#td-problem-pr006q').text(data.chr_linestop);
+                            $('#td-losstime-pr006q').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr006q').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr007c.connected == false){
+                        $('#tr-pr007c').hide();
+                    }
+                        
+                    socket_pr007c.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr007c').hide();
+                        }else{
+                            $('#tr-pr007c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr007c').css('background','#A72185');
+                                $('#td-pr007c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr007c').css('background','#2F318B');
+                                    $('#td-pr007c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr007c').css('background','#ec3838');
+                                    $('#td-pr007c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr007c').css('background','#FFF842');
+                                    $('#td-pr007c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr007c').text(data.chr_wcenter);
+                            $('#td-start-time-pr007c').text(data.CHR_LS_START);
+                            $('#td-problem-pr007c').text(data.chr_linestop);
+                            $('#td-losstime-pr007c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr007c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr008b.connected == false){
+                        $('#tr-pr008b').hide();
+                    }
+                        
+                    socket_pr008b.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr008b').hide();
+                        }else{
+                            $('#tr-pr008b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr008b').css('background','#A72185');
+                                $('#td-pr008b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr008b').css('background','#2F318B');
+                                    $('#td-pr008b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr008b').css('background','#ec3838');
+                                    $('#td-pr008b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr008b').css('background','#FFF842');
+                                    $('#td-pr008b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr008b').text(data.chr_wcenter);
+                            $('#td-start-time-pr008b').text(data.CHR_LS_START);
+                            $('#td-problem-pr008b').text(data.chr_linestop);
+                            $('#td-losstime-pr008b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr008b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr009b.connected == false){
+                        $('#tr-pr009b').hide();
+                    }
+                        
+                    socket_pr009b.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr009b').hide();
+                        }else{
+                            $('#tr-pr009b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr009b').css('background','#A72185');
+                                $('#td-pr009b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr009b').css('background','#2F318B');
+                                    $('#td-pr009b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr009b').css('background','#ec3838');
+                                    $('#td-pr009b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr009b').css('background','#FFF842');
+                                    $('#td-pr009b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr009b').text(data.chr_wcenter);
+                            $('#td-start-time-pr009b').text(data.CHR_LS_START);
+                            $('#td-problem-pr009b').text(data.chr_linestop);
+                            $('#td-losstime-pr009b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr009b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr003a.connected == false){
+                        $('#tr-pr003a').hide();
+                    }
+                        
+                    socket_pr003a.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr003a').hide();
+                        }else{
+                            $('#tr-pr003a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr003a').css('background','#A72185');
+                                $('#td-pr003a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr003a').css('background','#2F318B');
+                                    $('#td-pr003a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr003a').css('background','#ec3838');
+                                    $('#td-pr003a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr003a').css('background','#FFF842');
+                                    $('#td-pr003a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr003a').text(data.chr_wcenter);
+                            $('#td-start-time-pr003a').text(data.CHR_LS_START);
+                            $('#td-problem-pr003a').text(data.chr_linestop);
+                            $('#td-losstime-pr003a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr003a').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr003b.connected == false){
+                        $('#tr-pr003b').hide();
+                    }
+                        
+                    socket_pr003b.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr003b').hide();
+                        }else{
+                            $('#tr-pr003b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr003b').css('background','#A72185');
+                                $('#td-pr003b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr003b').css('background','#2F318B');
+                                    $('#td-pr003b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr003b').css('background','#ec3838');
+                                    $('#td-pr003b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr003b').css('background','#FFF842');
+                                    $('#td-pr003b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr003b').text(data.chr_wcenter);
+                            $('#td-start-time-pr003b').text(data.CHR_LS_START);
+                            $('#td-problem-pr003b').text(data.chr_linestop);
+                            $('#td-losstime-pr003b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr003b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pr003c.connected == false){
+                        $('#tr-pr003c').hide();
+                    }
+                        
+                    socket_pr003c.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pr003c').hide();
+                        }else{
+                            $('#tr-pr003c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr003c').css('background','#A72185');
+                                $('#td-pr003c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr003c').css('background','#2F318B');
+                                    $('#td-pr003c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr003c').css('background','#ec3838');
+                                    $('#td-pr003c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr003c').css('background','#FFF842');
+                                    $('#td-pr003c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr003c').text(data.chr_wcenter);
+                            $('#td-start-time-pr003c').text(data.CHR_LS_START);
+                            $('#td-problem-pr003c').text(data.chr_linestop);
+                            $('#td-losstime-pr003c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr003c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002a.connected == false){
+                        $('#tr-pc002a').hide();
+                    }
+                        
+                    socket_pc002a.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002a').hide();
+                        }else{
+                            $('#tr-pc002a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002a').css('background','#A72185');
+                                $('#td-pc002a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002a').css('background','#2F318B');
+                                    $('#td-pc002a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002a').css('background','#ec3838');
+                                    $('#td-pc002a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002a').css('background','#FFF842');
+                                    $('#td-pc002a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002a').text(data.chr_wcenter);
+                            $('#td-start-time-pc002a').text(data.CHR_LS_START);
+                            $('#td-problem-pc002a').text(data.chr_linestop);
+                            $('#td-losstime-pc002a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002a').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002f.connected == false){
+                        $('#tr-pc002f').hide();
+                    }
+                        
+                    socket_pc002f.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002f').hide();
+                        }else{
+                            $('#tr-pc002f').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002f').css('background','#A72185');
+                                $('#td-pc002f').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002f').css('background','#2F318B');
+                                    $('#td-pc002f').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002f').css('background','#ec3838');
+                                    $('#td-pc002f').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002f').css('background','#FFF842');
+                                    $('#td-pc002f').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002f').text(data.chr_wcenter);
+                            $('#td-start-time-pc002f').text(data.CHR_LS_START);
+                            $('#td-problem-pc002f').text(data.chr_linestop);
+                            $('#td-losstime-pc002f').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002f').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002l.connected == false){
+                        $('#tr-pc002l').hide();
+                    }
+                        
+                    socket_pc002l.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002l').hide();
+                        }else{
+                            $('#tr-pc002l').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002l').css('background','#A72185');
+                                $('#td-pc002l').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002l').css('background','#2F318B');
+                                    $('#td-pc002l').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002l').css('background','#ec3838');
+                                    $('#td-pc002l').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002l').css('background','#FFF842');
+                                    $('#td-pc002l').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002l').text(data.chr_wcenter);
+                            $('#td-start-time-pc002l').text(data.CHR_LS_START);
+                            $('#td-problem-pc002l').text(data.chr_linestop);
+                            $('#td-losstime-pc002l').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002l').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002m.connected == false){
+                        $('#tr-pc002m').hide();
+                    }
+  
+                    socket_pc002m.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002m').hide();
+                        }else{
+                            $('#tr-pc002m').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002m').css('background','#A72185');
+                                $('#td-pc002m').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002m').css('background','#2F318B');
+                                    $('#td-pc002m').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002m').css('background','#ec3838');
+                                    $('#td-pc002m').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002m').css('background','#FFF842');
+                                    $('#td-pc002m').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002m').text(data.chr_wcenter);
+                            $('#td-start-time-pc002m').text(data.CHR_LS_START);
+                            $('#td-problem-pc002m').text(data.chr_linestop);
+                            $('#td-losstime-pc002m').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002m').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002o.connected == false){
+                        $('#tr-pc002o').hide();
+                    }
+
+                    socket_pc002o.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002o').hide();
+                        }else{
+                            $('#tr-pc002o').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002o').css('background','#A72185');
+                                $('#td-pc002o').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002o').css('background','#2F318B');
+                                    $('#td-pc002o').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002o').css('background','#ec3838');
+                                    $('#td-pc002o').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002o').css('background','#FFF842');
+                                    $('#td-pc002o').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002o').text(data.chr_wcenter);
+                            $('#td-start-time-pc002o').text(data.CHR_LS_START);
+                            $('#td-problem-pc002o').text(data.chr_linestop);
+                            $('#td-losstime-pc002o').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002o').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002r.connected == false){
+                        $('#tr-pc002r').hide();
+                    }
+                        
+                    socket_pc002r.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002r').hide();
+                        }else{
+                            $('#tr-pc002r').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002r').css('background','#A72185');
+                                $('#td-pc002r').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002r').css('background','#2F318B');
+                                    $('#td-pc002r').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002r').css('background','#ec3838');
+                                    $('#td-pc002r').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002r').css('background','#FFF842');
+                                    $('#td-pc002r').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002r').text(data.chr_wcenter);
+                            $('#td-start-time-pc002r').text(data.CHR_LS_START);
+                            $('#td-problem-pc002r').text(data.chr_linestop);
+                            $('#td-losstime-pc002r').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002r').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    //default socket io ada ines tidak ada display
+                    var socket = io.connect('http://192.168.0.234:8080');
+
+                    socket.on('linestop_pr004c', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr004c').hide();
+                        }else{
+                            $('#tr-pr004c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr004c').css('background','#A72185');
+                                $('#td-pr004c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr004c').css('background','#2F318B');
+                                    $('#td-pr004c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr004c').css('background','#ec3838');
+                                    $('#td-pr004c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr004c').css('background','#FFF842');
+                                    $('#td-pr004c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr004c').text(data.chr_wcenter);
+                            $('#td-start-time-pr004c').text(data.CHR_LS_START);
+                            $('#td-problem-pr004c').text(data.chr_linestop);
+                            $('#td-losstime-pr004c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr004c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+                    
+                    socket.on('linestop_pr005b', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr005b').hide();
+                        }else{
+                            $('#tr-pr005b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr005b').css('background','#A72185');
+                                $('#td-pr005b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr005b').css('background','#2F318B');
+                                    $('#td-pr005b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr005b').css('background','#ec3838');
+                                    $('#td-pr005b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr005b').css('background','#FFF842');
+                                    $('#td-pr005b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr005b').text(data.chr_wcenter);
+                            $('#td-start-time-pr005b').text(data.CHR_LS_START);
+                            $('#td-problem-pr005b').text(data.chr_linestop);
+                            $('#td-losstime-pr005b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr005b').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    socket.on('linestop_pr001a', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr001a').hide();
+                        }else{
+                            $('#tr-pr001a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr001a').css('background','#A72185');
+                                $('#td-pr001a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr001a').css('background','#2F318B');
+                                    $('#td-pr001a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr001a').css('background','#ec3838');
+                                    $('#td-pr001a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr001a').css('background','#FFF842');
+                                    $('#td-pr001a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr001a').text(data.chr_wcenter);
+                            $('#td-start-time-pr001a').text(data.CHR_LS_START);
+                            $('#td-problem-pr001a').text(data.chr_linestop);
+                            $('#td-losstime-pr001a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr001a').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    socket.on('linestop_pr001b', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr001b').hide();
+                        }else{
+                            $('#tr-pr001b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr001b').css('background','#A72185');
+                                $('#td-pr001b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr001b').css('background','#2F318B');
+                                    $('#td-pr001b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr001b').css('background','#ec3838');
+                                    $('#td-pr001b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr001b').css('background','#FFF842');
+                                    $('#td-pr001b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr001b').text(data.chr_wcenter);
+                            $('#td-start-time-pr001b').text(data.CHR_LS_START);
+                            $('#td-problem-pr001b').text(data.chr_linestop);
+                            $('#td-losstime-pr001b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr001b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pr002a', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr002a').hide();
+                        }else{
+                            $('#tr-pr002a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr002a').css('background','#A72185');
+                                $('#td-pr002a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr002a').css('background','#2F318B');
+                                    $('#td-pr002a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr002a').css('background','#ec3838');
+                                    $('#td-pr002a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr002a').css('background','#FFF842');
+                                    $('#td-pr002a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr002a').text(data.chr_wcenter);
+                            $('#td-start-time-pr002a').text(data.CHR_LS_START);
+                            $('#td-problem-pr002a').text(data.chr_linestop);
+                            $('#td-losstime-pr002a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr002a').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    socket.on('linestop_pr002d', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr002d').hide();
+                        }else{
+                            $('#tr-pr002d').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr002d').css('background','#A72185');
+                                $('#td-pr002d').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr002d').css('background','#2F318B');
+                                    $('#td-pr002d').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr002d').css('background','#ec3838');
+                                    $('#td-pr002d').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr002d').css('background','#FFF842');
+                                    $('#td-pr002d').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr002d').text(data.chr_wcenter);
+                            $('#td-start-time-pr002d').text(data.CHR_LS_START);
+                            $('#td-problem-pr002d').text(data.chr_linestop);
+                            $('#td-losstime-pr002d').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr002d').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pr002e', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr002e').hide();
+                        }else{
+                            $('#tr-pr002e').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr002e').css('background','#A72185');
+                                $('#td-pr002e').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr002e').css('background','#2F318B');
+                                    $('#td-pr002e').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr002e').css('background','#ec3838');
+                                    $('#td-pr002e').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr002e').css('background','#FFF842');
+                                    $('#td-pr002e').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr002e').text(data.chr_wcenter);
+                            $('#td-start-time-pr002e').text(data.CHR_LS_START);
+                            $('#td-problem-pr002e').text(data.chr_linestop);
+                            $('#td-losstime-pr002e').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr002e').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    socket.on('linestop_pr006i', function(data){
+                        if(data == 0){ 
+                            $('#tr-pr006i').hide();
+                        }else{
+                            $('#tr-pr006i').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pr006i').css('background','#A72185');
+                                $('#td-pr006i').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pr006i').css('background','#2F318B');
+                                    $('#td-pr006i').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pr006i').css('background','#ec3838');
+                                    $('#td-pr006i').css('color','#ffffff');
+                                }else{
+                                    $('#td-pr006i').css('background','#FFF842');
+                                    $('#td-pr006i').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pr006i').text(data.chr_wcenter);
+                            $('#td-start-time-pr006i').text(data.CHR_LS_START);
+                            $('#td-problem-pr006i').text(data.chr_linestop);
+                            $('#td-losstime-pr006i').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pr006i').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    socket.on('linestop_pc003a', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003a').hide();
+                        }else{
+                            $('#tr-pc003a').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003a').css('background','#A72185');
+                                $('#td-pc003a').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003a').css('background','#2F318B');
+                                    $('#td-pc003a').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003a').css('background','#ec3838');
+                                    $('#td-pc003a').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003a').css('background','#FFF842');
+                                    $('#td-pc003a').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003a').text(data.chr_wcenter);
+                            $('#td-start-time-pc003a').text(data.CHR_LS_START);
+                            $('#td-problem-pc003a').text(data.chr_linestop);
+                            $('#td-losstime-pc003a').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003a').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003b', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003b').hide();
+                        }else{
+                            $('#tr-pc003b').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003b').css('background','#A72185');
+                                $('#td-pc003b').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003b').css('background','#2F318B');
+                                    $('#td-pc003b').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003b').css('background','#ec3838');
+                                    $('#td-pc003b').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003b').css('background','#FFF842');
+                                    $('#td-pc003b').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003b').text(data.chr_wcenter);
+                            $('#td-start-time-pc003b').text(data.CHR_LS_START);
+                            $('#td-problem-pc003b').text(data.chr_linestop);
+                            $('#td-losstime-pc003b').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003b').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003c', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003c').hide();
+                        }else{
+                            $('#tr-pc003c').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003c').css('background','#A72185');
+                                $('#td-pc003c').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003c').css('background','#2F318B');
+                                    $('#td-pc003c').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003c').css('background','#ec3838');
+                                    $('#td-pc003c').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003c').css('background','#FFF842');
+                                    $('#td-pc003c').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003c').text(data.chr_wcenter);
+                            $('#td-start-time-pc003c').text(data.CHR_LS_START);
+                            $('#td-problem-pc003c').text(data.chr_linestop);
+                            $('#td-losstime-pc003c').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003c').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003d', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003d').hide();
+                        }else{
+                            $('#tr-pc003d').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003d').css('background','#A72185');
+                                $('#td-pc003d').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003d').css('background','#2F318B');
+                                    $('#td-pc003d').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003d').css('background','#ec3838');
+                                    $('#td-pc003d').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003d').css('background','#FFF842');
+                                    $('#td-pc003d').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003d').text(data.chr_wcenter);
+                            $('#td-start-time-pc003d').text(data.CHR_LS_START);
+                            $('#td-problem-pc003d').text(data.chr_linestop);
+                            $('#td-losstime-pc003d').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003d').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003e', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003e').hide();
+                        }else{
+                            $('#tr-pc003e').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003e').css('background','#A72185');
+                                $('#td-pc003e').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003e').css('background','#2F318B');
+                                    $('#td-pc003e').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003e').css('background','#ec3838');
+                                    $('#td-pc003e').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003e').css('background','#FFF842');
+                                    $('#td-pc003e').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003e').text(data.chr_wcenter);
+                            $('#td-start-time-pc003e').text(data.CHR_LS_START);
+                            $('#td-problem-pc003e').text(data.chr_linestop);
+                            $('#td-losstime-pc003e').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003e').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003f', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003f').hide();
+                        }else{
+                            $('#tr-pc003f').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003f').css('background','#A72185');
+                                $('#td-pc003f').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003f').css('background','#2F318B');
+                                    $('#td-pc003f').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003f').css('background','#ec3838');
+                                    $('#td-pc003f').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003f').css('background','#FFF842');
+                                    $('#td-pc003f').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003f').text(data.chr_wcenter);
+                            $('#td-start-time-pc003f').text(data.CHR_LS_START);
+                            $('#td-problem-pc003f').text(data.chr_linestop);
+                            $('#td-losstime-pc003f').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003f').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    socket.on('linestop_pc003g', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003g').hide();
+                        }else{
+                            $('#tr-pc003g').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003g').css('background','#A72185');
+                                $('#td-pc003g').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003g').css('background','#2F318B');
+                                    $('#td-pc003g').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003g').css('background','#ec3838');
+                                    $('#td-pc003g').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003g').css('background','#FFF842');
+                                    $('#td-pc003g').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003g').text(data.chr_wcenter);
+                            $('#td-start-time-pc003g').text(data.CHR_LS_START);
+                            $('#td-problem-pc003g').text(data.chr_linestop);
+                            $('#td-losstime-pc003g').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003g').text(data.CHR_USERNAME);
+                        }
+
+                    });
+                    
+                    socket.on('linestop_pc003i', function(data){
+                        if(data == 0){ 
+                            $('#tr-pc003i').hide();
+                        }else{
+                            $('#tr-pc003i').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc003i').css('background','#A72185');
+                                $('#td-pc003i').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc003i').css('background','#2F318B');
+                                    $('#td-pc003i').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc003i').css('background','#ec3838');
+                                    $('#td-pc003i').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc003i').css('background','#FFF842');
+                                    $('#td-pc003i').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc003i').text(data.chr_wcenter);
+                            $('#td-start-time-pc003i').text(data.CHR_LS_START);
+                            $('#td-problem-pc003i').text(data.chr_linestop);
+                            $('#td-losstime-pc003i').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc003i').text(data.CHR_USERNAME);
+                        }
+                    });
+
+                    if (socket_pc002p.connected == false){
+                        $('#tr-pc002p').hide();
+                    }
+                        
+                    socket_pc002p.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002p').hide();
+                        }else{
+                            $('#tr-pc002p').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002p').css('background','#A72185');
+                                $('#td-pc002p').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002p').css('background','#2F318B');
+                                    $('#td-pc002p').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002p').css('background','#ec3838');
+                                    $('#td-pc002p').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002p').css('background','#FFF842');
+                                    $('#td-pc002p').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002p').text(data.chr_wcenter);
+                            $('#td-start-time-pc002p').text(data.CHR_LS_START);
+                            $('#td-problem-pc002p').text(data.chr_linestop);
+                            $('#td-losstime-pc002p').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002p').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                    if (socket_pc002q.connected == false){
+                        $('#tr-pc002q').hide();
+                    }
+                        
+                    socket_pc002q.on('ls_detail', function(data){
+
+                        if(data == 0){ 
+                            $('#tr-pc002q').hide();
+                        }else{
+                            $('#tr-pc002q').show();
+
+                            if(data.TOTAL >= 7200){
+                                $('#td-pc002q').css('background','#A72185');
+                                $('#td-pc002q').css('color','#ffffff');
+                            }else{
+                                if(data.INT_FLG_FOLLOWUP == 2){
+                                    $('#td-pc002q').css('background','#2F318B');
+                                    $('#td-pc002q').css('color','#ffffff');
+                                }else if(data.INT_FLG_FOLLOWUP == 1){
+                                    $('#td-pc002q').css('background','#ec3838');
+                                    $('#td-pc002q').css('color','#ffffff');
+                                }else{
+                                    $('#td-pc002q').css('background','#FFF842');
+                                    $('#td-pc002q').css('color','#403E10');
+                                }
+                            }
+
+                            $('#td-pc002q').text(data.chr_wcenter);
+                            $('#td-start-time-pc002q').text(data.CHR_LS_START);
+                            $('#td-problem-pc002q').text(data.chr_linestop);
+                            $('#td-losstime-pc002q').text(data.TOTAL_IN_MINUTE);
+                            $('#td-followup-pc002q').text(data.CHR_USERNAME);
+                        }
+
+                    });
+
+                });
+
+            </script>
+
+        <!-- HEADER -->
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header" >
+                    <a class="navbar-brand"  href="#"><img src="img/logo30.png" alt=""></a>
+                </div> 
+                <ul class="nav navbar-brand">
+                    <li >
+                        <label style="color:white;">LINE STOP MACHINE MONITORING</label>
+                    </li>
+                </ul>
+                <ul class="nav navbar-brand-clock">
+                    <li >
+                        <label id='clock'></label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="container-table" id="table-ls" style="margin-top:70px;">
+                <thead>
+                        <tr>
+                            <th  class='grey'>Work Center</th>
+                            <th  class='grey'>Start Time</th>
+                            <th  class='grey'>Problem</th>
+                            <th  class='grey'>Duration (m)</th>
+                            <th  class='grey'>Followed Up By</th>
+                        </tr>
+                </thead>
+                <tbody>
+                    <tr style="display:none;" id="tr-ascc01">
+                            <td id="td-ascc01"></td>
+                            <td id="td-start-time-ascc01"></td>
+                            <td id="td-problem-ascc01"></td>
+                            <td id="td-losstime-ascc01"></td>
+                            <td id="td-followup-ascc01"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ascc02">
+                            <td id="td-ascc02"></td>
+                            <td id="td-start-time-ascc02"></td>
+                            <td id="td-problem-ascc02"></td>
+                            <td id="td-losstime-ascc02"></td>
+                            <td id="td-followup-ascc02"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ascc03">
+                            <td id="td-ascc03"></td>
+                            <td id="td-start-time-ascc03"></td>
+                            <td id="td-problem-ascc03"></td>
+                            <td id="td-losstime-ascc03"></td>
+                            <td id="td-followup-ascc03"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ascc04">
+                            <td id="td-ascc04"></td>
+                            <td id="td-start-time-ascc04"></td>
+                            <td id="td-problem-ascc04"></td>
+                            <td id="td-losstime-ascc04"></td>
+                            <td id="td-followup-ascc04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-ascc05">
+                        <td id="td-ascc05"></td>
+                        <td id="td-start-time-ascc05"></td>
+                        <td id="td-problem-ascc05"></td>
+                        <td id="td-losstime-ascc05"></td>
+                        <td id="td-followup-ascc05"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-ascd01">
+                            <td id="td-ascd01"></td>
+                            <td id="td-start-time-ascd01"></td>
+                            <td id="td-problem-ascd01"></td>
+                            <td id="td-losstime-ascd01"></td>
+                            <td id="td-followup-ascd01"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ascd02">
+                            <td id="td-ascd02"></td>
+                            <td id="td-start-time-ascd02"></td>
+                            <td id="td-problem-ascd02"></td>
+                            <td id="td-losstime-ascd02"></td>
+                            <td id="td-followup-ascd02"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ascd03">
+                            <td id="td-ascd03"></td>
+                            <td id="td-start-time-ascd03"></td>
+                            <td id="td-problem-ascd03"></td>
+                            <td id="td-losstime-ascd03"></td>
+                            <td id="td-followup-ascd03"></td>
+                        </tr>
+                    <tr style="display:none;" id="tr-asim01">
+                        <td id="td-asim01"></td>
+                        <td id="td-start-time-asim01"></td>
+                        <td id="td-problem-asim01"></td>
+                        <td id="td-losstime-asim01"></td>
+                        <td id="td-followup-asim01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asim02">
+                        <td id="td-asim02"></td>
+                        <td id="td-start-time-asim02"></td>
+                        <td id="td-problem-asim02"></td>
+                        <td id="td-losstime-asim02"></td>
+                        <td id="td-followup-asim02"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asim03">
+                        <td id="td-asim03"></td>
+                        <td id="td-start-time-asim03"></td>
+                        <td id="td-problem-asim03"></td>
+                        <td id="td-losstime-asim03"></td>
+                        <td id="td-followup-asim03"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asim04">
+                        <td id="td-asim04"></td>
+                        <td id="td-start-time-asim04"></td>
+                        <td id="td-problem-asim04"></td>
+                        <td id="td-losstime-asim04"></td>
+                        <td id="td-followup-asim04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asch01">
+                            <td id="td-asch01"></td>
+                            <td id="td-start-time-asch01"></td>
+                            <td id="td-problem-asch01"></td>
+                            <td id="td-losstime-asch01"></td>
+                            <td id="td-followup-asch01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asrh01">
+                            <td id="td-asrh01"></td>
+                            <td id="td-start-time-asrh01"></td>
+                            <td id="td-problem-asrh01"></td>
+                            <td id="td-losstime-asrh01"></td>
+                            <td id="td-followup-asrh01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asca01">
+                            <td id="td-asca01"></td>
+                            <td id="td-start-time-asca01"></td>
+                            <td id="td-problem-asca01"></td>
+                            <td id="td-losstime-asca01"></td>
+                            <td id="td-followup-asca01"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-asca02">
+                            <td id="td-asca02"></td>
+                            <td id="td-start-time-asca02"></td>
+                            <td id="td-problem-asca02"></td>
+                            <td id="td-losstime-asca02"></td>
+                            <td id="td-followup-asca02"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ashl01">
+                            <td id="td-ashl01"></td>
+                            <td id="td-start-time-ashl01"></td>
+                            <td id="td-problem-ashl01"></td>
+                            <td id="td-losstime-ashl01"></td>
+                            <td id="td-followup-ashl01"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-ashl02">
+                            <td id="td-ashl02"></td>
+                            <td id="td-start-time-ashl02"></td>
+                            <td id="td-problem-ashl02"></td>
+                            <td id="td-losstime-ashl02"></td>
+                            <td id="td-followup-ashl02"></td>
+                        </tr>
+
+                        <tr style="display:none;" id="tr-asdh01">
+                            <td id="td-asdh01"></td>
+                            <td id="td-start-time-asdh01"></td>
+                            <td id="td-problem-asdh01"></td>
+                            <td id="td-losstime-asdh01"></td>
+                            <td id="td-followup-asdh01"></td>
+                        </tr>
+                        <tr style="display:none;" id="tr-asdh02">
+                            <td id="td-asdh02"></td>
+                            <td id="td-start-time-asdh02"></td>
+                            <td id="td-problem-asdh02"></td>
+                            <td id="td-losstime-asdh02"></td>
+                            <td id="td-followup-asdh02"></td>
+                        </tr>
+                    <tr style="display:none;" id="tr-asdl03">
+                        <td id="td-asdl03"></td>
+                        <td id="td-start-time-asdl03"></td>
+                        <td id="td-problem-asdl03"></td>
+                        <td id="td-losstime-asdl03"></td>
+                        <td id="td-followup-asdl03"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl04">
+                        <td id="td-asdl04"></td>
+                        <td id="td-start-time-asdl04"></td>
+                        <td id="td-problem-asdl04"></td>
+                        <td id="td-losstime-asdl04"></td>
+                        <td id="td-followup-asdl04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl05">
+                        <td id="td-asdl05"></td>
+                        <td id="td-start-time-asdl05"></td>
+                        <td id="td-problem-asdl05"></td>
+                        <td id="td-losstime-asdl05"></td>
+                        <td id="td-followup-asdl05"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl07">
+                        <td id="td-asdl07"></td>
+                        <td id="td-start-time-asdl07"></td>
+                        <td id="td-problem-asdl07"></td>
+                        <td id="td-losstime-asdl07"></td>
+                        <td id="td-followup-asdl07"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl08">
+                        <td id="td-asdl08"></td>
+                        <td id="td-start-time-asdl08"></td>
+                        <td id="td-problem-asdl08"></td>
+                        <td id="td-losstime-asdl08"></td>
+                        <td id="td-followup-asdl08"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl09">
+                        <td id="td-asdl09"></td>
+                        <td id="td-start-time-asdl09"></td>
+                        <td id="td-problem-asdl09"></td>
+                        <td id="td-losstime-asdl09"></td>
+                        <td id="td-followup-asdl09"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdl10">
+                        <td id="td-asdl10"></td>
+                        <td id="td-start-time-asdl10"></td>
+                        <td id="td-problem-asdl10"></td>
+                        <td id="td-losstime-asdl10"></td>
+                        <td id="td-followup-asdl10"></td>
+                    </tr>
+                     <tr style="display:none;" id="tr-asdl12">
+                        <td id="td-asdl12"></td>
+                        <td id="td-start-time-asdl12"></td>
+                        <td id="td-problem-asdl12"></td>
+                        <td id="td-losstime-asdl12"></td>
+                        <td id="td-followup-asdl12"></td>
+                    </tr>
+                     <tr style="display:none;" id="tr-asdl13">
+                        <td id="td-asdl13"></td>
+                        <td id="td-start-time-asdl13"></td>
+                        <td id="td-problem-asdl13"></td>
+                        <td id="td-losstime-asdl13"></td>
+                        <td id="td-followup-asdl13"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf01">
+                        <td id="td-asdf01"></td>
+                        <td id="td-start-time-asdf01"></td>
+                        <td id="td-problem-asdf01"></td>
+                        <td id="td-losstime-asdf01"></td>
+                        <td id="td-followup-asdf01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf02">
+                        <td id="td-asdf02"></td>
+                        <td id="td-start-time-asdf02"></td>
+                        <td id="td-problem-asdf02"></td>
+                        <td id="td-losstime-asdf02"></td>
+                        <td id="td-followup-asdf02"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf03">
+                        <td id="td-asdf03"></td>
+                        <td id="td-start-time-asdf03"></td>
+                        <td id="td-problem-asdf03"></td>
+                        <td id="td-losstime-asdf03"></td>
+                        <td id="td-followup-asdf03"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf04">
+                        <td id="td-asdf04"></td>
+                        <td id="td-start-time-asdf04"></td>
+                        <td id="td-problem-asdf04"></td>
+                        <td id="td-losstime-asdf04"></td>
+                        <td id="td-followup-asdf04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf05">
+                        <td id="td-asdf05"></td>
+                        <td id="td-start-time-asdf05"></td>
+                        <td id="td-problem-asdf05"></td>
+                        <td id="td-losstime-asdf05"></td>
+                        <td id="td-followup-asdf05"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf06">
+                        <td id="td-asdf06"></td>
+                        <td id="td-start-time-asdf06"></td>
+                        <td id="td-problem-asdf06"></td>
+                        <td id="td-losstime-asdf06"></td>
+                        <td id="td-followup-asdf06"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf07">
+                        <td id="td-asdf07"></td>
+                        <td id="td-start-time-asdf07"></td>
+                        <td id="td-problem-asdf07"></td>
+                        <td id="td-losstime-asdf07"></td>
+                        <td id="td-followup-asdf07"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf08">
+                        <td id="td-asdf08"></td>
+                        <td id="td-start-time-asdf08"></td>
+                        <td id="td-problem-asdf08"></td>
+                        <td id="td-losstime-asdf08"></td>
+                        <td id="td-followup-asdf08"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf09">
+                        <td id="td-asdf09"></td>
+                        <td id="td-start-time-asdf09"></td>
+                        <td id="td-problem-asdf09"></td>
+                        <td id="td-losstime-asdf09"></td>
+                        <td id="td-followup-asdf09"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-asdf10">
+                        <td id="td-asdf10"></td>
+                        <td id="td-start-time-asdf10"></td>
+                        <td id="td-problem-asdf10"></td>
+                        <td id="td-losstime-asdf10"></td>
+                        <td id="td-followup-asdf10"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-rfdf01">
+                        <td id="td-rfdf01"></td>
+                        <td id="td-start-time-rfdf01"></td>
+                        <td id="td-problem-rfdf01"></td>
+                        <td id="td-losstime-rfdf01"></td>
+                        <td id="td-followup-rfdf01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-rfdf02">
+                        <td id="td-rfdf02"></td>
+                        <td id="td-start-time-rfdf02"></td>
+                        <td id="td-problem-rfdf02"></td>
+                        <td id="td-losstime-rfdf02"></td>
+                        <td id="td-followup-rfdf02"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-rfdf03">
+                        <td id="td-rfdf03"></td>
+                        <td id="td-start-time-rfdf03"></td>
+                        <td id="td-problem-rfdf03"></td>
+                        <td id="td-losstime-rfdf03"></td>
+                        <td id="td-followup-rfdf03"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-rfdf04">
+                        <td id="td-rfdf04"></td>
+                        <td id="td-start-time-rfdf04"></td>
+                        <td id="td-problem-rfdf04"></td>
+                        <td id="td-losstime-rfdf04"></td>
+                        <td id="td-followup-rfdf04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-rfdf05">
+                        <td id="td-rfdf05"></td>
+                        <td id="td-start-time-rfdf05"></td>
+                        <td id="td-problem-rfdf05"></td>
+                        <td id="td-losstime-rfdf05"></td>
+                        <td id="td-followup-rfdf05"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-wedf01">
+                        <td id="td-wedf01"></td>
+                        <td id="td-start-time-wedf01"></td>
+                        <td id="td-problem-wedf01"></td>
+                        <td id="td-losstime-wedf01"></td>
+                        <td id="td-followup-wedf01"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-wedf04">
+                        <td id="td-wedf04"></td>
+                        <td id="td-start-time-wedf04"></td>
+                        <td id="td-problem-wedf04"></td>
+                        <td id="td-losstime-wedf04"></td>
+                        <td id="td-followup-wedf04"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-wedf08">
+                        <td id="td-wedf08"></td>
+                        <td id="td-start-time-wedf08"></td>
+                        <td id="td-problem-wedf08"></td>
+                        <td id="td-losstime-wedf08"></td>
+                        <td id="td-followup-wedf08"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-wedf10">
+                        <td id="td-wedf10"></td>
+                        <td id="td-start-time-wedf10"></td>
+                        <td id="td-problem-wedf10"></td>
+                        <td id="td-losstime-wedf10"></td>
+                        <td id="td-followup-wedf10"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-wedf15">
+                        <td id="td-wedf15"></td>
+                        <td id="td-start-time-wedf15"></td>
+                        <td id="td-problem-wedf15"></td>
+                        <td id="td-losstime-wedf15"></td>
+                        <td id="td-followup-wedf15"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr003a">
+                        <td id="td-pr003a"></td>
+                        <td id="td-start-time-pr003a"></td>
+                        <td id="td-problem-pr003a"></td>
+                        <td id="td-losstime-pr003a"></td>
+                        <td id="td-followup-pr003a"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr003b">
+                        <td id="td-pr003b"></td>
+                        <td id="td-start-time-pr003b"></td>
+                        <td id="td-problem-pr003b"></td>
+                        <td id="td-losstime-pr003b"></td>
+                        <td id="td-followup-pr003b"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr003c">
+                        <td id="td-pr003c"></td>
+                        <td id="td-start-time-pr003c"></td>
+                        <td id="td-problem-pr003c"></td>
+                        <td id="td-losstime-pr003c"></td>
+                        <td id="td-followup-pr003c"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr004c">
+                        <td id="td-pr004c"></td>
+                        <td id="td-start-time-pr004c"></td>
+                        <td id="td-problem-pr004c"></td>
+                        <td id="td-losstime-pr004c"></td>
+                        <td id="td-followup-pr004c"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr005b">
+                        <td id="td-pr005b"></td>
+                        <td id="td-start-time-pr005b"></td>
+                        <td id="td-problem-pr005b"></td>
+                        <td id="td-losstime-pr005b"></td>
+                        <td id="td-followup-pr005b"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr001a">
+                        <td id="td-pr001a"></td>
+                        <td id="td-start-time-pr001a"></td>
+                        <td id="td-problem-pr001a"></td>
+                        <td id="td-losstime-pr001a"></td>
+                        <td id="td-followup-pr001a"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr001b">
+                        <td id="td-pr001b"></td>
+                        <td id="td-start-time-pr001b"></td>
+                        <td id="td-problem-pr001b"></td>
+                        <td id="td-losstime-pr001b"></td>
+                        <td id="td-followup-pr001b"></td>
+                    </tr>
+                <tr style="display:none;" id="tr-pr002a">
+                    <td id="td-pr002a"></td>
+                    <td id="td-start-time-pr002a"></td>
+                    <td id="td-problem-pr002a"></td>
+                    <td id="td-losstime-pr002a"></td>
+                    <td id="td-followup-pr002a"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr002b">
+                    <td id="td-pr002b"></td>
+                    <td id="td-start-time-pr002b"></td>
+                    <td id="td-problem-pr002b"></td>
+                    <td id="td-losstime-pr002b"></td>
+                    <td id="td-followup-pr002b"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr002c">
+                    <td id="td-pr002c"></td>
+                    <td id="td-start-time-pr002c"></td>
+                    <td id="td-problem-pr002c"></td>
+                    <td id="td-losstime-pr002c"></td>
+                    <td id="td-followup-pr002c"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr002d">
+                    <td id="td-pr002d"></td>
+                    <td id="td-start-time-pr002d"></td>
+                    <td id="td-problem-pr002d"></td>
+                    <td id="td-losstime-pr002d"></td>
+                    <td id="td-followup-pr002d"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr002e">
+                        <td id="td-pr002e"></td>
+                        <td id="td-start-time-pr002e"></td>
+                        <td id="td-problem-pr002e"></td>
+                        <td id="td-losstime-pr002e"></td>
+                        <td id="td-followup-pr002e"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr006i">
+                        <td id="td-pr006i"></td>
+                        <td id="td-start-time-pr006i"></td>
+                        <td id="td-problem-pr006i"></td>
+                        <td id="td-losstime-pr006i"></td>
+                        <td id="td-followup-pr006i"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pr006q">
+                        <td id="td-pr006q"></td>
+                        <td id="td-start-time-pr006q"></td>
+                        <td id="td-problem-pr006q"></td>
+                        <td id="td-losstime-pr006q"></td>
+                        <td id="td-followup-pr006q"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr007c">
+                        <td id="td-pr007c"></td>
+                        <td id="td-start-time-pr007c"></td>
+                        <td id="td-problem-pr007c"></td>
+                        <td id="td-losstime-pr007c"></td>
+                        <td id="td-followup-pr007c"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr008b">
+                        <td id="td-pr008b"></td>
+                        <td id="td-start-time-pr008b"></td>
+                        <td id="td-problem-pr008b"></td>
+                        <td id="td-losstime-pr008b"></td>
+                        <td id="td-followup-pr008b"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pr009b">
+                        <td id="td-pr009b"></td>
+                        <td id="td-start-time-pr009b"></td>
+                        <td id="td-problem-pr009b"></td>
+                        <td id="td-losstime-pr009b"></td>
+                        <td id="td-followup-pr009b"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pc001a">
+                        <td id="td-pc001a"></td>
+                        <td id="td-start-time-pc001a"></td>
+                        <td id="td-problem-pc001a"></td>
+                        <td id="td-losstime-pc001a"></td>
+                        <td id="td-followup-pc001a"></td>
+                    </tr>
+                    <tr style="display:none;" id="tr-pc001b">
+                        <td id="td-pc001b"></td>
+                        <td id="td-start-time-pc001b"></td>
+                        <td id="td-problem-pc001b"></td>
+                        <td id="td-losstime-pc001b"></td>
+                        <td id="td-followup-pc001b"></td>
+                    </tr>
+                <tr style="display:none;" id="tr-pc001c">
+                    <td id="td-pc001c"></td>
+                    <td id="td-start-time-pc001c"></td>
+                    <td id="td-problem-pc001c"></td>
+                    <td id="td-losstime-pc001c"></td>
+                    <td id="td-followup-pc001c"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc001d">
+                    <td id="td-pc001d"></td>
+                    <td id="td-start-time-pc001d"></td>
+                    <td id="td-problem-pc001d"></td>
+                    <td id="td-losstime-pc001d"></td>
+                    <td id="td-followup-pc001d"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003a">
+                    <td id="td-pc003a"></td>
+                    <td id="td-start-time-pc003a"></td>
+                    <td id="td-problem-pc003a"></td>
+                    <td id="td-losstime-pc003a"></td>
+                    <td id="td-followup-pc003a"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003b">
+                    <td id="td-pc003b"></td>
+                    <td id="td-start-time-pc003b"></td>
+                    <td id="td-problem-pc003b"></td>
+                    <td id="td-losstime-pc003b"></td>
+                    <td id="td-followup-pc003b"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003c">
+                    <td id="td-pc003c"></td>
+                    <td id="td-start-time-pc003c"></td>
+                    <td id="td-problem-pc003c"></td>
+                    <td id="td-losstime-pc003c"></td>
+                    <td id="td-followup-pc003c"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003d">
+                    <td id="td-pc003d"></td>
+                    <td id="td-start-time-pc003d"></td>
+                    <td id="td-problem-pc003d"></td>
+                    <td id="td-losstime-pc003d"></td>
+                    <td id="td-followup-pc003d"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003e">
+                    <td id="td-pc003e"></td>
+                    <td id="td-start-time-pc003e"></td>
+                    <td id="td-problem-pc003e"></td>
+                    <td id="td-losstime-pc003e"></td>
+                    <td id="td-followup-pc003e"></td>
+                </tr>
+                 <tr style="display:none;" id="tr-pc003f">
+                    <td id="td-pc003f"></td>
+                    <td id="td-start-time-pc003f"></td>
+                    <td id="td-problem-pc003f"></td>
+                    <td id="td-losstime-pc003f"></td>
+                    <td id="td-followup-pc003f"></td>
+                </tr>
+                 <tr style="display:none;" id="tr-pc003g">
+                    <td id="td-pc003g"></td>
+                    <td id="td-start-time-pc003g"></td>
+                    <td id="td-problem-pc003g"></td>
+                    <td id="td-losstime-pc003g"></td>
+                    <td id="td-followup-pc003g"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc003i">
+                    <td id="td-pc003i"></td>
+                    <td id="td-start-time-pc003i"></td>
+                    <td id="td-problem-pc003i"></td>
+                    <td id="td-losstime-pc003i"></td>
+                    <td id="td-followup-pc003i"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002p">
+                    <td id="td-pc002p"></td>
+                    <td id="td-start-time-pc002p"></td>
+                    <td id="td-problem-pc002p"></td>
+                    <td id="td-losstime-pc002p"></td>
+                    <td id="td-followup-pc002p"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002q">
+                    <td id="td-pc002q"></td>
+                    <td id="td-start-time-pc002q"></td>
+                    <td id="td-problem-pc002q"></td>
+                    <td id="td-losstime-pc002q"></td>
+                    <td id="td-followup-pc002q"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002a">
+                    <td id="td-pc002a"></td>
+                    <td id="td-start-time-pc002a"></td>
+                    <td id="td-problem-pc002a"></td>
+                    <td id="td-losstime-pc002a"></td>
+                    <td id="td-followup-pc002a"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002f">
+                    <td id="td-pc002f"></td>
+                    <td id="td-start-time-pc002f"></td>
+                    <td id="td-problem-pc002f"></td>
+                    <td id="td-losstime-pc002f"></td>
+                    <td id="td-followup-pc002f"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002l">
+                    <td id="td-pc002l"></td>
+                    <td id="td-start-time-pc002l"></td>
+                    <td id="td-problem-pc002l"></td>
+                    <td id="td-losstime-pc002l"></td>
+                    <td id="td-followup-pc002l"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002m">
+                    <td id="td-pc002m"></td>
+                    <td id="td-start-time-pc002m"></td>
+                    <td id="td-problem-pc002m"></td>
+                    <td id="td-losstime-pc002m"></td>
+                    <td id="td-followup-pc002m"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002o">
+                    <td id="td-pc002o"></td>
+                    <td id="td-start-time-pc002o"></td>
+                    <td id="td-problem-pc002o"></td>
+                    <td id="td-losstime-pc002o"></td>
+                    <td id="td-followup-pc002o"></td>
+                </tr>
+                <tr style="display:none;" id="tr-pc002r">
+                    <td id="td-pc002r"></td>
+                    <td id="td-start-time-pc002r"></td>
+                    <td id="td-problem-pc002r"></td>
+                    <td id="td-losstime-pc002r"></td>
+                    <td id="td-followup-pc002r"></td>
+                </tr>
+
+            </tbody>
+        </table>
+
+        <div style="width:300px; height:100px; color:#262626;  position: fixed; z-index: 10; bottom: 0px; left: 0px; height: 120px;">
+            <div class="col-sm-6 col-lg-12">
+                <div style="height:110px;width:450px;background: white;padding:5px;position: absolute;">
+                    <span style="font-weight: 800;font-size: 1.5em;margin-left:10px;">L E G E N D S</span>
+                    <table style="width:100%;">
+                        <tr style="border-style: solid;border-width: 10px;border-color: white;">
+                            <td style="background:#FEFE00;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
+                            <td style="text-align:right;font-weight:600;width:30%;">STAND BY</td>
+                            <td style="width:5%"></td>
+                            <td style="background:#036BC4;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
+                            <td style="text-align:right;font-weight:600;width:30%;">ON REPAIR</td>
+                        </tr>
+                        
+                        <tr style="border-style: solid;border-width: 10px;border-color: white;">
+                            <td style="background:#EF484F;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
+                            <td style="text-align:right;font-weight:600;width:30%;">NEED FOLLOW UP</td>
+                            <td style="width:5%"></td>
+                            <td style="background:#A72185;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
+                            <td style="text-align:right;font-weight:600;width:30%;">> 2 HOURS</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>	
+        </div>
+
+    </body>
+</html>
+
+<script>
+
+startTime();
+
+function startTime() {
+    var today = new Date();
+    var h = today.getHours();
+    var m = today.getMinutes();
+    var s = today.getSeconds();
+    if (m < 10) {
+        m = "0" + m;
+    };
+    if (s < 10) {
+        s = "0" + s;
+    };
+    $('#clock').html(h + ":" + m + ":" + s);
+    var t = setTimeout(startTime, 500);
+}
+
+</script>

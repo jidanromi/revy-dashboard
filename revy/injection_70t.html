@@ -1,0 +1,3029 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Dashboard Production</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="author" content="notgoodsolution">
+
+        <link href="css/bootstrap.css" rel="stylesheet">
+        <link href="css/main.css" rel="stylesheet">
+        <link href="css/font-style.css" rel="stylesheet">
+        <script type="text/javascript" src="js/jquery-latest.js"></script>
+        <script type="text/javascript" src="js/bootstrap.js"></script>
+        <link href="css/my-slider.css" rel="stylesheet"/>
+        <script type="text/javascript" src="js/ism-2.2.min.js"></script>
+        <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
+        <script src="/socket.io/socket.io.js"></script>
+
+        <style type="text/css">
+            body {
+                padding-top: 80px;
+            }
+        </style>
+<style>
+    .dropbtn {
+        background-color: #252525;
+        color: #9A9791;
+        padding: 15px;
+        font-size: 15px;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .dropbtn:hover, .dropbtn:focus {
+        color: white;
+        /* background-color:black; */
+        outline: none;
+    }
+    
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #ffffff;
+        min-width: 160px;
+        overflow: auto;
+        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+        z-index: 1;
+    }
+    
+    .dropdown-content a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+    
+    .dropdown a:hover {background-color: #f1f1f1}
+    
+    .show {display:block;}
+    </style>
+
+    </head>
+    <body>
+
+        <script>
+            /* When the user clicks on the button, 
+            toggle between hiding and showing the dropdown content */
+            function myFunction_doorframe() {
+                document.getElementById("doorframe_dd").classList.toggle("show");
+            }
+
+            function myFunction() {
+                document.getElementById("Stamping_dd").classList.toggle("show");
+            }
+
+            function myFunction_injection() {
+                document.getElementById("Injection_dd").classList.toggle("show");
+            }
+            
+            // Close the dropdown if the user clicks outside of it
+            window.onclick = function(event) {
+              if (!event.target.matches('.dropbtn')) {
+            
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                var i;
+                for (i = 0; i < dropdowns.length; i++) {
+                  var openDropdown = dropdowns[i];
+                  if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                  }
+                }
+              }
+            }
+        </script>
+        
+        <!-- NAVIGATION MENU -->
+
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="http://192.168.0.231/AIS_PP/index.php"><img src="img/logo30.png" alt=""></a>
+                </div> 
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <div class="dropdown">
+                            <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                            <div id="doorframe_dd" class="dropdown-content">
+                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button style="background:black;color:white;" onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                            <div id="Injection_dd" class="dropdown-content">
+                                <li  style="background:whitesmoke;color:#2d2d2d;"><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button onclick="myFunction()" class="dropbtn">Stamping</button>
+                            <div id="Stamping_dd" class="dropdown-content">
+                                <li><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                                <li><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                                <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- container -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- ASCC01 -->
+                    <div href="#myModal-pc001a" data-toggle="modal" class="half-unit" id="half-unit-pc001a">
+                        <dtitle id="ot-pc001a"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001a"></span> <bold id="percentage-pc001a"></bold><span id="workcenter-pc001a">Loading...</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001a"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001a"></span></marquee>
+                        </div>
+                    </div>
+
+
+                    <!-- ASCD01 -->
+                    <div href="#myModal-pc001e" data-toggle="modal" class="half-unit" id="half-unit-pc001e">
+                        <dtitle id="ot-pc001e"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001e"></span> <bold id="percentage-pc001e"></bold><span id="workcenter-pc001e">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001e"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001e"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- ASCC02 -->
+                    <div href="#myModal-pc001b" data-toggle="modal" class="half-unit" id="half-unit-pc001b">
+                        <dtitle id="ot-pc001b"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001b"></span> <bold id="percentage-pc001b"></bold><span id="workcenter-pc001b">Loading...</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001b"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001b"></span></marquee>
+                        </div>
+                    </div>
+
+
+                    <!-- pc001F -->
+                    <div href="#myModal-pc001f" data-toggle="modal" class="half-unit" id="half-unit-pc001f">
+                        <dtitle id="ot-pc001f"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001f"></span> <bold id="percentage-pc001f"></bold><span id="workcenter-pc001f">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001f"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001f"></span></marquee>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- pc001C -->
+                    <div href="#myModal-pc001c" data-toggle="modal" class="half-unit" id="half-unit-pc001c">
+                        <dtitle id="ot-pc001c"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001c"></span> <bold id="percentage-pc001c"></bold><span id="workcenter-pc001c">Loading...</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001c"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001c"></span></marquee>
+                        </div>
+                    </div>
+
+                    <!-- ASCD03 -->
+                    <div href="#myModal-pc001g" data-toggle="modal" class="half-unit" id="half-unit-pc001g">
+                        <dtitle id="ot-pc001g"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001g"></span> <bold id="percentage-pc001g"></bold><span id="workcenter-pc001g">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001g"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001g"></span></marquee>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- pc001D -->
+                    <div href="#myModal-pc001d" data-toggle="modal" class="half-unit" id="half-unit-pc001d">
+                        <dtitle id="ot-pc001d"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001d"></span> <bold id="percentage-pc001d"></bold><span id="workcenter-pc001d">Loading...</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001d"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001d"></span></marquee>
+                        </div>
+                    </div>
+
+                    <!-- ASCD04 -->
+                    <div href="#myModal-pc001i" data-toggle="modal" class="half-unit" id="half-unit-pc001i">
+                        <dtitle id="ot-pc001i"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-pc001i"></span> <bold id="percentage-pc001i"></bold><span id="workcenter-pc001i">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-pc001i"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-pc001i"></span></marquee>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /row -->
+
+            <div class="row">
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- ASIM01 -->
+                    <div href="#myModal-asdf0x" data-toggle="modal" class="half-unit" id="half-unit-asdf0x">
+                        <dtitle id="ot-asdf0x"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-asdf0x"></span> <bold id="percentage-asdf0x"></bold><span id="workcenter-asdf0x">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-asdf0x"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-asdf0x"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- ASIM02 -->
+                    <div href="#myModal-asdf0x" data-toggle="modal" class="half-unit" id="half-unit-asdf0x">
+                        <dtitle id="ot-asdf0x"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-asdf0x"></span> <bold id="percentage-asdf0x"></bold><span id="workcenter-asdf0x">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-asdf0x"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-asdf0x"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <!-- ASIM03 -->
+                    <div href="#myModal-asdf0x" data-toggle="modal" class="half-unit" id="half-unit-asdf0x">
+                        <dtitle id="ot-asdf0x"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-asdf0x"></span> <bold id="percentage-asdf0x"></bold><span id="workcenter-asdf0x">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-asdf0x"></p>                           
+                            </div>                            
+                            <marquee><span class="message" id="status-asdf0x"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+
+                    <div href="#myModal-asim0x" data-toggle="modal" class="half-unit" id="half-unit-asim0x">
+                        <dtitle id="ot-asim0x"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-asim0x"></span> <bold id="percentage-asim0x"></bold><span id="workcenter-asim0x">-</span></p>
+                            <div class="text">                                
+                                <p class="overtime" id="shift-asim0x"></p>                            
+                            </div>                            
+                            <marquee><span class="message" id="status-asim0x"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal pc001a-->
+        <div class="modal fade" id="myModal-pc001a" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="modal-title-pc001a"></h4>
+                    </div>
+                    <div class="modal-body">
+                      
+                          
+                            <div class="form-group">
+
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                                <thead>
+                                                    <tr style="background: #4B4B4B;color:#fff;">
+                                                        <th colspan="12">EFFECTIFITY RECORDS (%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tr style="background: #F6F6F6;color:#4B4B4B;text-align:center;font-weight:600">
+                                                    <td style="width:40px;" class="jam1-pc001a">1</td>
+                                                    <td style="width:40px"  class="jam2-pc001a">2</td>
+                                                    <td style="width:40px"  class="jam3-pc001a">3</td>
+                                                    <td style="width:40px"  class="jam4-pc001a">4</td>
+                                                    <td style="width:40px"  class="jam5-pc001a">5</td>
+                                                    <td style="width:40px"  class="jam6-pc001a">6</td>
+                                                    <td style="width:40px"  class="jam7-pc001a">7</td>
+                                                    <td style="width:40px"  class="jam8-pc001a">8</td>
+                                                    <td style="width:40px"  class="jam9-pc001a">9</td>
+                                                    <td style="width:40px"  class="jam10-pc001a">10</td>
+                                                    <td style="width:40px"  class="jam11-pc001a">11</td>
+                                                    <td style="width:40px"  class="jam12-pc001a">12</td>
+                                                </tr>
+                                                <tr style="color: #4B4B4B;text-align:center">
+                                                    <td id="eff-act1-pc001a"></td>
+                                                    <td id="eff-act2-pc001a"></td>
+                                                    <td id="eff-act3-pc001a"></td>
+                                                    <td id="eff-act4-pc001a"></td>
+                                                    <td id="eff-act5-pc001a"></td>
+                                                    <td id="eff-act6-pc001a"></td>
+                                                    <td id="eff-act7-pc001a"></td>
+                                                    <td id="eff-act8-pc001a"></td>
+                                                    <td id="eff-act9-pc001a"></td>
+                                                    <td id="eff-act10-pc001a"></td>
+                                                    <td id="eff-act11-pc001a"></td>
+                                                    <td id="eff-act12-pc001a"></td>
+                                                </tr>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Target 1 Shift</td>
+                                                    <td><label id="target-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td >Cust. Requirement</td>
+                                                    <td><label id="plan-tt-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target Production</td>
+                                                    <td><label id="plan-ct-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual Production</td>
+                                                    <td><label id="actual-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Takt time</td>
+                                                    <td><label id="tt-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target CT</td>
+                                                    <td><label id="ct-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual CT</td>
+                                                    <td><label id="actual-ct-pc001a"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th style="text-align:center;">LINE STOP</th>
+                                                    <th style="text-align:center;">FREKUENSI</th>
+                                                    <th style="text-align:center;">MINUTE(S)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Dandory</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-dandori-pc001a"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-dandori-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Henkaten</td>
+                                                        <td style="text-align:center;"><label id="frekuensi-henkaten-pc001a"></label></td>
+                                                        <td style="text-align:center;"><label id="minutes-henkaten-pc001a"></label></td>
+                                                    </tr>
+                                                <tr>
+                                                    <td>Breakdown</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-breakdown-pc001a"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-breakdown-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Mat. Shortage</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-shortage-pc001a"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-shortage-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Quality</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-quality-pc001a"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-quality-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Others</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-others-pc001a"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-others-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L</td>
+                                                    <td style="text-align:center;"><label id="minutes-total-pc001a"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="3">OTHER DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>P/N - B/N</td>
+                                                    <td><label id="part-no-pc001a"></label> - <label id="back-no-pc001a"></label></td>
+                                                    <td><label id="qty-ok-pc001a"></label></td> <!--<label id="qty-ng-pc001a"></label>-->
+                                                </tr>
+                                                <tr>
+                                                    <td >Part Name</td>
+                                                    <td><label id="part-name-pc001a"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Dandori</td>
+                                                    <td><label id="dandori-pc001a"></label></td>
+                                                    <td><label></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Man Power</td>
+                                                    <td><label id="mp-pc001a"></label></td>
+                                                    <td ></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Lastman</td>
+                                                    <td><label id="lastman-pc001a"></label></td>
+                                                    <td><label id="contact-pc001a"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>JP/Leader</td>
+                                                    <td><label id="pic-line-pc001a"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Status</td>
+                                                    <td><label id="status-detail-pc001a"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-pc001a">
+                                            <div class="container bootstrap snippet">
+                                                <div class="row">
+                                                    <div class="col-md-13">
+                                                        <div class="portlet portlet-default">
+                                                            <div class="portlet-heading" style="background:#1E201F;">
+                                                                <div class="portlet-title">
+                                                                    <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                                </div>
+                                                                
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                            <div id="chat" class="panel-collapse collapse in">
+                                                                <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <p class="text-center text-muted small" id="date-pc001a"></p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id='comment-pc001a' style="font-size:9pt;">
+                                                                    </div>
+                                                                </div>
+                                                                <!-- <div class="portlet-footer">
+                                                                    <form role="form">
+                                                                        <div class="form-group">
+                                                                            <textarea class="form-control" id="comment" placeholder="Enter message..."></textarea>
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <button type="button" class="btn btn-default pull-right">Send</button>
+                                                                            <div class="clearfix"></div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- /.col-md-4 -->
+                                                </div>
+                                            </div>
+                                    </div>
+        
+                            </div>
+        
+
+                    </div>
+                    <div class="modal-footer">
+                        <a target="_blank" id="link_pc001a" class="btn btn-success">Report Performance</a>
+                        <a target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/PC001A" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal pc001b-->
+        <div class="modal fade" id="myModal-pc001b" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="modal-title-pc001b"></h4>
+                    </div>
+                    <div class="modal-body">
+                        
+                          
+                            <div class="form-group">
+
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                                <thead>
+                                                    <tr style="background: #4B4B4B;color:#fff;">
+                                                        <th colspan="12">EFFECTIFITY RECORDS (%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tr style="background: #F6F6F6;color:#4B4B4B;text-align:center;font-weight:600">
+                                                    <td style="width:40px;" class="jam1-pc001b">1</td>
+                                                    <td style="width:40px"  class="jam2-pc001b">2</td>
+                                                    <td style="width:40px"  class="jam3-pc001b">3</td>
+                                                    <td style="width:40px"  class="jam4-pc001b">4</td>
+                                                    <td style="width:40px"  class="jam5-pc001b">5</td>
+                                                    <td style="width:40px"  class="jam6-pc001b">6</td>
+                                                    <td style="width:40px"  class="jam7-pc001b">7</td>
+                                                    <td style="width:40px"  class="jam8-pc001b">8</td>
+                                                    <td style="width:40px"  class="jam9-pc001b">9</td>
+                                                    <td style="width:40px"  class="jam10-pc001b">10</td>
+                                                    <td style="width:40px"  class="jam11-pc001b">11</td>
+                                                    <td style="width:40px"  class="jam12-pc001b">12</td>
+                                                </tr>
+                                                <tr style="color: #4B4B4B;text-align:center">
+                                                    <td id="eff-act1-pc001b"></td>
+                                                    <td id="eff-act2-pc001b"></td>
+                                                    <td id="eff-act3-pc001b"></td>
+                                                    <td id="eff-act4-pc001b"></td>
+                                                    <td id="eff-act5-pc001b"></td>
+                                                    <td id="eff-act6-pc001b"></td>
+                                                    <td id="eff-act7-pc001b"></td>
+                                                    <td id="eff-act8-pc001b"></td>
+                                                    <td id="eff-act9-pc001b"></td>
+                                                    <td id="eff-act10-pc001b"></td>
+                                                    <td id="eff-act11-pc001b"></td>
+                                                    <td id="eff-act12-pc001b"></td>
+                                                </tr>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Target 1 Shift</td>
+                                                    <td><label id="target-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td >Cust. Requirement</td>
+                                                    <td><label id="plan-tt-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target Production</td>
+                                                    <td><label id="plan-ct-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual Production</td>
+                                                    <td><label id="actual-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Takt time</td>
+                                                    <td><label id="tt-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target CT</td>
+                                                    <td><label id="ct-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual CT</td>
+                                                    <td><label id="actual-ct-pc001b"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th style="text-align:center;">LINE STOP</th>
+                                                    <th style="text-align:center;">FREKUENSI</th>
+                                                    <th style="text-align:center;">MINUTE(S)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Dandory</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-dandori-pc001b"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-dandori-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Henkaten</td>
+                                                        <td style="text-align:center;"><label id="frekuensi-henkaten-pc001b"></label></td>
+                                                        <td style="text-align:center;"><label id="minutes-henkaten-pc001b"></label></td>
+                                                    </tr>
+                                                <tr>
+                                                    <td>Breakdown</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-breakdown-pc001b"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-breakdown-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Mat. Shortage</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-shortage-pc001b"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-shortage-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Quality</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-quality-pc001b"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-quality-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Others</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-others-pc001b"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-others-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L</td>
+                                                    <td style="text-align:center;"><label id="minutes-total-pc001b"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="3">OTHER DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>P/N - B/N</td>
+                                                    <td><label id="part-no-pc001b"></label> - <label id="back-no-pc001b"></label></td>
+                                                    <td><label id="qty-ok-pc001b"></label></td> <!--<label id="qty-ng-pc001b"></label>-->
+                                                </tr>
+                                                <tr>
+                                                    <td >Part Name</td>
+                                                    <td><label id="part-name-pc001b"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Dandori</td>
+                                                    <td><label id="dandori-pc001b"></label></td>
+                                                    <td><label></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Man Power</td>
+                                                    <td><label id="mp-pc001b"></label></td>
+                                                    <td ></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Lastman</td>
+                                                    <td><label id="lastman-pc001b"></label></td>
+                                                    <td><label id="contact-pc001b"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>JP/Leader</td>
+                                                    <td><label id="pic-line-pc001b"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Status</td>
+                                                    <td><label id="status-detail-pc001b"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-pc001b">
+                                            <div class="container bootstrap snippet">
+                                                <div class="row">
+                                                    <div class="col-md-13">
+                                                        <div class="portlet portlet-default">
+                                                            <div class="portlet-heading" style="background:#1E201F;">
+                                                                <div class="portlet-title">
+                                                                    <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                                </div>
+                                                                
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                            <div id="chat" class="panel-collapse collapse in">
+                                                                <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <p class="text-center text-muted small" id="date-pc001b"></p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id='comment-pc001b' style="font-size:9pt;">
+                                                                    </div>
+                                                                </div>
+                                                                <!-- <div class="portlet-footer">
+                                                                    <form role="form">
+                                                                        <div class="form-group">
+                                                                            <textarea class="form-control" id="comment" placeholder="Enter message..."></textarea>
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <button type="button" class="btn btn-default pull-right">Send</button>
+                                                                            <div class="clearfix"></div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- /.col-md-4 -->
+                                                </div>
+                                            </div>
+                                    </div>
+        
+                            </div>
+        
+
+                    </div>
+                    <div class="modal-footer">
+                        <a target="_blank" id="link_pc001b" class="btn btn-success">Report Performance</a>
+                        <a target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/PC001B" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal pc001c-->
+        <div class="modal fade" id="myModal-pc001c" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="modal-title-pc001c"></h4>
+                    </div>
+                    <div class="modal-body">
+                        
+                          
+                            <div class="form-group">
+
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                                <thead>
+                                                    <tr style="background: #4B4B4B;color:#fff;">
+                                                        <th colspan="12">EFFECTIFITY RECORDS (%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tr style="background: #F6F6F6;color:#4B4B4B;text-align:center;font-weight:600">
+                                                    <td style="width:40px;" class="jam1-pc001c">1</td>
+                                                    <td style="width:40px"  class="jam2-pc001c">2</td>
+                                                    <td style="width:40px"  class="jam3-pc001c">3</td>
+                                                    <td style="width:40px"  class="jam4-pc001c">4</td>
+                                                    <td style="width:40px"  class="jam5-pc001c">5</td>
+                                                    <td style="width:40px"  class="jam6-pc001c">6</td>
+                                                    <td style="width:40px"  class="jam7-pc001c">7</td>
+                                                    <td style="width:40px"  class="jam8-pc001c">8</td>
+                                                    <td style="width:40px"  class="jam9-pc001c">9</td>
+                                                    <td style="width:40px"  class="jam10-pc001c">10</td>
+                                                    <td style="width:40px"  class="jam11-pc001c">11</td>
+                                                    <td style="width:40px"  class="jam12-pc001c">12</td>
+                                                </tr>
+                                                <tr style="color: #4B4B4B;text-align:center">
+                                                    <td id="eff-act1-pc001c"></td>
+                                                    <td id="eff-act2-pc001c"></td>
+                                                    <td id="eff-act3-pc001c"></td>
+                                                    <td id="eff-act4-pc001c"></td>
+                                                    <td id="eff-act5-pc001c"></td>
+                                                    <td id="eff-act6-pc001c"></td>
+                                                    <td id="eff-act7-pc001c"></td>
+                                                    <td id="eff-act8-pc001c"></td>
+                                                    <td id="eff-act9-pc001c"></td>
+                                                    <td id="eff-act10-pc001c"></td>
+                                                    <td id="eff-act11-pc001c"></td>
+                                                    <td id="eff-act12-pc001c"></td>
+                                                </tr>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Target 1 Shift</td>
+                                                    <td><label id="target-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td >Cust. Requirement</td>
+                                                    <td><label id="plan-tt-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target Production</td>
+                                                    <td><label id="plan-ct-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual Production</td>
+                                                    <td><label id="actual-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Takt time</td>
+                                                    <td><label id="tt-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Target CT</td>
+                                                    <td><label id="ct-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Actual CT</td>
+                                                    <td><label id="actual-ct-pc001c"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th style="text-align:center;">LINE STOP</th>
+                                                    <th style="text-align:center;">FREKUENSI</th>
+                                                    <th style="text-align:center;">MINUTE(S)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Dandory</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-dandori-pc001c"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-dandori-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Henkaten</td>
+                                                        <td style="text-align:center;"><label id="frekuensi-henkaten-pc001c"></label></td>
+                                                        <td style="text-align:center;"><label id="minutes-henkaten-pc001c"></label></td>
+                                                    </tr>
+                                                <tr>
+                                                    <td>Breakdown</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-breakdown-pc001c"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-breakdown-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Mat. Shortage</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-shortage-pc001c"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-shortage-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Quality</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-quality-pc001c"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-quality-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Others</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-others-pc001c"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-others-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L</td>
+                                                    <td style="text-align:center;"><label id="minutes-total-pc001c"></label></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;">
+                                        <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#fff;">
+                                                    <th colspan="3">OTHER DETAIL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>P/N - B/N</td>
+                                                    <td><label id="part-no-pc001c"></label> - <label id="back-no-pc001c"></label></td>
+                                                    <td><label id="qty-ok-pc001c"></label></td> <!--<label id="qty-ng-pc001c"></label>-->
+                                                </tr>
+                                                <tr>
+                                                    <td >Part Name</td>
+                                                    <td><label id="part-name-pc001c"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Dandori</td>
+                                                    <td><label id="dandori-pc001c"></label></td>
+                                                    <td><label></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Man Power</td>
+                                                    <td><label id="mp-pc001c"></label></td>
+                                                    <td ></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Lastman</td>
+                                                    <td><label id="lastman-pc001c"></label></td>
+                                                    <td><label id="contact-pc001c"></label></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>JP/Leader</td>
+                                                    <td><label id="pic-line-pc001c"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Status</td>
+                                                    <td><label id="status-detail-pc001c"></label></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+        
+                                    <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-pc001c">
+                                            <div class="container bootstrap snippet">
+                                                <div class="row">
+                                                    <div class="col-md-13">
+                                                        <div class="portlet portlet-default">
+                                                            <div class="portlet-heading" style="background:#1E201F;">
+                                                                <div class="portlet-title">
+                                                                    <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                                </div>
+                                                                
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                            <div id="chat" class="panel-collapse collapse in">
+                                                                <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                                    <div class="row">
+                                                                        <div class="col-lg-12">
+                                                                            <p class="text-center text-muted small" id="date-pc001c"></p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div id='comment-pc001c' style="font-size:9pt;">
+                                                                    </div>
+                                                                </div>
+                                                                <!-- <div class="portlet-footer">
+                                                                    <form role="form">
+                                                                        <div class="form-group">
+                                                                            <textarea class="form-control" id="comment" placeholder="Enter message..."></textarea>
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <button type="button" class="btn btn-default pull-right">Send</button>
+                                                                            <div class="clearfix"></div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- /.col-md-4 -->
+                                                </div>
+                                            </div>
+                                    </div>
+        
+                            </div>
+        
+
+                    </div>
+                    <div class="modal-footer">
+                        <a target="_blank" id="link_pc001c" class="btn btn-success">Report Performance</a>
+                        <a target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/PC001C" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal pc001d-->
+        <div class="modal fade" id="myModal-pc001d" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                        <h4 class="modal-title" id="modal-title-pc001d"></h4>
+                    </div>
+                    <div class="modal-body">
+                          
+                    <div class="form-group">
+
+                            <div class="col-sm-12" style="width:100%;">
+                                <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="12">EFFECTIFITY RECORDS (%)</th>
+                                            </tr>
+                                        </thead>
+                                        <tr style="background: #F6F6F6;color:#4B4B4B;text-align:center;font-weight:600">
+                                            <td style="width:40px;" class="jam1-pc001d">1</td>
+                                            <td style="width:40px"  class="jam2-pc001d">2</td>
+                                            <td style="width:40px"  class="jam3-pc001d">3</td>
+                                            <td style="width:40px"  class="jam4-pc001d">4</td>
+                                            <td style="width:40px"  class="jam5-pc001d">5</td>
+                                            <td style="width:40px"  class="jam6-pc001d">6</td>
+                                            <td style="width:40px"  class="jam7-pc001d">7</td>
+                                            <td style="width:40px"  class="jam8-pc001d">8</td>
+                                            <td style="width:40px"  class="jam9-pc001d">9</td>
+                                            <td style="width:40px"  class="jam10-pc001d">10</td>
+                                            <td style="width:40px"  class="jam11-pc001d">11</td>
+                                            <td style="width:40px"  class="jam12-pc001d">12</td>
+                                        </tr>
+                                        <tr style="color: #4B4B4B;text-align:center">
+                                            <td id="eff-act1-pc001d"></td>
+                                            <td id="eff-act2-pc001d"></td>
+                                            <td id="eff-act3-pc001d"></td>
+                                            <td id="eff-act4-pc001d"></td>
+                                            <td id="eff-act5-pc001d"></td>
+                                            <td id="eff-act6-pc001d"></td>
+                                            <td id="eff-act7-pc001d"></td>
+                                            <td id="eff-act8-pc001d"></td>
+                                            <td id="eff-act9-pc001d"></td>
+                                            <td id="eff-act10-pc001d"></td>
+                                            <td id="eff-act11-pc001d"></td>
+                                            <td id="eff-act12-pc001d"></td>
+                                        </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-sm-12" style="width:100%;">
+                                <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                    <thead>
+                                        <tr style="background: #4B4B4B;color:#fff;">
+                                            <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Target 1 Shift</td>
+                                            <td><label id="target-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td >Cust. Requirement</td>
+                                            <td><label id="plan-tt-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Target Production</td>
+                                            <td><label id="plan-ct-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Actual Production</td>
+                                            <td><label id="actual-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Takt time</td>
+                                            <td><label id="tt-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Target CT</td>
+                                            <td><label id="ct-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Actual CT</td>
+                                            <td><label id="actual-ct-pc001d"></label></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="col-sm-12" style="width:100%;">
+                                <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                    <thead>
+                                        <tr style="background: #4B4B4B;color:#fff;">
+                                            <th style="text-align:center;">LINE STOP</th>
+                                            <th style="text-align:center;">FREKUENSI</th>
+                                            <th style="text-align:center;">MINUTE(S)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Dandory</td>
+                                            <td style="text-align:center;"><label id="frekuensi-dandori-pc001d"></label></td>
+                                            <td style="text-align:center;"><label id="minutes-dandori-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Henkaten</td>
+                                                <td style="text-align:center;"><label id="frekuensi-henkaten-pc001d"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-henkaten-pc001d"></label></td>
+                                            </tr>
+                                        <tr>
+                                            <td>Breakdown</td>
+                                            <td style="text-align:center;"><label id="frekuensi-breakdown-pc001d"></label></td>
+                                            <td style="text-align:center;"><label id="minutes-breakdown-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Mat. Shortage</td>
+                                            <td style="text-align:center;"><label id="frekuensi-shortage-pc001d"></label></td>
+                                            <td style="text-align:center;"><label id="minutes-shortage-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Quality</td>
+                                            <td style="text-align:center;"><label id="frekuensi-quality-pc001d"></label></td>
+                                            <td style="text-align:center;"><label id="minutes-quality-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Others</td>
+                                            <td style="text-align:center;"><label id="frekuensi-others-pc001d"></label></td>
+                                            <td style="text-align:center;"><label id="minutes-others-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L</td>
+                                            <td style="text-align:center;"><label id="minutes-total-pc001d"></label></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="col-sm-12" style="width:100%;">
+                                <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                    <thead>
+                                        <tr style="background: #4B4B4B;color:#fff;">
+                                            <th colspan="3">OTHER DETAIL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>P/N - B/N</td>
+                                            <td><label id="part-no-pc001d"></label> - <label id="back-no-pc001d"></label></td>
+                                            <td><label id="qty-ok-pc001d"></label></td> <!--<label id="qty-ng-pc001d"></label>-->
+                                        </tr>
+                                        <tr>
+                                            <td >Part Name</td>
+                                            <td><label id="part-name-pc001d"></label></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dandori</td>
+                                            <td><label id="dandori-pc001d"></label></td>
+                                            <td><label></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Man Power</td>
+                                            <td><label id="mp-pc001d"></label></td>
+                                            <td ></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Lastman</td>
+                                            <td><label id="lastman-pc001d"></label></td>
+                                            <td><label id="contact-pc001d"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td>JP/Leader</td>
+                                            <td><label id="pic-line-pc001d"></label></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Status</td>
+                                            <td><label id="status-detail-pc001d"></label></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-pc001d">
+                                    <div class="container bootstrap snippet">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#1E201F;">
+                                                        <div class="portlet-title">
+                                                            <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                        </div>
+                                                        
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="chat" class="panel-collapse collapse in">
+                                                        <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <p class="text-center text-muted small" id="date-pc001d"></p>
+                                                                </div>
+                                                            </div>
+                                                            <div id='comment-pc001d' style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="portlet-footer">
+                                                            <form role="form">
+                                                                <div class="form-group">
+                                                                    <textarea class="form-control" id="comment" placeholder="Enter message..."></textarea>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <button type="button" class="btn btn-default pull-right">Send</button>
+                                                                    <div class="clearfix"></div>
+                                                                </div>
+                                                            </form>
+                                                        </div> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /.col-md-4 -->
+                                        </div>
+                                    </div>
+                            </div>
+
+                    </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <a target="_blank" id="link_pc001d" class="btn btn-success">Report Performance</a>
+                        <a target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/PC001d" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+    <!-- /container -->
+
+    <!-- footer wrap -->
+    <div id="footerwrap">
+        <div class="col-sm-6 col-lg-12">
+            <p>Developed by MIS @2017</p> <!-- Developed by MIS @2017 -->
+        </div>		
+    </div>
+    <!-- /footer wrap -->
+
+</body>
+</html>
+
+<!-- NODE JS -->
+<script type="text/javascript">
+
+    var socket_pc001a = io.connect('http://172.16.38.52:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pc001a_counter = 0;
+
+
+    if (socket_pc001a.connected == false){
+        $('#workcenter-pc001a').text(' | PC001A');
+        $('#percentage-pc001a').text('DISPLAY');
+        $('#shift-pc001a').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pc001a.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+            if (data.int_flg_longshift === 1) {
+                shift = data.chr_shift + ' (LONG SHIFT)';
+            } else {
+                shift = data.chr_shift + ' (NORMAL)';
+            }
+
+            //LINE STOP
+            if (data.int_flg_linestop === 1) {
+                if (pc001a_counter % 2 === 0) {
+                    $('#half-unit-pc001a').css("background", "#EF484F");
+                    $('#half-unit-pc001a').css("background-image", "url('../img/sep-half.png')");
+                }
+                else {
+                    $('#half-unit-pc001a').css("background", "#3d3d3d");
+                    $('#half-unit-pc001a').css("background-image", "url('../img/sep-half.png')");
+                }
+                ++pc001a_counter;
+
+                status = 'LINE STOP - ' + data.chr_losstime;
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                }
+            } else {
+                $('#half-unit-pc001a').css("background", "#3d3d3d");
+                $('#half-unit-pc001a').css("background-image", "url('../img/sep-half.png')");
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                    status = 'NORMAL';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                }
+            }
+
+            var jam_mulai = data.chr_jam_masuk;
+            jam_mulai = jam_mulai.substring(0,2);
+            jam_mulai = parseInt(jam_mulai); 
+            var jam1 = jam_mulai;
+            var jam2 = jam_mulai+1;
+            var jam3 = jam_mulai+2;
+            var jam4 = jam_mulai+3;
+            var jam5 = jam_mulai+4;
+            var jam6 = jam_mulai+5;
+
+            if(jam6 == 23){
+                var jam7 = 0;
+                var jam8 = 1;
+                var jam9 = 2;
+                var jam10 = 3;
+                var jam11 = 4;
+                var jam12 = 5;
+            }else{
+                var jam7 = jam_mulai+6;
+                var jam8 = jam_mulai+7;
+                var jam9 = jam_mulai+8;
+                var jam10 = jam_mulai+9;
+                var jam11 = jam_mulai+10;
+                var jam12 = jam_mulai+11;
+            }
+
+
+            if(jam1.toString().length == 1){
+                jam1 = '0' + String(jam1);
+            }
+
+            if(jam2.toString().length == 1){
+                jam2 = '0' + String(jam2);
+            }
+
+            if(jam3.toString().length == 1){
+                jam3 = '0' + String(jam3);
+            }
+
+            if(jam4.toString().length == 1){
+                jam4 = '0' + String(jam4);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam6.toString().length == 1){
+                jam6 = '0' + String(jam6);
+            }
+
+            if(jam7.toString().length == 1){
+                jam7 = '0' + String(jam7);
+            }
+
+            if(jam8.toString().length == 1){
+                jam8 = '0' + String(jam8);
+            }
+
+            if(jam9.toString().length == 1){
+                jam9 = '0' + String(jam9);
+            }
+
+            if(jam10.toString().length == 1){
+                jam10 = '0' + String(jam10);
+            }
+
+            if(jam11.toString().length == 1){
+                jam11 = '0' + String(jam11);
+            }
+
+            if(jam12.toString().length == 1){
+                jam12 = '0' + String(jam12);
+            }
+
+            $('.jam1-pc001a').text(jam1);
+            $('.jam2-pc001a').text(jam2);
+            $('.jam3-pc001a').text(jam3);
+            $('.jam4-pc001a').text(jam4);
+            $('.jam5-pc001a').text(jam5);
+            $('.jam6-pc001a').text(jam6);
+            $('.jam7-pc001a').text(jam7);
+            $('.jam8-pc001a').text(jam8);
+            $('.jam9-pc001a').text(jam9);
+            $('.jam10-pc001a').text(jam10);
+            $('.jam11-pc001a').text(jam11);
+            $('.jam12-pc001a').text(jam12);
+
+
+            $('#modal-content-pc001a').show();
+            $('#modal-comment-pc001a').show();
+
+            $('#ls-detail-pc001a').text(data.frekuensi);
+            $('#status-detail-pc001a').text(status);
+            $('#ot-pc001a').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pc001a').text(data.int_cycle_time + ' s');
+            $('#tt-pc001a').text(data.int_tt + ' s');
+            $('#actual-ct-pc001a').text(data.actual_ct + ' s');
+            $('#mp-pc001a').text(data.int_man_power + ' MP');
+            $('#contact-pc001a').text(data.chr_no_hp);
+            $('#lastman-pc001a').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pc001a').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pc001a').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pc001a').text(data.int_plan_tt + ' pcs');
+            $('#actual-pc001a').text(data.int_prdcount + ' pcs');
+            $('#part-name-pc001a').text(data.chr_part_name);
+            $('#part-no-pc001a').text(data.chr_pno);
+            $('#back-no-pc001a').text(data.chr_backno);
+            $('#workcenter-pc001a').text(' | ' + data.chr_wcenter);
+            $('#status-pc001a').text(status);
+            $('#img-pc001a').html(img);
+            $('#shift-pc001a').text(shift);
+            $('#percentage-pc001a').text(data.percentage);
+            $('#modal-title-pc001a').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pc001a').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pc001a').text(data.int_total_pos + ' pcs');
+            $('#dandori-pc001a').text(data.int_dandori_standard);
+        } else {
+            
+            $('#modal-content-pc001a').hide();
+            $('#modal-comment-pc001a').hide();
+
+            img = '<img src="img/sep-half.png"/>';
+            $('#workcenter-pc001a').text(' | ' + data.chr_wcenter);
+            $('#status-pc001a').text("");
+            $('#img-pc001a').html(img);
+            $('#ot-pc001a').text("");
+            $('#percentage-pc001a').text('NO PROD');
+            $('#modal-title-pc001a').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pc001a').text('N O  P R O D U C T I V I T Y');
+        }
+    });
+
+    socket_pc001a.on('comment', function (data) {
+        if (data) {
+            $('#comment-header-pc001a').css('display', 'block');
+            $('#comment-pc001a').html(data);
+        } else {
+            $('#comment-header-pc001a').css('display', 'none');
+        }
+    });
+    
+    socket_pc001a.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pc001a').text(data.FREKUENSI);
+        $('#minutes-breakdown-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pc001a').text(data.FREKUENSI);
+        $('#minutes-quality-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pc001a').text(data.FREKUENSI);
+        $('#minutes-shortage-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pc001a').text(data.FREKUENSI);
+        $('#minutes-dandori-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pc001a').text(data.FREKUENSI);
+        $('#minutes-henkaten-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('ls_other', function (data) {
+        $('#frekuensi-others-pc001a').text(data.FREKUENSI);
+        $('#minutes-others-pc001a').text(data.INT_TOTAL);
+    });
+
+    socket_pc001a.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pc001a').text(data.TOTAL);
+    });
+
+    socket_pc001a.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pc001a').text(data.INT_ACT1);
+        if(data.INT_ACT1 >= 90){
+            $('#eff-act1-pc001a').css("background", "#82C693");
+            $('#eff-act1-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT1 < 80){
+            $('#eff-act1-pc001a').css("background", "#EB676E");
+            $('#eff-act1-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
+            $('#eff-act1-pc001a').css("background", "#FDF47F");
+            $('#eff-act1-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act1-pc001a').css("background", "#4C4C4C");
+            $('#eff-act1-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act2-pc001a').text(data.INT_ACT2);
+        if(data.INT_ACT2 >= 90){
+            $('#eff-act2-pc001a').css("background", "#82C693");
+            $('#eff-act2-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT2 < 80){
+            $('#eff-act2-pc001a').css("background", "#EB676E");
+            $('#eff-act2-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
+            $('#eff-act2-pc001a').css("background", "#FDF47F");
+            $('#eff-act2-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act2-pc001a').css("background", "#4C4C4C");
+            $('#eff-act2-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act3-pc001a').text(data.INT_ACT3);
+        if(data.INT_ACT3 >= 90){
+            $('#eff-act3-pc001a').css("background", "#82C693");
+            $('#eff-act3-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT3 < 80){
+            $('#eff-act3-pc001a').css("background", "#EB676E");
+            $('#eff-act3-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
+            $('#eff-act3-pc001a').css("background", "#FDF47F");
+            $('#eff-act3-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act3-pc001a').css("background", "#4C4C4C");
+            $('#eff-act3-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act4-pc001a').text(data.INT_ACT4);
+        if(data.INT_ACT4 >= 90){
+            $('#eff-act4-pc001a').css("background", "#82C693");
+            $('#eff-act4-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT4 < 80){
+            $('#eff-act4-pc001a').css("background", "#EB676E");
+            $('#eff-act4-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
+            $('#eff-act4-pc001a').css("background", "#FDF47F");
+            $('#eff-act4-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act4-pc001a').css("background", "#4C4C4C");
+            $('#eff-act4-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act5-pc001a').text(data.INT_ACT5);
+        if(data.INT_ACT5 >= 90){
+            $('#eff-act5-pc001a').css("background", "#82C693");
+            $('#eff-act5-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT5 < 80){
+            $('#eff-act5-pc001a').css("background", "#EB676E");
+            $('#eff-act5-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
+            $('#eff-act5-pc001a').css("background", "#FDF47F");
+            $('#eff-act5-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act5-pc001a').css("background", "#4C4C4C");
+            $('#eff-act5-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act6-pc001a').text(data.INT_ACT6);
+        if(data.INT_ACT6 >= 90){
+            $('#eff-act6-pc001a').css("background", "#82C693");
+            $('#eff-act6-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT6 < 80){
+            $('#eff-act6-pc001a').css("background", "#EB676E");
+            $('#eff-act6-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
+            $('#eff-act6-pc001a').css("background", "#FDF47F");
+            $('#eff-act6-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act6-pc001a').css("background", "#4C4C4C");
+            $('#eff-act6-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act7-pc001a').text(data.INT_ACT7);
+        if(data.INT_ACT7 >= 90){
+            $('#eff-act7-pc001a').css("background", "#82C693");
+            $('#eff-act7-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT7 < 80){
+            $('#eff-act7-pc001a').css("background", "#EB676E");
+            $('#eff-act7-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
+            $('#eff-act7-pc001a').css("background", "#FDF47F");
+            $('#eff-act7-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act7-pc001a').css("background", "#4C4C4C");
+            $('#eff-act7-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act8-pc001a').text(data.INT_ACT8);
+        if(data.INT_ACT8 >= 90){
+            $('#eff-act8-pc001a').css("background", "#82C693");
+            $('#eff-act8-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT8 < 80){
+            $('#eff-act8-pc001a').css("background", "#EB676E");
+            $('#eff-act8-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
+            $('#eff-act8-pc001a').css("background", "#FDF47F");
+            $('#eff-act8-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act8-pc001a').css("background", "#4C4C4C");
+            $('#eff-act8-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act9-pc001a').text(data.INT_ACT9);
+        if(data.INT_ACT9 >= 90){
+            $('#eff-act9-pc001a').css("background", "#82C693");
+            $('#eff-act9-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT9 < 80){
+            $('#eff-act9-pc001a').css("background", "#EB676E");
+            $('#eff-act9-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
+            $('#eff-act9-pc001a').css("background", "#FDF47F");
+            $('#eff-act9-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act9-pc001a').css("background", "#4C4C4C");
+            $('#eff-act9-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act10-pc001a').text(data.INT_ACT10);
+        if(data.INT_ACT10 >= 90){
+            $('#eff-act10-pc001a').css("background", "#82C693");
+            $('#eff-act10-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT10 < 80){
+            $('#eff-act10-pc001a').css("background", "#EB676E");
+            $('#eff-act10-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
+            $('#eff-act10-pc001a').css("background", "#FDF47F");
+            $('#eff-act10-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act10-pc001a').css("background", "#4C4C4C");
+            $('#eff-act10-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act11-pc001a').text(data.INT_ACT11);
+        if(data.INT_ACT11 >= 90){
+            $('#eff-act11-pc001a').css("background", "#82C693");
+            $('#eff-act11-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT11 < 80){
+            $('#eff-act11-pc001a').css("background", "#EB676E");
+            $('#eff-act11-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
+            $('#eff-act11-pc001a').css("background", "#FDF47F");
+            $('#eff-act11-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act11-pc001a').css("background", "#4C4C4C");
+            $('#eff-act11-pc001a').css("color", "#FFFFFF");
+        }
+        $('#eff-act12-pc001a').text(data.INT_ACT12);
+        if(data.INT_ACT12 >= 90){
+            $('#eff-act12-pc001a').css("background", "#82C693");
+            $('#eff-act12-pc001a').css("color", "#125237");
+        }else if(data.INT_ACT12 < 80){
+            $('#eff-act12-pc001a').css("background", "#EB676E");
+            $('#eff-act12-pc001a').css("color", "#C62B30");
+        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
+            $('#eff-act12-pc001a').css("background", "#FDF47F");
+            $('#eff-act12-pc001a').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act12-pc001a').css("background", "#4C4C4C");
+            $('#eff-act12-pc001a').css("color", "#FFFFFF");
+        }
+    });
+
+    var socket_pc001b = io.connect('http://172.16.38.53:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pc001b_counter = 0;
+
+    if (socket_pc001b.connected == false){
+        $('#workcenter-pc001b').text(' | PC001B');
+        $('#percentage-pc001b').text('DISPLAY');
+        $('#shift-pc001b').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pc001b.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+            if (data.int_flg_longshift === 1) {
+                shift = data.chr_shift + ' (LONG SHIFT)';
+            } else {
+                shift = data.chr_shift + ' (NORMAL)';
+            }
+
+            //LINE STOP
+            if (data.int_flg_linestop === 1) {
+                if (pc001b_counter % 2 === 0) {
+                    $('#half-unit-pc001b').css("background", "#EF484F");
+                    $('#half-unit-pc001b').css("background-image", "url('../img/sep-half.png')");
+                }
+                else {
+                    $('#half-unit-pc001b').css("background", "#3d3d3d");
+                    $('#half-unit-pc001b').css("background-image", "url('../img/sep-half.png')");
+                }
+                ++pc001b_counter;
+
+                status = 'LINE STOP - ' + data.chr_losstime;
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                }
+            } else {
+                $('#half-unit-pc001b').css("background", "#3d3d3d");
+                $('#half-unit-pc001b').css("background-image", "url('../img/sep-half.png')");
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                    status = 'NORMAL';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                }
+            }
+
+            var jam_mulai = data.chr_jam_masuk;
+            jam_mulai = jam_mulai.substring(0,2);
+            jam_mulai = parseInt(jam_mulai); 
+            var jam1 = jam_mulai;
+            var jam2 = jam_mulai+1;
+            var jam3 = jam_mulai+2;
+            var jam4 = jam_mulai+3;
+            var jam5 = jam_mulai+4;
+            var jam6 = jam_mulai+5;
+
+            if(jam6 == 23){
+                var jam7 = 0;
+                var jam8 = 1;
+                var jam9 = 2;
+                var jam10 = 3;
+                var jam11 = 4;
+                var jam12 = 5;
+            }else{
+                var jam7 = jam_mulai+6;
+                var jam8 = jam_mulai+7;
+                var jam9 = jam_mulai+8;
+                var jam10 = jam_mulai+9;
+                var jam11 = jam_mulai+10;
+                var jam12 = jam_mulai+11;
+            }
+
+
+            if(jam1.toString().length == 1){
+                jam1 = '0' + String(jam1);
+            }
+
+            if(jam2.toString().length == 1){
+                jam2 = '0' + String(jam2);
+            }
+
+            if(jam3.toString().length == 1){
+                jam3 = '0' + String(jam3);
+            }
+
+            if(jam4.toString().length == 1){
+                jam4 = '0' + String(jam4);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam6.toString().length == 1){
+                jam6 = '0' + String(jam6);
+            }
+
+            if(jam7.toString().length == 1){
+                jam7 = '0' + String(jam7);
+            }
+
+            if(jam8.toString().length == 1){
+                jam8 = '0' + String(jam8);
+            }
+
+            if(jam9.toString().length == 1){
+                jam9 = '0' + String(jam9);
+            }
+
+            if(jam10.toString().length == 1){
+                jam10 = '0' + String(jam10);
+            }
+
+            if(jam11.toString().length == 1){
+                jam11 = '0' + String(jam11);
+            }
+
+            if(jam12.toString().length == 1){
+                jam12 = '0' + String(jam12);
+            }
+
+            $('.jam1-pc001b').text(jam1);
+            $('.jam2-pc001b').text(jam2);
+            $('.jam3-pc001b').text(jam3);
+            $('.jam4-pc001b').text(jam4);
+            $('.jam5-pc001b').text(jam5);
+            $('.jam6-pc001b').text(jam6);
+            $('.jam7-pc001b').text(jam7);
+            $('.jam8-pc001b').text(jam8);
+            $('.jam9-pc001b').text(jam9);
+            $('.jam10-pc001b').text(jam10);
+            $('.jam11-pc001b').text(jam11);
+            $('.jam12-pc001b').text(jam12);
+
+
+            $('#modal-content-pc001b').show();
+            $('#modal-comment-pc001b').show();
+
+            $('#ls-detail-pc001b').text(data.frekuensi);
+            $('#status-detail-pc001b').text(status);
+            $('#ot-pc001b').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pc001b').text(data.int_cycle_time + ' s');
+            $('#tt-pc001b').text(data.int_tt + ' s');
+            $('#actual-ct-pc001b').text(data.actual_ct + ' s');
+            $('#mp-pc001b').text(data.int_man_power + ' MP');
+            $('#contact-pc001b').text(data.chr_no_hp);
+            $('#lastman-pc001b').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pc001b').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pc001b').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pc001b').text(data.int_plan_tt + ' pcs');
+            $('#actual-pc001b').text(data.int_prdcount + ' pcs');
+            $('#part-name-pc001b').text(data.chr_part_name);
+            $('#part-no-pc001b').text(data.chr_pno);
+            $('#back-no-pc001b').text(data.chr_backno);
+            $('#workcenter-pc001b').text(' | ' + data.chr_wcenter);
+            $('#status-pc001b').text(status);
+            $('#img-pc001b').html(img);
+            $('#shift-pc001b').text(shift);
+            $('#percentage-pc001b').text(data.percentage);
+            $('#modal-title-pc001b').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pc001b').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pc001b').text(data.int_total_pos + ' pcs');
+            $('#dandori-pc001b').text(data.int_dandori_standard);
+        } else {
+            
+            $('#modal-content-pc001b').hide();
+            $('#modal-comment-pc001b').hide();
+
+            img = '<img src="img/sep-half.png"/>';
+            $('#workcenter-pc001b').text(' | ' + data.chr_wcenter);
+            $('#status-pc001b').text("");
+            $('#img-pc001b').html(img);
+            $('#ot-pc001b').text("");
+            $('#percentage-pc001b').text('NO PROD');
+            $('#modal-title-pc001b').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pc001b').text('N O  P R O D U C T I V I T Y');
+        }
+    });
+
+    socket_pc001b.on('comment', function (data) {
+        if (data) {
+            $('#comment-header-pc001b').css('display', 'block');
+            $('#comment-pc001b').html(data);
+        } else {
+            $('#comment-header-pc001b').css('display', 'none');
+        }
+    });
+    
+    socket_pc001b.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pc001b').text(data.FREKUENSI);
+        $('#minutes-breakdown-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pc001b').text(data.FREKUENSI);
+        $('#minutes-quality-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pc001b').text(data.FREKUENSI);
+        $('#minutes-shortage-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pc001b').text(data.FREKUENSI);
+        $('#minutes-dandori-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pc001b').text(data.FREKUENSI);
+        $('#minutes-henkaten-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('ls_other', function (data) {
+        $('#frekuensi-others-pc001b').text(data.FREKUENSI);
+        $('#minutes-others-pc001b').text(data.INT_TOTAL);
+    });
+
+    socket_pc001b.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pc001b').text(data.TOTAL);
+    });
+
+    socket_pc001b.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pc001b').text(data.INT_ACT1);
+        if(data.INT_ACT1 >= 90){
+            $('#eff-act1-pc001b').css("background", "#82C693");
+            $('#eff-act1-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT1 < 80){
+            $('#eff-act1-pc001b').css("background", "#EB676E");
+            $('#eff-act1-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
+            $('#eff-act1-pc001b').css("background", "#FDF47F");
+            $('#eff-act1-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act1-pc001b').css("background", "#4C4C4C");
+            $('#eff-act1-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act2-pc001b').text(data.INT_ACT2);
+        if(data.INT_ACT2 >= 90){
+            $('#eff-act2-pc001b').css("background", "#82C693");
+            $('#eff-act2-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT2 < 80){
+            $('#eff-act2-pc001b').css("background", "#EB676E");
+            $('#eff-act2-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
+            $('#eff-act2-pc001b').css("background", "#FDF47F");
+            $('#eff-act2-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act2-pc001b').css("background", "#4C4C4C");
+            $('#eff-act2-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act3-pc001b').text(data.INT_ACT3);
+        if(data.INT_ACT3 >= 90){
+            $('#eff-act3-pc001b').css("background", "#82C693");
+            $('#eff-act3-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT3 < 80){
+            $('#eff-act3-pc001b').css("background", "#EB676E");
+            $('#eff-act3-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
+            $('#eff-act3-pc001b').css("background", "#FDF47F");
+            $('#eff-act3-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act3-pc001b').css("background", "#4C4C4C");
+            $('#eff-act3-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act4-pc001b').text(data.INT_ACT4);
+        if(data.INT_ACT4 >= 90){
+            $('#eff-act4-pc001b').css("background", "#82C693");
+            $('#eff-act4-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT4 < 80){
+            $('#eff-act4-pc001b').css("background", "#EB676E");
+            $('#eff-act4-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
+            $('#eff-act4-pc001b').css("background", "#FDF47F");
+            $('#eff-act4-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act4-pc001b').css("background", "#4C4C4C");
+            $('#eff-act4-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act5-pc001b').text(data.INT_ACT5);
+        if(data.INT_ACT5 >= 90){
+            $('#eff-act5-pc001b').css("background", "#82C693");
+            $('#eff-act5-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT5 < 80){
+            $('#eff-act5-pc001b').css("background", "#EB676E");
+            $('#eff-act5-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
+            $('#eff-act5-pc001b').css("background", "#FDF47F");
+            $('#eff-act5-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act5-pc001b').css("background", "#4C4C4C");
+            $('#eff-act5-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act6-pc001b').text(data.INT_ACT6);
+        if(data.INT_ACT6 >= 90){
+            $('#eff-act6-pc001b').css("background", "#82C693");
+            $('#eff-act6-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT6 < 80){
+            $('#eff-act6-pc001b').css("background", "#EB676E");
+            $('#eff-act6-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
+            $('#eff-act6-pc001b').css("background", "#FDF47F");
+            $('#eff-act6-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act6-pc001b').css("background", "#4C4C4C");
+            $('#eff-act6-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act7-pc001b').text(data.INT_ACT7);
+        if(data.INT_ACT7 >= 90){
+            $('#eff-act7-pc001b').css("background", "#82C693");
+            $('#eff-act7-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT7 < 80){
+            $('#eff-act7-pc001b').css("background", "#EB676E");
+            $('#eff-act7-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
+            $('#eff-act7-pc001b').css("background", "#FDF47F");
+            $('#eff-act7-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act7-pc001b').css("background", "#4C4C4C");
+            $('#eff-act7-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act8-pc001b').text(data.INT_ACT8);
+        if(data.INT_ACT8 >= 90){
+            $('#eff-act8-pc001b').css("background", "#82C693");
+            $('#eff-act8-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT8 < 80){
+            $('#eff-act8-pc001b').css("background", "#EB676E");
+            $('#eff-act8-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
+            $('#eff-act8-pc001b').css("background", "#FDF47F");
+            $('#eff-act8-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act8-pc001b').css("background", "#4C4C4C");
+            $('#eff-act8-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act9-pc001b').text(data.INT_ACT9);
+        if(data.INT_ACT9 >= 90){
+            $('#eff-act9-pc001b').css("background", "#82C693");
+            $('#eff-act9-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT9 < 80){
+            $('#eff-act9-pc001b').css("background", "#EB676E");
+            $('#eff-act9-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
+            $('#eff-act9-pc001b').css("background", "#FDF47F");
+            $('#eff-act9-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act9-pc001b').css("background", "#4C4C4C");
+            $('#eff-act9-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act10-pc001b').text(data.INT_ACT10);
+        if(data.INT_ACT10 >= 90){
+            $('#eff-act10-pc001b').css("background", "#82C693");
+            $('#eff-act10-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT10 < 80){
+            $('#eff-act10-pc001b').css("background", "#EB676E");
+            $('#eff-act10-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
+            $('#eff-act10-pc001b').css("background", "#FDF47F");
+            $('#eff-act10-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act10-pc001b').css("background", "#4C4C4C");
+            $('#eff-act10-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act11-pc001b').text(data.INT_ACT11);
+        if(data.INT_ACT11 >= 90){
+            $('#eff-act11-pc001b').css("background", "#82C693");
+            $('#eff-act11-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT11 < 80){
+            $('#eff-act11-pc001b').css("background", "#EB676E");
+            $('#eff-act11-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
+            $('#eff-act11-pc001b').css("background", "#FDF47F");
+            $('#eff-act11-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act11-pc001b').css("background", "#4C4C4C");
+            $('#eff-act11-pc001b').css("color", "#FFFFFF");
+        }
+        $('#eff-act12-pc001b').text(data.INT_ACT12);
+        if(data.INT_ACT12 >= 90){
+            $('#eff-act12-pc001b').css("background", "#82C693");
+            $('#eff-act12-pc001b').css("color", "#125237");
+        }else if(data.INT_ACT12 < 80){
+            $('#eff-act12-pc001b').css("background", "#EB676E");
+            $('#eff-act12-pc001b').css("color", "#C62B30");
+        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
+            $('#eff-act12-pc001b').css("background", "#FDF47F");
+            $('#eff-act12-pc001b').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act12-pc001b').css("background", "#4C4C4C");
+            $('#eff-act12-pc001b').css("color", "#FFFFFF");
+        }
+    });
+
+    var socket_pc001c = io.connect('http://172.16.38.54:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pc001c_counter = 0;
+
+    if (socket_pc001c.connected == false){
+        $('#workcenter-pc001c').text(' | PC001C');
+        $('#percentage-pc001c').text('DISPLAY');
+        $('#shift-pc001c').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pc001c.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+            if (data.int_flg_longshift === 1) {
+                shift = data.chr_shift + ' (LONG SHIFT)';
+            } else {
+                shift = data.chr_shift + ' (NORMAL)';
+            }
+
+            //LINE STOP
+            if (data.int_flg_linestop === 1) {
+                if (pc001c_counter % 2 === 0) {
+                    $('#half-unit-pc001c').css("background", "#EF484F");
+                    $('#half-unit-pc001c').css("background-image", "url('../img/sep-half.png')");
+                }
+                else {
+                    $('#half-unit-pc001c').css("background", "#3d3d3d");
+                    $('#half-unit-pc001c').css("background-image", "url('../img/sep-half.png')");
+                }
+                ++pc001c_counter;
+
+                status = 'LINE STOP - ' + data.chr_losstime;
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                }
+            } else {
+                $('#half-unit-pc001c').css("background", "#3d3d3d");
+                $('#half-unit-pc001c').css("background-image", "url('../img/sep-half.png')");
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                    status = 'NORMAL';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                }
+            }
+
+            var jam_mulai = data.chr_jam_masuk;
+            jam_mulai = jam_mulai.substring(0,2);
+            jam_mulai = parseInt(jam_mulai); 
+            var jam1 = jam_mulai;
+            var jam2 = jam_mulai+1;
+            var jam3 = jam_mulai+2;
+            var jam4 = jam_mulai+3;
+            var jam5 = jam_mulai+4;
+            var jam6 = jam_mulai+5;
+
+            if(jam6 == 23){
+                var jam7 = 0;
+                var jam8 = 1;
+                var jam9 = 2;
+                var jam10 = 3;
+                var jam11 = 4;
+                var jam12 = 5;
+            }else{
+                var jam7 = jam_mulai+6;
+                var jam8 = jam_mulai+7;
+                var jam9 = jam_mulai+8;
+                var jam10 = jam_mulai+9;
+                var jam11 = jam_mulai+10;
+                var jam12 = jam_mulai+11;
+            }
+
+
+            if(jam1.toString().length == 1){
+                jam1 = '0' + String(jam1);
+            }
+
+            if(jam2.toString().length == 1){
+                jam2 = '0' + String(jam2);
+            }
+
+            if(jam3.toString().length == 1){
+                jam3 = '0' + String(jam3);
+            }
+
+            if(jam4.toString().length == 1){
+                jam4 = '0' + String(jam4);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam6.toString().length == 1){
+                jam6 = '0' + String(jam6);
+            }
+
+            if(jam7.toString().length == 1){
+                jam7 = '0' + String(jam7);
+            }
+
+            if(jam8.toString().length == 1){
+                jam8 = '0' + String(jam8);
+            }
+
+            if(jam9.toString().length == 1){
+                jam9 = '0' + String(jam9);
+            }
+
+            if(jam10.toString().length == 1){
+                jam10 = '0' + String(jam10);
+            }
+
+            if(jam11.toString().length == 1){
+                jam11 = '0' + String(jam11);
+            }
+
+            if(jam12.toString().length == 1){
+                jam12 = '0' + String(jam12);
+            }
+
+            $('.jam1-pc001c').text(jam1);
+            $('.jam2-pc001c').text(jam2);
+            $('.jam3-pc001c').text(jam3);
+            $('.jam4-pc001c').text(jam4);
+            $('.jam5-pc001c').text(jam5);
+            $('.jam6-pc001c').text(jam6);
+            $('.jam7-pc001c').text(jam7);
+            $('.jam8-pc001c').text(jam8);
+            $('.jam9-pc001c').text(jam9);
+            $('.jam10-pc001c').text(jam10);
+            $('.jam11-pc001c').text(jam11);
+            $('.jam12-pc001c').text(jam12);
+
+
+            $('#modal-content-pc001c').show();
+            $('#modal-comment-pc001c').show();
+
+            $('#ls-detail-pc001c').text(data.frekuensi);
+            $('#status-detail-pc001c').text(status);
+            $('#ot-pc001c').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pc001c').text(data.int_cycle_time + ' s');
+            $('#tt-pc001c').text(data.int_tt + ' s');
+            $('#actual-ct-pc001c').text(data.actual_ct + ' s');
+            $('#mp-pc001c').text(data.int_man_power + ' MP');
+            $('#contact-pc001c').text(data.chr_no_hp);
+            $('#lastman-pc001c').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pc001c').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pc001c').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pc001c').text(data.int_plan_tt + ' pcs');
+            $('#actual-pc001c').text(data.int_prdcount + ' pcs');
+            $('#part-name-pc001c').text(data.chr_part_name);
+            $('#part-no-pc001c').text(data.chr_pno);
+            $('#back-no-pc001c').text(data.chr_backno);
+            $('#workcenter-pc001c').text(' | ' + data.chr_wcenter);
+            $('#status-pc001c').text(status);
+            $('#img-pc001c').html(img);
+            $('#shift-pc001c').text(shift);
+            $('#percentage-pc001c').text(data.percentage);
+            $('#modal-title-pc001c').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pc001c').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pc001c').text(data.int_total_pos + ' pcs');
+            $('#dandori-pc001c').text(data.int_dandori_standard);
+        } else {
+            
+            $('#modal-content-pc001c').hide();
+            $('#modal-comment-pc001c').hide();
+
+            img = '<img src="img/sep-half.png"/>';
+            $('#workcenter-pc001c').text(' | ' + data.chr_wcenter);
+            $('#status-pc001c').text("");
+            $('#img-pc001c').html(img);
+            $('#ot-pc001c').text("");
+            $('#percentage-pc001c').text('NO PROD');
+            $('#modal-title-pc001c').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pc001c').text('N O  P R O D U C T I V I T Y');
+        }
+    });
+
+    socket_pc001c.on('comment', function (data) {
+        if (data) {
+            $('#comment-header-pc001c').css('display', 'block');
+            $('#comment-pc001c').html(data);
+        } else {
+            $('#comment-header-pc001c').css('display', 'none');
+        }
+    });
+    
+    socket_pc001c.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pc001c').text(data.FREKUENSI);
+        $('#minutes-breakdown-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pc001c').text(data.FREKUENSI);
+        $('#minutes-quality-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pc001c').text(data.FREKUENSI);
+        $('#minutes-shortage-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pc001c').text(data.FREKUENSI);
+        $('#minutes-dandori-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pc001c').text(data.FREKUENSI);
+        $('#minutes-henkaten-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('ls_other', function (data) {
+        $('#frekuensi-others-pc001c').text(data.FREKUENSI);
+        $('#minutes-others-pc001c').text(data.INT_TOTAL);
+    });
+
+    socket_pc001c.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pc001c').text(data.TOTAL);
+    });
+
+    socket_pc001c.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pc001c').text(data.INT_ACT1);
+        if(data.INT_ACT1 >= 90){
+            $('#eff-act1-pc001c').css("background", "#82C693");
+            $('#eff-act1-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT1 < 80){
+            $('#eff-act1-pc001c').css("background", "#EB676E");
+            $('#eff-act1-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
+            $('#eff-act1-pc001c').css("background", "#FDF47F");
+            $('#eff-act1-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act1-pc001c').css("background", "#4C4C4C");
+            $('#eff-act1-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act2-pc001c').text(data.INT_ACT2);
+        if(data.INT_ACT2 >= 90){
+            $('#eff-act2-pc001c').css("background", "#82C693");
+            $('#eff-act2-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT2 < 80){
+            $('#eff-act2-pc001c').css("background", "#EB676E");
+            $('#eff-act2-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
+            $('#eff-act2-pc001c').css("background", "#FDF47F");
+            $('#eff-act2-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act2-pc001c').css("background", "#4C4C4C");
+            $('#eff-act2-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act3-pc001c').text(data.INT_ACT3);
+        if(data.INT_ACT3 >= 90){
+            $('#eff-act3-pc001c').css("background", "#82C693");
+            $('#eff-act3-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT3 < 80){
+            $('#eff-act3-pc001c').css("background", "#EB676E");
+            $('#eff-act3-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
+            $('#eff-act3-pc001c').css("background", "#FDF47F");
+            $('#eff-act3-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act3-pc001c').css("background", "#4C4C4C");
+            $('#eff-act3-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act4-pc001c').text(data.INT_ACT4);
+        if(data.INT_ACT4 >= 90){
+            $('#eff-act4-pc001c').css("background", "#82C693");
+            $('#eff-act4-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT4 < 80){
+            $('#eff-act4-pc001c').css("background", "#EB676E");
+            $('#eff-act4-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
+            $('#eff-act4-pc001c').css("background", "#FDF47F");
+            $('#eff-act4-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act4-pc001c').css("background", "#4C4C4C");
+            $('#eff-act4-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act5-pc001c').text(data.INT_ACT5);
+        if(data.INT_ACT5 >= 90){
+            $('#eff-act5-pc001c').css("background", "#82C693");
+            $('#eff-act5-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT5 < 80){
+            $('#eff-act5-pc001c').css("background", "#EB676E");
+            $('#eff-act5-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
+            $('#eff-act5-pc001c').css("background", "#FDF47F");
+            $('#eff-act5-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act5-pc001c').css("background", "#4C4C4C");
+            $('#eff-act5-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act6-pc001c').text(data.INT_ACT6);
+        if(data.INT_ACT6 >= 90){
+            $('#eff-act6-pc001c').css("background", "#82C693");
+            $('#eff-act6-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT6 < 80){
+            $('#eff-act6-pc001c').css("background", "#EB676E");
+            $('#eff-act6-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
+            $('#eff-act6-pc001c').css("background", "#FDF47F");
+            $('#eff-act6-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act6-pc001c').css("background", "#4C4C4C");
+            $('#eff-act6-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act7-pc001c').text(data.INT_ACT7);
+        if(data.INT_ACT7 >= 90){
+            $('#eff-act7-pc001c').css("background", "#82C693");
+            $('#eff-act7-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT7 < 80){
+            $('#eff-act7-pc001c').css("background", "#EB676E");
+            $('#eff-act7-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
+            $('#eff-act7-pc001c').css("background", "#FDF47F");
+            $('#eff-act7-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act7-pc001c').css("background", "#4C4C4C");
+            $('#eff-act7-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act8-pc001c').text(data.INT_ACT8);
+        if(data.INT_ACT8 >= 90){
+            $('#eff-act8-pc001c').css("background", "#82C693");
+            $('#eff-act8-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT8 < 80){
+            $('#eff-act8-pc001c').css("background", "#EB676E");
+            $('#eff-act8-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
+            $('#eff-act8-pc001c').css("background", "#FDF47F");
+            $('#eff-act8-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act8-pc001c').css("background", "#4C4C4C");
+            $('#eff-act8-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act9-pc001c').text(data.INT_ACT9);
+        if(data.INT_ACT9 >= 90){
+            $('#eff-act9-pc001c').css("background", "#82C693");
+            $('#eff-act9-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT9 < 80){
+            $('#eff-act9-pc001c').css("background", "#EB676E");
+            $('#eff-act9-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
+            $('#eff-act9-pc001c').css("background", "#FDF47F");
+            $('#eff-act9-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act9-pc001c').css("background", "#4C4C4C");
+            $('#eff-act9-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act10-pc001c').text(data.INT_ACT10);
+        if(data.INT_ACT10 >= 90){
+            $('#eff-act10-pc001c').css("background", "#82C693");
+            $('#eff-act10-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT10 < 80){
+            $('#eff-act10-pc001c').css("background", "#EB676E");
+            $('#eff-act10-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
+            $('#eff-act10-pc001c').css("background", "#FDF47F");
+            $('#eff-act10-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act10-pc001c').css("background", "#4C4C4C");
+            $('#eff-act10-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act11-pc001c').text(data.INT_ACT11);
+        if(data.INT_ACT11 >= 90){
+            $('#eff-act11-pc001c').css("background", "#82C693");
+            $('#eff-act11-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT11 < 80){
+            $('#eff-act11-pc001c').css("background", "#EB676E");
+            $('#eff-act11-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
+            $('#eff-act11-pc001c').css("background", "#FDF47F");
+            $('#eff-act11-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act11-pc001c').css("background", "#4C4C4C");
+            $('#eff-act11-pc001c').css("color", "#FFFFFF");
+        }
+        $('#eff-act12-pc001c').text(data.INT_ACT12);
+        if(data.INT_ACT12 >= 90){
+            $('#eff-act12-pc001c').css("background", "#82C693");
+            $('#eff-act12-pc001c').css("color", "#125237");
+        }else if(data.INT_ACT12 < 80){
+            $('#eff-act12-pc001c').css("background", "#EB676E");
+            $('#eff-act12-pc001c').css("color", "#C62B30");
+        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
+            $('#eff-act12-pc001c').css("background", "#FDF47F");
+            $('#eff-act12-pc001c').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act12-pc001c').css("background", "#4C4C4C");
+            $('#eff-act12-pc001c').css("color", "#FFFFFF");
+        }
+    });
+
+    var socket_pc001d = io.connect('http://172.16.38.55:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pc001d_counter = 0;
+
+    if (socket_pc001d.connected == false){
+        $('#workcenter-pc001d').text(' | PC001D');
+        $('#percentage-pc001d').text('DISPLAY');
+        $('#shift-pc001d').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pc001d.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+            if (data.int_flg_longshift === 1) {
+                shift = data.chr_shift + ' (LONG SHIFT)';
+            } else {
+                shift = data.chr_shift + ' (NORMAL)';
+            }
+
+            //LINE STOP
+            if (data.int_flg_linestop === 1) {
+                if (pc001d_counter % 2 === 0) {
+                    $('#half-unit-pc001d').css("background", "#EF484F");
+                    $('#half-unit-pc001d').css("background-image", "url('../img/sep-half.png')");
+                }
+                else {
+                    $('#half-unit-pc001d').css("background", "#3d3d3d");
+                    $('#half-unit-pc001d').css("background-image", "url('../img/sep-half.png')");
+                }
+                ++pc001d_counter;
+
+                status = 'LINE STOP - ' + data.chr_losstime;
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                }
+            } else {
+                $('#half-unit-pc001d').css("background", "#3d3d3d");
+                $('#half-unit-pc001d').css("background-image", "url('../img/sep-half.png')");
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                    status = 'NORMAL';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                }
+            }
+
+            var jam_mulai = data.chr_jam_masuk;
+            jam_mulai = jam_mulai.substring(0,2);
+            jam_mulai = parseInt(jam_mulai); 
+            var jam1 = jam_mulai;
+            var jam2 = jam_mulai+1;
+            var jam3 = jam_mulai+2;
+            var jam4 = jam_mulai+3;
+            var jam5 = jam_mulai+4;
+            var jam6 = jam_mulai+5;
+
+            if(jam6 == 23){
+                var jam7 = 0;
+                var jam8 = 1;
+                var jam9 = 2;
+                var jam10 = 3;
+                var jam11 = 4;
+                var jam12 = 5;
+            }else{
+                var jam7 = jam_mulai+6;
+                var jam8 = jam_mulai+7;
+                var jam9 = jam_mulai+8;
+                var jam10 = jam_mulai+9;
+                var jam11 = jam_mulai+10;
+                var jam12 = jam_mulai+11;
+            }
+
+
+            if(jam1.toString().length == 1){
+                jam1 = '0' + String(jam1);
+            }
+
+            if(jam2.toString().length == 1){
+                jam2 = '0' + String(jam2);
+            }
+
+            if(jam3.toString().length == 1){
+                jam3 = '0' + String(jam3);
+            }
+
+            if(jam4.toString().length == 1){
+                jam4 = '0' + String(jam4);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam6.toString().length == 1){
+                jam6 = '0' + String(jam6);
+            }
+
+            if(jam7.toString().length == 1){
+                jam7 = '0' + String(jam7);
+            }
+
+            if(jam8.toString().length == 1){
+                jam8 = '0' + String(jam8);
+            }
+
+            if(jam9.toString().length == 1){
+                jam9 = '0' + String(jam9);
+            }
+
+            if(jam10.toString().length == 1){
+                jam10 = '0' + String(jam10);
+            }
+
+            if(jam11.toString().length == 1){
+                jam11 = '0' + String(jam11);
+            }
+
+            if(jam12.toString().length == 1){
+                jam12 = '0' + String(jam12);
+            }
+
+            $('.jam1-pc001d').text(jam1);
+            $('.jam2-pc001d').text(jam2);
+            $('.jam3-pc001d').text(jam3);
+            $('.jam4-pc001d').text(jam4);
+            $('.jam5-pc001d').text(jam5);
+            $('.jam6-pc001d').text(jam6);
+            $('.jam7-pc001d').text(jam7);
+            $('.jam8-pc001d').text(jam8);
+            $('.jam9-pc001d').text(jam9);
+            $('.jam10-pc001d').text(jam10);
+            $('.jam11-pc001d').text(jam11);
+            $('.jam12-pc001d').text(jam12);
+
+
+            $('#modal-content-pc001d').show();
+            $('#modal-comment-pc001d').show();
+
+            $('#ls-detail-pc001d').text(data.frekuensi);
+            $('#status-detail-pc001d').text(status);
+            $('#ot-pc001d').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pc001d').text(data.int_cycle_time + ' s');
+            $('#tt-pc001d').text(data.int_tt + ' s');
+            $('#actual-ct-pc001d').text(data.actual_ct + ' s');
+            $('#mp-pc001d').text(data.int_man_power + ' MP');
+            $('#contact-pc001d').text(data.chr_no_hp);
+            $('#lastman-pc001d').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pc001d').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pc001d').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pc001d').text(data.int_plan_tt + ' pcs');
+            $('#actual-pc001d').text(data.int_prdcount + ' pcs');
+            $('#part-name-pc001d').text(data.chr_part_name);
+            $('#part-no-pc001d').text(data.chr_pno);
+            $('#back-no-pc001d').text(data.chr_backno);
+            $('#workcenter-pc001d').text(' | ' + data.chr_wcenter);
+            $('#status-pc001d').text(status);
+            $('#img-pc001d').html(img);
+            $('#shift-pc001d').text(shift);
+            $('#percentage-pc001d').text(data.percentage);
+            $('#modal-title-pc001d').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pc001d').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pc001d').text(data.int_total_pos + ' pcs');
+            $('#dandori-pc001d').text(data.int_dandori_standard);
+        } else {
+            
+            $('#modal-content-pc001d').hide();
+            $('#modal-comment-pc001d').hide();
+
+            img = '<img src="img/sep-half.png"/>';
+            $('#workcenter-pc001d').text(' | ' + data.chr_wcenter);
+            $('#status-pc001d').text("");
+            $('#img-pc001d').html(img);
+            $('#ot-pc001d').text("");
+            $('#percentage-pc001d').text('NO PROD');
+            $('#modal-title-pc001d').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pc001d').text('N O  P R O D U C T I V I T Y');
+        }
+    });
+
+    socket_pc001d.on('comment', function (data) {
+        if (data) {
+            $('#comment-header-pc001d').css('display', 'block');
+            $('#comment-pc001d').html(data);
+        } else {
+            $('#comment-header-pc001d').css('display', 'none');
+        }
+    });
+    
+    socket_pc001d.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pc001d').text(data.FREKUENSI);
+        $('#minutes-breakdown-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pc001d').text(data.FREKUENSI);
+        $('#minutes-quality-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pc001d').text(data.FREKUENSI);
+        $('#minutes-shortage-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pc001d').text(data.FREKUENSI);
+        $('#minutes-dandori-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pc001d').text(data.FREKUENSI);
+        $('#minutes-henkaten-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('ls_other', function (data) {
+        $('#frekuensi-others-pc001d').text(data.FREKUENSI);
+        $('#minutes-others-pc001d').text(data.INT_TOTAL);
+    });
+
+    socket_pc001d.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pc001d').text(data.TOTAL);
+    });
+
+    socket_pc001d.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pc001d').text(data.INT_ACT1);
+        if(data.INT_ACT1 >= 90){
+            $('#eff-act1-pc001d').css("background", "#82C693");
+            $('#eff-act1-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT1 < 80){
+            $('#eff-act1-pc001d').css("background", "#EB676E");
+            $('#eff-act1-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
+            $('#eff-act1-pc001d').css("background", "#FDF47F");
+            $('#eff-act1-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act1-pc001d').css("background", "#4C4C4C");
+            $('#eff-act1-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act2-pc001d').text(data.INT_ACT2);
+        if(data.INT_ACT2 >= 90){
+            $('#eff-act2-pc001d').css("background", "#82C693");
+            $('#eff-act2-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT2 < 80){
+            $('#eff-act2-pc001d').css("background", "#EB676E");
+            $('#eff-act2-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
+            $('#eff-act2-pc001d').css("background", "#FDF47F");
+            $('#eff-act2-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act2-pc001d').css("background", "#4C4C4C");
+            $('#eff-act2-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act3-pc001d').text(data.INT_ACT3);
+        if(data.INT_ACT3 >= 90){
+            $('#eff-act3-pc001d').css("background", "#82C693");
+            $('#eff-act3-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT3 < 80){
+            $('#eff-act3-pc001d').css("background", "#EB676E");
+            $('#eff-act3-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
+            $('#eff-act3-pc001d').css("background", "#FDF47F");
+            $('#eff-act3-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act3-pc001d').css("background", "#4C4C4C");
+            $('#eff-act3-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act4-pc001d').text(data.INT_ACT4);
+        if(data.INT_ACT4 >= 90){
+            $('#eff-act4-pc001d').css("background", "#82C693");
+            $('#eff-act4-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT4 < 80){
+            $('#eff-act4-pc001d').css("background", "#EB676E");
+            $('#eff-act4-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
+            $('#eff-act4-pc001d').css("background", "#FDF47F");
+            $('#eff-act4-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act4-pc001d').css("background", "#4C4C4C");
+            $('#eff-act4-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act5-pc001d').text(data.INT_ACT5);
+        if(data.INT_ACT5 >= 90){
+            $('#eff-act5-pc001d').css("background", "#82C693");
+            $('#eff-act5-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT5 < 80){
+            $('#eff-act5-pc001d').css("background", "#EB676E");
+            $('#eff-act5-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
+            $('#eff-act5-pc001d').css("background", "#FDF47F");
+            $('#eff-act5-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act5-pc001d').css("background", "#4C4C4C");
+            $('#eff-act5-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act6-pc001d').text(data.INT_ACT6);
+        if(data.INT_ACT6 >= 90){
+            $('#eff-act6-pc001d').css("background", "#82C693");
+            $('#eff-act6-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT6 < 80){
+            $('#eff-act6-pc001d').css("background", "#EB676E");
+            $('#eff-act6-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
+            $('#eff-act6-pc001d').css("background", "#FDF47F");
+            $('#eff-act6-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act6-pc001d').css("background", "#4C4C4C");
+            $('#eff-act6-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act7-pc001d').text(data.INT_ACT7);
+        if(data.INT_ACT7 >= 90){
+            $('#eff-act7-pc001d').css("background", "#82C693");
+            $('#eff-act7-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT7 < 80){
+            $('#eff-act7-pc001d').css("background", "#EB676E");
+            $('#eff-act7-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
+            $('#eff-act7-pc001d').css("background", "#FDF47F");
+            $('#eff-act7-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act7-pc001d').css("background", "#4C4C4C");
+            $('#eff-act7-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act8-pc001d').text(data.INT_ACT8);
+        if(data.INT_ACT8 >= 90){
+            $('#eff-act8-pc001d').css("background", "#82C693");
+            $('#eff-act8-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT8 < 80){
+            $('#eff-act8-pc001d').css("background", "#EB676E");
+            $('#eff-act8-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
+            $('#eff-act8-pc001d').css("background", "#FDF47F");
+            $('#eff-act8-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act8-pc001d').css("background", "#4C4C4C");
+            $('#eff-act8-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act9-pc001d').text(data.INT_ACT9);
+        if(data.INT_ACT9 >= 90){
+            $('#eff-act9-pc001d').css("background", "#82C693");
+            $('#eff-act9-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT9 < 80){
+            $('#eff-act9-pc001d').css("background", "#EB676E");
+            $('#eff-act9-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
+            $('#eff-act9-pc001d').css("background", "#FDF47F");
+            $('#eff-act9-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act9-pc001d').css("background", "#4C4C4C");
+            $('#eff-act9-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act10-pc001d').text(data.INT_ACT10);
+        if(data.INT_ACT10 >= 90){
+            $('#eff-act10-pc001d').css("background", "#82C693");
+            $('#eff-act10-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT10 < 80){
+            $('#eff-act10-pc001d').css("background", "#EB676E");
+            $('#eff-act10-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
+            $('#eff-act10-pc001d').css("background", "#FDF47F");
+            $('#eff-act10-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act10-pc001d').css("background", "#4C4C4C");
+            $('#eff-act10-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act11-pc001d').text(data.INT_ACT11);
+        if(data.INT_ACT11 >= 90){
+            $('#eff-act11-pc001d').css("background", "#82C693");
+            $('#eff-act11-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT11 < 80){
+            $('#eff-act11-pc001d').css("background", "#EB676E");
+            $('#eff-act11-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
+            $('#eff-act11-pc001d').css("background", "#FDF47F");
+            $('#eff-act11-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act11-pc001d').css("background", "#4C4C4C");
+            $('#eff-act11-pc001d').css("color", "#FFFFFF");
+        }
+        $('#eff-act12-pc001d').text(data.INT_ACT12);
+        if(data.INT_ACT12 >= 90){
+            $('#eff-act12-pc001d').css("background", "#82C693");
+            $('#eff-act12-pc001d').css("color", "#125237");
+        }else if(data.INT_ACT12 < 80){
+            $('#eff-act12-pc001d').css("background", "#EB676E");
+            $('#eff-act12-pc001d').css("color", "#C62B30");
+        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
+            $('#eff-act12-pc001d').css("background", "#FDF47F");
+            $('#eff-act12-pc001d').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act12-pc001d').css("background", "#4C4C4C");
+            $('#eff-act12-pc001d').css("color", "#FFFFFF");
+        }
+    });
+
+
+    var today = new Date();
+    var dd = today.getDate();
+    var mm = today.getMonth()+1; 
+    var yyyy = today.getFullYear();
+
+    if(dd<10) {
+        dd = '0'+dd
+    } 
+
+    if(mm<10) {
+        mm = '0'+mm
+    } 
+
+    today = mm + '/' + dd + '/' + yyyy;
+    date = yyyy+''+ mm;
+    document.getElementById('date-pc001a').innerHTML = today; 
+    document.getElementById('date-pc001b').innerHTML = today; 
+    document.getElementById('date-pc001c').innerHTML = today; 
+    document.getElementById('date-pc001d').innerHTML = today; 
+
+    document.getElementById('link_pc001a').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PC001A';
+    document.getElementById('link_pc001b').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PC001B';
+    document.getElementById('link_pc001c').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PC001C';
+    document.getElementById('link_pc001d').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PC001D';
+
+</script>
+<!-- NODE JS -->
