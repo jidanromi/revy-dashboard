@@ -113,33 +113,35 @@
                 </div> 
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
-                        <li class="active"><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li class="active"><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
                         <div class="dropdown">
                             <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
                             <div id="doorframe_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
                             <div id="Injection_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction()" class="dropbtn">Stamping</button>
                             <div id="Stamping_dd" class="dropdown-content">
-                            <li><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
                             </div>
                         </div> 
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+
                     </ul>
                 </div>
             </div>
@@ -2778,7 +2780,7 @@
     
     socket_asca01.on('display_data', function (data) {
 
-    if (data.int_flg_panel === 1) {
+        if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -2788,11 +2790,11 @@
 
             //LINE STOP
             if (data.int_flg_linestop === 1) {
+                
                 if (asca01_counter % 2 === 0) {
                     $('#half-unit-asca01').css("background", "#EF484F");
                     $('#half-unit-asca01').css("background-image", "url('../img/sep-half.png')");
-                }
-                else {
+                } else {
                     $('#half-unit-asca01').css("background", "#3d3d3d");
                     $('#half-unit-asca01').css("background-image", "url('../img/sep-half.png')");
                 }
@@ -2807,6 +2809,7 @@
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
+
             } else {
                 $('#half-unit-asca01').css("background", "#3d3d3d");
                 $('#half-unit-asca01').css("background-image", "url('../img/sep-half.png')");
@@ -2922,7 +2925,6 @@
             $('.jam10-asca01').text(jam10);
             $('.jam11-asca01').text(jam11);
             $('.jam12-asca01').text(jam12);
-
 
             $('#modal-content-asca01').show();
             $('#modal-comment-asca01').show();

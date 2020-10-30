@@ -15,7 +15,7 @@
         <link href="css/my-slider.css" rel="stylesheet"/>
         <script type="text/javascript" src="js/ism-2.2.min.js"></script>
         <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
-        <script src="http://192.168.0.234:8080/socket.io/socket.io.js"></script>
+        <script src="/socket.io/socket.io.js"></script>
 
         <style type="text/css">
             body {
@@ -113,33 +113,34 @@
                 </div> 
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
                         <div class="dropdown">
                             <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
                             <div id="doorframe_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
                             <div id="Injection_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button style="background:black;color:white;"  onclick="myFunction()" class="dropbtn">Stamping</button>
                             <div id="Stamping_dd" class="dropdown-content">
-                            <li><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
-                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
                             </div>
                         </div>
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
                     </ul>
                 </div>
             </div>
@@ -2522,25 +2523,24 @@
 
 <!-- NODE JS -->
 <script type="text/javascript">
-
-    var socket = io.connect('http://192.168.0.234:8080');
+    
+    var socket_pr001a = io.connect('http://172.16.37.230:8080');
 
     var shift = '';
     var img = '';
     var status = '';
     var line_stop = '';
-
     var pr001a_counter = 0;
-    socket.on('error_pr001a', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr001a').text(' | PR001A');
-            $('#percentage-pr001a').text('DISPLAY');
-            $('#shift-pr001a').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr001a', function (data) {
 
-        if (data.int_flg_panel === 1) {
+    if (socket_pr001a.connected == false){
+        $('#workcenter-pr001a').text(' | PR001A');
+        $('#percentage-pr001a').text('DISPLAY');
+        $('#shift-pr001a').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pr001a.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -2560,24 +2560,23 @@
                 }
                 ++pr001a_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr001a').css("background", "#3d3d3d");
                 $('#half-unit-pr001a').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -2594,7 +2593,7 @@
                 }
             }
 
-                        var jam_mulai = data.chr_jam_masuk;
+            var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
             jam_mulai = parseInt(jam_mulai); 
             var jam1 = jam_mulai;
@@ -2686,6 +2685,10 @@
             $('.jam11-pr001a').text(jam11);
             $('.jam12-pr001a').text(jam12);
 
+
+            $('#modal-content-pr001a').show();
+            $('#modal-comment-pr001a').show();
+
             $('#ls-detail-pr001a').text(data.frekuensi);
             $('#status-detail-pr001a').text(status);
             $('#ot-pr001a').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -2706,12 +2709,16 @@
             $('#status-pr001a').text(status);
             $('#img-pr001a').html(img);
             $('#shift-pr001a').text(shift);
-            $('#percentage-pr001a').text(data.percentage_string);
+            $('#percentage-pr001a').text(data.percentage);
             $('#modal-title-pr001a').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pr001a').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pr001a').text(data.int_total_pos + ' pcs');
             $('#dandori-pr001a').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr001a').hide();
+            $('#modal-comment-pr001a').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr001a').text(' | ' + data.chr_wcenter);
             $('#status-pr001a').text("");
@@ -2719,29 +2726,11 @@
             $('#ot-pr001a').text("");
             $('#percentage-pr001a').text('NO PROD');
             $('#modal-title-pr001a').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr001a').text('-');
-            $('#tt-pr001a').text('-');
-            $('#actual-ct-pr001a').text('-');
-            $('#mp-pr001a').text('-');
-            $('#contact-pr001a').text('-');
-            $('#lastman-pr001a').text('-');
-            $('#target-pr001a').text('-');
-            $('#plan-ct-pr001a').text('-');
-            $('#plan-tt-pr001a').text('-');
-            $('#actual-pr001a').text('-');
-            $('#part-name-pr001a').text('-');
-            $('#part-no-pr001a').text('-');
-            $('#back-no-pr001a').text('-');
             $('#shift-pr001a').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr001a').text('-');
-            $('#status-detail-pr001a').text('No Productivity');
-            $('#qty-ok-pr001a').text('0 pcs');
-            $('#qty-ng-pr001a').text('0 pcs');
-            $('#dandori-pr001a').text('');
         }
     });
 
-    socket.on('comment_pr001a', function (data) {
+    socket_pr001a.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr001a').css('display', 'block');
             $('#comment-pr001a').html(data);
@@ -2749,43 +2738,43 @@
             $('#comment-header-pr001a').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pr001a', function (data) {
+    
+    socket_pr001a.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr001a').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr001a').text(data.TOTAL);
+        $('#minutes-breakdown-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr001a', function (data) {
+    socket_pr001a.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr001a').text(data.FREKUENSI);
-        $('#minutes-quality-pr001a').text(data.TOTAL);
+        $('#minutes-quality-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr001a', function (data) {
+    socket_pr001a.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr001a').text(data.FREKUENSI);
-        $('#minutes-shortage-pr001a').text(data.TOTAL);
+        $('#minutes-shortage-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr001a', function (data) {
+    socket_pr001a.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr001a').text(data.FREKUENSI);
-        $('#minutes-dandori-pr001a').text(data.TOTAL);
+        $('#minutes-dandori-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr001a', function (data) {
+    socket_pr001a.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr001a').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr001a').text(data.TOTAL);
+        $('#minutes-henkaten-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr001a', function (data) {
+    socket_pr001a.on('ls_other', function (data) {
         $('#frekuensi-others-pr001a').text(data.FREKUENSI);
-        $('#minutes-others-pr001a').text(data.TOTAL);
+        $('#minutes-others-pr001a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr001a', function (data) {
+    socket_pr001a.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr001a').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr001a', function (data) {
+    socket_pr001a.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr001a').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr001a').css("background", "#82C693");
@@ -2956,17 +2945,24 @@
         }
     });
 
-    var pr001b_counter = 0;
-    socket.on('error_pr001b', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr001b').text(' | PR001B');
-            $('#percentage-pr001b').text('DISPLAY');
-            $('#shift-pr001b').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr001b', function (data) {
 
-        if (data.int_flg_panel === 1) {
+    var socket_pr001b = io.connect('http://172.16.37.230:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pr001b_counter = 0;
+
+    if (socket_pr001b.connected == false){
+        $('#workcenter-pr001b').text(' | PR001B');
+        $('#percentage-pr001b').text('DISPLAY');
+        $('#shift-pr001b').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pr001b.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -2986,24 +2982,23 @@
                 }
                 ++pr001b_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr001b').css("background", "#3d3d3d");
                 $('#half-unit-pr001b').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -3020,7 +3015,7 @@
                 }
             }
 
-                        var jam_mulai = data.chr_jam_masuk;
+            var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
             jam_mulai = parseInt(jam_mulai); 
             var jam1 = jam_mulai;
@@ -3112,6 +3107,10 @@
             $('.jam11-pr001b').text(jam11);
             $('.jam12-pr001b').text(jam12);
 
+
+            $('#modal-content-pr001b').show();
+            $('#modal-comment-pr001b').show();
+
             $('#ls-detail-pr001b').text(data.frekuensi);
             $('#status-detail-pr001b').text(status);
             $('#ot-pr001b').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3132,12 +3131,16 @@
             $('#status-pr001b').text(status);
             $('#img-pr001b').html(img);
             $('#shift-pr001b').text(shift);
-            $('#percentage-pr001b').text(data.percentage_string);
+            $('#percentage-pr001b').text(data.percentage);
             $('#modal-title-pr001b').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pr001b').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pr001b').text(data.int_total_pos + ' pcs');
             $('#dandori-pr001b').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr001b').hide();
+            $('#modal-comment-pr001b').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr001b').text(' | ' + data.chr_wcenter);
             $('#status-pr001b').text("");
@@ -3145,29 +3148,11 @@
             $('#ot-pr001b').text("");
             $('#percentage-pr001b').text('NO PROD');
             $('#modal-title-pr001b').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr001b').text('-');
-            $('#tt-pr001b').text('-');
-            $('#actual-ct-pr001b').text('-');
-            $('#mp-pr001b').text('-');
-            $('#contact-pr001b').text('-');
-            $('#lastman-pr001b').text('-');
-            $('#target-pr001b').text('-');
-            $('#plan-ct-pr001b').text('-');
-            $('#plan-tt-pr001b').text('-');
-            $('#actual-pr001b').text('-');
-            $('#part-name-pr001b').text('-');
-            $('#part-no-pr001b').text('-');
-            $('#back-no-pr001b').text('-');
             $('#shift-pr001b').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr001b').text('-');
-            $('#status-detail-pr001b').text('No Productivity');
-            $('#qty-ok-pr001b').text('0 pcs');
-            $('#qty-ng-pr001b').text('0 pcs');
-            $('#dandori-pr001b').text('');
         }
     });
 
-    socket.on('comment_pr001b', function (data) {
+    socket_pr001b.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr001b').css('display', 'block');
             $('#comment-pr001b').html(data);
@@ -3175,43 +3160,43 @@
             $('#comment-header-pr001b').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pr001b', function (data) {
+    
+    socket_pr001b.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr001b').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr001b').text(data.TOTAL);
+        $('#minutes-breakdown-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr001b', function (data) {
+    socket_pr001b.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr001b').text(data.FREKUENSI);
-        $('#minutes-quality-pr001b').text(data.TOTAL);
+        $('#minutes-quality-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr001b', function (data) {
+    socket_pr001b.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr001b').text(data.FREKUENSI);
-        $('#minutes-shortage-pr001b').text(data.TOTAL);
+        $('#minutes-shortage-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr001b', function (data) {
+    socket_pr001b.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr001b').text(data.FREKUENSI);
-        $('#minutes-dandori-pr001b').text(data.TOTAL);
+        $('#minutes-dandori-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr001b', function (data) {
+    socket_pr001b.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr001b').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr001b').text(data.TOTAL);
+        $('#minutes-henkaten-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr001b', function (data) {
+    socket_pr001b.on('ls_other', function (data) {
         $('#frekuensi-others-pr001b').text(data.FREKUENSI);
-        $('#minutes-others-pr001b').text(data.TOTAL);
+        $('#minutes-others-pr001b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr001b', function (data) {
+    socket_pr001b.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr001b').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr001b', function (data) {
+    socket_pr001b.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr001b').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr001b').css("background", "#82C693");
@@ -3382,444 +3367,24 @@
         }
     });
 
-    var pr002e_counter = 0;
-    socket.on('error_pr002e', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr002e').text(' | PR002E');
-            $('#percentage-pr002e').text('DISPLAY');
-            $('#shift-pr002e').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr002e', function (data) {
 
-        if (data.int_flg_panel === 1) {
+    var socket_pr002a = io.connect('http://172.16.37.232:8080');
 
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
-            if (data.int_flg_linestop === 1) {
-                if (pr002e_counter % 2 === 0) {
-                    $('#half-unit-pr002e').css("background", "#EF484F");
-                    $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
-                }
-                else {
-                    $('#half-unit-pr002e').css("background", "#3d3d3d");
-                    $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
-                }
-                ++pr002e_counter;
-
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
-
-                if (data.percentage >= 90) {
-                    img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                } else {
-                    img = '<img src="img/cross.png"/>';
-                }
-
-            } else {
-                $('#half-unit-pr002e').css("background", "#3d3d3d");
-                $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
-
-                if (data.percentage >= 90) {
-                    img = '<img src="img/round.png"/>';
-                    status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
-                } else {
-                    img = '<img src="img/cross.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
-                }
-            }
-
-                        var jam_mulai = data.chr_jam_masuk;
-            jam_mulai = jam_mulai.substring(0,2);
-            jam_mulai = parseInt(jam_mulai); 
-            var jam1 = jam_mulai;
-            var jam2 = jam_mulai+1;
-            var jam3 = jam_mulai+2;
-            var jam4 = jam_mulai+3;
-            var jam5 = jam_mulai+4;
-            var jam6 = jam_mulai+5;
-
-            if(jam6 == 23){
-                var jam7 = 0;
-                var jam8 = 1;
-                var jam9 = 2;
-                var jam10 = 3;
-                var jam11 = 4;
-                var jam12 = 5;
-            }else{
-                var jam7 = jam_mulai+6;
-                var jam8 = jam_mulai+7;
-                var jam9 = jam_mulai+8;
-                var jam10 = jam_mulai+9;
-                var jam11 = jam_mulai+10;
-                var jam12 = jam_mulai+11;
-            }
-
-
-            if(jam1.toString().length == 1){
-                jam1 = '0' + String(jam1);
-            }
-
-            if(jam2.toString().length == 1){
-                jam2 = '0' + String(jam2);
-            }
-
-            if(jam3.toString().length == 1){
-                jam3 = '0' + String(jam3);
-            }
-
-            if(jam4.toString().length == 1){
-                jam4 = '0' + String(jam4);
-            }
-
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
-
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
-
-            if(jam6.toString().length == 1){
-                jam6 = '0' + String(jam6);
-            }
-
-            if(jam7.toString().length == 1){
-                jam7 = '0' + String(jam7);
-            }
-
-            if(jam8.toString().length == 1){
-                jam8 = '0' + String(jam8);
-            }
-
-            if(jam9.toString().length == 1){
-                jam9 = '0' + String(jam9);
-            }
-
-            if(jam10.toString().length == 1){
-                jam10 = '0' + String(jam10);
-            }
-
-            if(jam11.toString().length == 1){
-                jam11 = '0' + String(jam11);
-            }
-
-            if(jam12.toString().length == 1){
-                jam12 = '0' + String(jam12);
-            }
-
-            $('.jam1-pr002e').text(jam1);
-            $('.jam2-pr002e').text(jam2);
-            $('.jam3-pr002e').text(jam3);
-            $('.jam4-pr002e').text(jam4);
-            $('.jam5-pr002e').text(jam5);
-            $('.jam6-pr002e').text(jam6);
-            $('.jam7-pr002e').text(jam7);
-            $('.jam8-pr002e').text(jam8);
-            $('.jam9-pr002e').text(jam9);
-            $('.jam10-pr002e').text(jam10);
-            $('.jam11-pr002e').text(jam11);
-            $('.jam12-pr002e').text(jam12);
-
-            $('#ls-detail-pr002e').text(data.frekuensi);
-            $('#status-detail-pr002e').text(status);
-            $('#ot-pr002e').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
-            $('#ct-pr002e').text(data.int_cycle_time + ' s');
-            $('#tt-pr002e').text(data.int_tt + ' s');
-            $('#actual-ct-pr002e').text(data.actual_ct + ' s');
-            $('#mp-pr002e').text(data.int_man_power + ' MP');
-            $('#contact-pr002e').text(data.chr_no_hp);
-            $('#lastman-pr002e').text(data.chr_npk + " - " + data.chr_lastman);
-            $('#target-pr002e').text(data.int_prdtarget + ' pcs');
-            $('#plan-ct-pr002e').text(data.int_prdplan + ' pcs');
-            $('#plan-tt-pr002e').text(data.int_plan_tt + ' pcs');
-            $('#actual-pr002e').text(data.int_prdcount + ' pcs');
-            $('#part-name-pr002e').text(data.chr_part_name);
-            $('#part-no-pr002e').text(data.chr_pno);
-            $('#back-no-pr002e').text(data.chr_backno);
-            $('#workcenter-pr002e').text(' | ' + data.chr_wcenter);
-            $('#status-pr002e').text(status);
-            $('#img-pr002e').html(img);
-            $('#shift-pr002e').text(shift);
-            $('#percentage-pr002e').text(data.percentage_string);
-            $('#modal-title-pr002e').text('DETAIL ' + data.chr_wcenter);
-            $('#qty-ok-pr002e').text(data.int_total_pos + ' pcs');
-            $('#qty-ng-pr002e').text(data.int_total_pos + ' pcs');
-            $('#dandori-pr002e').text(data.int_dandori_standard);
-        } else {
-            img = '<img src="img/sep-half.png"/>';
-            $('#workcenter-pr002e').text(' | ' + data.chr_wcenter);
-            $('#status-pr002e').text("");
-            $('#img-pr002e').html(img);
-            $('#ot-pr002e').text("");
-            $('#percentage-pr002e').text('NO PROD');
-            $('#modal-title-pr002e').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr002e').text('-');
-            $('#tt-pr002e').text('-');
-            $('#actual-ct-pr002e').text(data.actual_ct + ' s');
-            $('#mp-pr002e').text('-');
-            $('#contact-pr002e').text('-');
-            $('#lastman-pr002e').text('-');
-            $('#target-pr002e').text('-');
-            $('#plan-ct-pr002e').text('-');
-            $('#plan-tt-pr002e').text('-');
-            $('#actual-pr002e').text('-');
-            $('#part-name-pr002e').text('-');
-            $('#part-no-pr002e').text('-');
-            $('#back-no-pr002e').text('-');
-            $('#shift-pr002e').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr002e').text('-');
-            $('#status-detail-pr002e').text('No Productivity');
-            $('#qty-ok-pr002e').text('0 pcs');
-            $('#qty-ng-pr002e').text('0 pcs');
-            $('#dandori-pr002e').text('');
-        }
-    });
-
-    socket.on('comment_pr002e', function (data) {
-        if (data) {
-            $('#comment-header-pr002e').css('display', 'block');
-            $('#comment-pr002e').html(data);
-        } else {
-            $('#comment-header-pr002e').css('display', 'none');
-        }
-    });
-
-    socket.on('ls_breakdown_pr002e', function (data) {
-        $('#frekuensi-breakdown-pr002e').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_quality_pr002e', function (data) {
-        $('#frekuensi-quality-pr002e').text(data.FREKUENSI);
-        $('#minutes-quality-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_shortage_pr002e', function (data) {
-        $('#frekuensi-shortage-pr002e').text(data.FREKUENSI);
-        $('#minutes-shortage-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_dandori_pr002e', function (data) {
-        $('#frekuensi-dandori-pr002e').text(data.FREKUENSI);
-        $('#minutes-dandori-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_henkaten_pr002e', function (data) {
-        $('#frekuensi-henkaten-pr002e').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_other_pr002e', function (data) {
-        $('#frekuensi-others-pr002e').text(data.FREKUENSI);
-        $('#minutes-others-pr002e').text(data.TOTAL);
-    });
-
-    socket.on('ls_total_pr002e', function (data) {
-        $('#minutes-total-pr002e').text(data.TOTAL);
-    });
-
-    
-    socket.on('data_eff_pr002e', function (data) {
-        $('#eff-act1-pr002e').text(data.INT_ACT1);
-        if(data.INT_ACT1 >= 90){
-            $('#eff-act1-pr002e').css("background", "#82C693");
-            $('#eff-act1-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT1 < 80){
-            $('#eff-act1-pr002e').css("background", "#EB676E");
-            $('#eff-act1-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
-            $('#eff-act1-pr002e').css("background", "#FDF47F");
-            $('#eff-act1-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act1-pr002e').css("background", "#4C4C4C");
-            $('#eff-act1-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act2-pr002e').text(data.INT_ACT2);
-        if(data.INT_ACT2 >= 90){
-            $('#eff-act2-pr002e').css("background", "#82C693");
-            $('#eff-act2-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT2 < 80){
-            $('#eff-act2-pr002e').css("background", "#EB676E");
-            $('#eff-act2-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
-            $('#eff-act2-pr002e').css("background", "#FDF47F");
-            $('#eff-act2-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act2-pr002e').css("background", "#4C4C4C");
-            $('#eff-act2-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act3-pr002e').text(data.INT_ACT3);
-        if(data.INT_ACT3 >= 90){
-            $('#eff-act3-pr002e').css("background", "#82C693");
-            $('#eff-act3-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT3 < 80){
-            $('#eff-act3-pr002e').css("background", "#EB676E");
-            $('#eff-act3-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
-            $('#eff-act3-pr002e').css("background", "#FDF47F");
-            $('#eff-act3-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act3-pr002e').css("background", "#4C4C4C");
-            $('#eff-act3-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act4-pr002e').text(data.INT_ACT4);
-        if(data.INT_ACT4 >= 90){
-            $('#eff-act4-pr002e').css("background", "#82C693");
-            $('#eff-act4-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT4 < 80){
-            $('#eff-act4-pr002e').css("background", "#EB676E");
-            $('#eff-act4-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
-            $('#eff-act4-pr002e').css("background", "#FDF47F");
-            $('#eff-act4-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act4-pr002e').css("background", "#4C4C4C");
-            $('#eff-act4-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act5-pr002e').text(data.INT_ACT5);
-        if(data.INT_ACT5 >= 90){
-            $('#eff-act5-pr002e').css("background", "#82C693");
-            $('#eff-act5-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT5 < 80){
-            $('#eff-act5-pr002e').css("background", "#EB676E");
-            $('#eff-act5-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
-            $('#eff-act5-pr002e').css("background", "#FDF47F");
-            $('#eff-act5-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act5-pr002e').css("background", "#4C4C4C");
-            $('#eff-act5-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act6-pr002e').text(data.INT_ACT6);
-        if(data.INT_ACT6 >= 90){
-            $('#eff-act6-pr002e').css("background", "#82C693");
-            $('#eff-act6-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT6 < 80){
-            $('#eff-act6-pr002e').css("background", "#EB676E");
-            $('#eff-act6-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
-            $('#eff-act6-pr002e').css("background", "#FDF47F");
-            $('#eff-act6-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act6-pr002e').css("background", "#4C4C4C");
-            $('#eff-act6-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act7-pr002e').text(data.INT_ACT7);
-        if(data.INT_ACT7 >= 90){
-            $('#eff-act7-pr002e').css("background", "#82C693");
-            $('#eff-act7-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT7 < 80){
-            $('#eff-act7-pr002e').css("background", "#EB676E");
-            $('#eff-act7-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
-            $('#eff-act7-pr002e').css("background", "#FDF47F");
-            $('#eff-act7-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act7-pr002e').css("background", "#4C4C4C");
-            $('#eff-act7-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act8-pr002e').text(data.INT_ACT8);
-        if(data.INT_ACT8 >= 90){
-            $('#eff-act8-pr002e').css("background", "#82C693");
-            $('#eff-act8-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT8 < 80){
-            $('#eff-act8-pr002e').css("background", "#EB676E");
-            $('#eff-act8-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
-            $('#eff-act8-pr002e').css("background", "#FDF47F");
-            $('#eff-act8-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act8-pr002e').css("background", "#4C4C4C");
-            $('#eff-act8-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act9-pr002e').text(data.INT_ACT9);
-        if(data.INT_ACT9 >= 90){
-            $('#eff-act9-pr002e').css("background", "#82C693");
-            $('#eff-act9-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT9 < 80){
-            $('#eff-act9-pr002e').css("background", "#EB676E");
-            $('#eff-act9-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
-            $('#eff-act9-pr002e').css("background", "#FDF47F");
-            $('#eff-act9-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act9-pr002e').css("background", "#4C4C4C");
-            $('#eff-act9-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act10-pr002e').text(data.INT_ACT10);
-        if(data.INT_ACT10 >= 90){
-            $('#eff-act10-pr002e').css("background", "#82C693");
-            $('#eff-act10-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT10 < 80){
-            $('#eff-act10-pr002e').css("background", "#EB676E");
-            $('#eff-act10-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
-            $('#eff-act10-pr002e').css("background", "#FDF47F");
-            $('#eff-act10-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act10-pr002e').css("background", "#4C4C4C");
-            $('#eff-act10-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act11-pr002e').text(data.INT_ACT11);
-        if(data.INT_ACT11 >= 90){
-            $('#eff-act11-pr002e').css("background", "#82C693");
-            $('#eff-act11-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT11 < 80){
-            $('#eff-act11-pr002e').css("background", "#EB676E");
-            $('#eff-act11-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
-            $('#eff-act11-pr002e').css("background", "#FDF47F");
-            $('#eff-act11-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act11-pr002e').css("background", "#4C4C4C");
-            $('#eff-act11-pr002e').css("color", "#FFFFFF");
-        }
-        $('#eff-act12-pr002e').text(data.INT_ACT12);
-        if(data.INT_ACT12 >= 90){
-            $('#eff-act12-pr002e').css("background", "#82C693");
-            $('#eff-act12-pr002e').css("color", "#125237");
-        }else if(data.INT_ACT12 < 80){
-            $('#eff-act12-pr002e').css("background", "#EB676E");
-            $('#eff-act12-pr002e').css("color", "#C62B30");
-        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
-            $('#eff-act12-pr002e').css("background", "#FDF47F");
-            $('#eff-act12-pr002e').css("color", "#C8BC1A");
-        }else{
-            $('#eff-act12-pr002e').css("background", "#4C4C4C");
-            $('#eff-act12-pr002e').css("color", "#FFFFFF");
-        }
-    });
-
-
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pr002a_counter = 0;
-    socket.on('error_pr002a', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr002a').text(' | PR002A');
-            $('#percentage-pr002a').text('DISPLAY');
-            $('#shift-pr002a').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr002a', function (data) {
 
-        if (data.int_flg_panel === 1) {
+    if (socket_pr002a.connected == false){
+        $('#workcenter-pr002a').text(' | PR002A');
+        $('#percentage-pr002a').text('DISPLAY');
+        $('#shift-pr002a').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pr002a.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -3839,24 +3404,23 @@
                 }
                 ++pr002a_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr002a').css("background", "#3d3d3d");
                 $('#half-unit-pr002a').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -3965,6 +3529,10 @@
             $('.jam11-pr002a').text(jam11);
             $('.jam12-pr002a').text(jam12);
 
+
+            $('#modal-content-pr002a').show();
+            $('#modal-comment-pr002a').show();
+
             $('#ls-detail-pr002a').text(data.frekuensi);
             $('#status-detail-pr002a').text(status);
             $('#ot-pr002a').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3985,12 +3553,16 @@
             $('#status-pr002a').text(status);
             $('#img-pr002a').html(img);
             $('#shift-pr002a').text(shift);
-            $('#percentage-pr002a').text(data.percentage_string);
+            $('#percentage-pr002a').text(data.percentage);
             $('#modal-title-pr002a').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pr002a').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pr002a').text(data.int_total_pos + ' pcs');
             $('#dandori-pr002a').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr002a').hide();
+            $('#modal-comment-pr002a').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr002a').text(' | ' + data.chr_wcenter);
             $('#status-pr002a').text("");
@@ -3998,29 +3570,11 @@
             $('#ot-pr002a').text("");
             $('#percentage-pr002a').text('NO PROD');
             $('#modal-title-pr002a').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr002a').text('-');
-            $('#tt-pr002a').text('-');
-            $('#actual-ct-pr002a').text(data.actual_ct + ' s');
-            $('#mp-pr002a').text('-');
-            $('#contact-pr002a').text('-');
-            $('#lastman-pr002a').text('-');
-            $('#target-pr002a').text('-');
-            $('#plan-ct-pr002a').text('-');
-            $('#plan-tt-pr002a').text('-');
-            $('#actual-pr002a').text('-');
-            $('#part-name-pr002a').text('-');
-            $('#part-no-pr002a').text('-');
-            $('#back-no-pr002a').text('-');
             $('#shift-pr002a').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr002a').text('-');
-            $('#status-detail-pr002a').text('No Productivity');
-            $('#qty-ok-pr002a').text('0 pcs');
-            $('#qty-ng-pr002a').text('0 pcs');
-            $('#dandori-pr002a').text('');
         }
     });
 
-    socket.on('comment_pr002a', function (data) {
+    socket_pr002a.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr002a').css('display', 'block');
             $('#comment-pr002a').html(data);
@@ -4028,43 +3582,43 @@
             $('#comment-header-pr002a').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pr002a', function (data) {
+    
+    socket_pr002a.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr002a').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr002a').text(data.TOTAL);
+        $('#minutes-breakdown-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr002a', function (data) {
+    socket_pr002a.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr002a').text(data.FREKUENSI);
-        $('#minutes-quality-pr002a').text(data.TOTAL);
+        $('#minutes-quality-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr002a', function (data) {
+    socket_pr002a.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr002a').text(data.FREKUENSI);
-        $('#minutes-shortage-pr002a').text(data.TOTAL);
+        $('#minutes-shortage-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr002a', function (data) {
+    socket_pr002a.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr002a').text(data.FREKUENSI);
-        $('#minutes-dandori-pr002a').text(data.TOTAL);
+        $('#minutes-dandori-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr002a', function (data) {
+    socket_pr002a.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr002a').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr002a').text(data.TOTAL);
+        $('#minutes-henkaten-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr002a', function (data) {
+    socket_pr002a.on('ls_other', function (data) {
         $('#frekuensi-others-pr002a').text(data.FREKUENSI);
-        $('#minutes-others-pr002a').text(data.TOTAL);
+        $('#minutes-others-pr002a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr002a', function (data) {
+    socket_pr002a.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr002a').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr002a', function (data) {
+    socket_pr002a.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr002a').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr002a').css("background", "#82C693");
@@ -4235,15 +3789,14 @@
         }
     });
 
-    var socket_pr002b = io.connect('http://172.16.37.233:8080');
+    var socket_pr002b = io.connect('http://172.16.37.232:8081');
 
     var shift = '';
     var img = '';
     var status = '';
     var line_stop = '';
-
     var pr002b_counter = 0;
-    
+
     if (socket_pr002b.connected == false){
         $('#workcenter-pr002b').text(' | PR002B');
         $('#percentage-pr002b').text('DISPLAY');
@@ -4663,190 +4216,190 @@
     var img = '';
     var status = '';
     var line_stop = '';
-    
     var pr002c_counter = 0;
+
     if (socket_pr002c.connected == false){
         $('#workcenter-pr002c').text(' | PR002C');
         $('#percentage-pr002c').text('DISPLAY');
         $('#shift-pr002c').text('U N D E R M A I N T E N A N C E');
     }
-    
+
     socket_pr002c.on('display_data', function (data) {
 
     if (data.int_flg_panel === 1) {
 
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
+        }
+
+        //LINE STOP
+        if (data.int_flg_linestop === 1) {
+            if (pr002c_counter % 2 === 0) {
+                $('#half-unit-pr002c').css("background", "#EF484F");
+                $('#half-unit-pr002c').css("background-image", "url('../img/sep-half.png')");
             }
-
-            //LINE STOP
-            if (data.int_flg_linestop === 1) {
-                if (pr002c_counter % 2 === 0) {
-                    $('#half-unit-pr002c').css("background", "#EF484F");
-                    $('#half-unit-pr002c').css("background-image", "url('../img/sep-half.png')");
-                }
-                else {
-                    $('#half-unit-pr002c').css("background", "#3d3d3d");
-                    $('#half-unit-pr002c').css("background-image", "url('../img/sep-half.png')");
-                }
-                ++pr002c_counter;
-
-                status = 'LINE STOP - ' + data.chr_losstime;
-
-                if (data.percent >= 90) {
-                    img = '<img src="img/round.png"/>';
-                } else if (data.percent >= 80 && data.percent < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                } else {
-                    img = '<img src="img/cross.png"/>';
-                }
-            } else {
+            else {
                 $('#half-unit-pr002c').css("background", "#3d3d3d");
                 $('#half-unit-pr002c').css("background-image", "url('../img/sep-half.png')");
+            }
+            ++pr002c_counter;
 
-                if (data.percent >= 90) {
-                    img = '<img src="img/round.png"/>';
-                    status = 'NORMAL';
-                } else if (data.percent >= 80 && data.percent < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
+            status = 'LINE STOP - ' + data.chr_losstime;
+
+            if (data.percent >= 90) {
+                img = '<img src="img/round.png"/>';
+            } else if (data.percent >= 80 && data.percent < 90) {
+                img = '<img src="img/triangle.png"/>';
+            } else {
+                img = '<img src="img/cross.png"/>';
+            }
+        } else {
+            $('#half-unit-pr002c').css("background", "#3d3d3d");
+            $('#half-unit-pr002c').css("background-image", "url('../img/sep-half.png')");
+
+            if (data.percent >= 90) {
+                img = '<img src="img/round.png"/>';
+                status = 'NORMAL';
+            } else if (data.percent >= 80 && data.percent < 90) {
+                img = '<img src="img/triangle.png"/>';
+                if (data.chr_message === '' || data.chr_message === null) {
+                    status = 'NO RECOVERY';
                 } else {
-                    img = '<img src="img/cross.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
+                    status = data.chr_message;
+                }
+            } else {
+                img = '<img src="img/cross.png"/>';
+                if (data.chr_message === '' || data.chr_message === null) {
+                    status = 'NO RECOVERY';
+                } else {
+                    status = data.chr_message;
                 }
             }
+        }
 
-            var jam_mulai = data.chr_jam_masuk;
-            jam_mulai = jam_mulai.substring(0,2);
-            jam_mulai = parseInt(jam_mulai); 
-            var jam1 = jam_mulai;
-            var jam2 = jam_mulai+1;
-            var jam3 = jam_mulai+2;
-            var jam4 = jam_mulai+3;
-            var jam5 = jam_mulai+4;
-            var jam6 = jam_mulai+5;
+        var jam_mulai = data.chr_jam_masuk;
+        jam_mulai = jam_mulai.substring(0,2);
+        jam_mulai = parseInt(jam_mulai); 
+        var jam1 = jam_mulai;
+        var jam2 = jam_mulai+1;
+        var jam3 = jam_mulai+2;
+        var jam4 = jam_mulai+3;
+        var jam5 = jam_mulai+4;
+        var jam6 = jam_mulai+5;
 
-            if(jam6 == 23){
-                var jam7 = 0;
-                var jam8 = 1;
-                var jam9 = 2;
-                var jam10 = 3;
-                var jam11 = 4;
-                var jam12 = 5;
-            }else{
-                var jam7 = jam_mulai+6;
-                var jam8 = jam_mulai+7;
-                var jam9 = jam_mulai+8;
-                var jam10 = jam_mulai+9;
-                var jam11 = jam_mulai+10;
-                var jam12 = jam_mulai+11;
-            }
-
-
-            if(jam1.toString().length == 1){
-                jam1 = '0' + String(jam1);
-            }
-
-            if(jam2.toString().length == 1){
-                jam2 = '0' + String(jam2);
-            }
-
-            if(jam3.toString().length == 1){
-                jam3 = '0' + String(jam3);
-            }
-
-            if(jam4.toString().length == 1){
-                jam4 = '0' + String(jam4);
-            }
-
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
-
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
-
-            if(jam6.toString().length == 1){
-                jam6 = '0' + String(jam6);
-            }
-
-            if(jam7.toString().length == 1){
-                jam7 = '0' + String(jam7);
-            }
-
-            if(jam8.toString().length == 1){
-                jam8 = '0' + String(jam8);
-            }
-
-            if(jam9.toString().length == 1){
-                jam9 = '0' + String(jam9);
-            }
-
-            if(jam10.toString().length == 1){
-                jam10 = '0' + String(jam10);
-            }
-
-            if(jam11.toString().length == 1){
-                jam11 = '0' + String(jam11);
-            }
-
-            if(jam12.toString().length == 1){
-                jam12 = '0' + String(jam12);
-            }
-
-            $('.jam1-pr002c').text(jam1);
-            $('.jam2-pr002c').text(jam2);
-            $('.jam3-pr002c').text(jam3);
-            $('.jam4-pr002c').text(jam4);
-            $('.jam5-pr002c').text(jam5);
-            $('.jam6-pr002c').text(jam6);
-            $('.jam7-pr002c').text(jam7);
-            $('.jam8-pr002c').text(jam8);
-            $('.jam9-pr002c').text(jam9);
-            $('.jam10-pr002c').text(jam10);
-            $('.jam11-pr002c').text(jam11);
-            $('.jam12-pr002c').text(jam12);
+        if(jam6 == 23){
+            var jam7 = 0;
+            var jam8 = 1;
+            var jam9 = 2;
+            var jam10 = 3;
+            var jam11 = 4;
+            var jam12 = 5;
+        }else{
+            var jam7 = jam_mulai+6;
+            var jam8 = jam_mulai+7;
+            var jam9 = jam_mulai+8;
+            var jam10 = jam_mulai+9;
+            var jam11 = jam_mulai+10;
+            var jam12 = jam_mulai+11;
+        }
 
 
-            $('#modal-content-pr002c').show();
-            $('#modal-comment-pr002c').show();
+        if(jam1.toString().length == 1){
+            jam1 = '0' + String(jam1);
+        }
 
-            $('#ls-detail-pr002c').text(data.frekuensi);
-            $('#status-detail-pr002c').text(status);
-            $('#ot-pr002c').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
-            $('#ct-pr002c').text(data.int_cycle_time + ' s');
-            $('#tt-pr002c').text(data.int_tt + ' s');
-            $('#actual-ct-pr002c').text(data.actual_ct + ' s');
-            $('#mp-pr002c').text(data.int_man_power + ' MP');
-            $('#contact-pr002c').text(data.chr_no_hp);
-            $('#lastman-pr002c').text(data.chr_npk + " - " + data.chr_lastman);
-            $('#target-pr002c').text(data.int_prdtarget + ' pcs');
-            $('#plan-ct-pr002c').text(data.int_prdplan + ' pcs');
-            $('#plan-tt-pr002c').text(data.int_plan_tt + ' pcs');
-            $('#actual-pr002c').text(data.int_prdcount + ' pcs');
-            $('#part-name-pr002c').text(data.chr_part_name);
-            $('#part-no-pr002c').text(data.chr_pno);
-            $('#back-no-pr002c').text(data.chr_backno);
-            $('#workcenter-pr002c').text(' | ' + data.chr_wcenter);
-            $('#status-pr002c').text(status);
-            $('#img-pr002c').html(img);
-            $('#shift-pr002c').text(shift);
-            $('#percentage-pr002c').text(data.percentage);
-            $('#modal-title-pr002c').text('DETAIL ' + data.chr_wcenter);
-            $('#qty-ok-pr002c').text(data.int_total_pos + ' pcs');
-            $('#qty-ng-pr002c').text(data.int_total_pos + ' pcs');
-            $('#dandori-pr002c').text(data.int_dandori_standard);
+        if(jam2.toString().length == 1){
+            jam2 = '0' + String(jam2);
+        }
+
+        if(jam3.toString().length == 1){
+            jam3 = '0' + String(jam3);
+        }
+
+        if(jam4.toString().length == 1){
+            jam4 = '0' + String(jam4);
+        }
+
+        if(jam5.toString().length == 1){
+            jam5 = '0' + String(jam5);
+        }
+
+        if(jam5.toString().length == 1){
+            jam5 = '0' + String(jam5);
+        }
+
+        if(jam6.toString().length == 1){
+            jam6 = '0' + String(jam6);
+        }
+
+        if(jam7.toString().length == 1){
+            jam7 = '0' + String(jam7);
+        }
+
+        if(jam8.toString().length == 1){
+            jam8 = '0' + String(jam8);
+        }
+
+        if(jam9.toString().length == 1){
+            jam9 = '0' + String(jam9);
+        }
+
+        if(jam10.toString().length == 1){
+            jam10 = '0' + String(jam10);
+        }
+
+        if(jam11.toString().length == 1){
+            jam11 = '0' + String(jam11);
+        }
+
+        if(jam12.toString().length == 1){
+            jam12 = '0' + String(jam12);
+        }
+
+        $('.jam1-pr002c').text(jam1);
+        $('.jam2-pr002c').text(jam2);
+        $('.jam3-pr002c').text(jam3);
+        $('.jam4-pr002c').text(jam4);
+        $('.jam5-pr002c').text(jam5);
+        $('.jam6-pr002c').text(jam6);
+        $('.jam7-pr002c').text(jam7);
+        $('.jam8-pr002c').text(jam8);
+        $('.jam9-pr002c').text(jam9);
+        $('.jam10-pr002c').text(jam10);
+        $('.jam11-pr002c').text(jam11);
+        $('.jam12-pr002c').text(jam12);
+
+
+        $('#modal-content-pr002c').show();
+        $('#modal-comment-pr002c').show();
+
+        $('#ls-detail-pr002c').text(data.frekuensi);
+        $('#status-detail-pr002c').text(status);
+        $('#ot-pr002c').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+        $('#ct-pr002c').text(data.int_cycle_time + ' s');
+        $('#tt-pr002c').text(data.int_tt + ' s');
+        $('#actual-ct-pr002c').text(data.actual_ct + ' s');
+        $('#mp-pr002c').text(data.int_man_power + ' MP');
+        $('#contact-pr002c').text(data.chr_no_hp);
+        $('#lastman-pr002c').text(data.chr_npk + " - " + data.chr_lastman);
+        $('#target-pr002c').text(data.int_prdtarget + ' pcs');
+        $('#plan-ct-pr002c').text(data.int_prdplan + ' pcs');
+        $('#plan-tt-pr002c').text(data.int_plan_tt + ' pcs');
+        $('#actual-pr002c').text(data.int_prdcount + ' pcs');
+        $('#part-name-pr002c').text(data.chr_part_name);
+        $('#part-no-pr002c').text(data.chr_pno);
+        $('#back-no-pr002c').text(data.chr_backno);
+        $('#workcenter-pr002c').text(' | ' + data.chr_wcenter);
+        $('#status-pr002c').text(status);
+        $('#img-pr002c').html(img);
+        $('#shift-pr002c').text(shift);
+        $('#percentage-pr002c').text(data.percentage);
+        $('#modal-title-pr002c').text('DETAIL ' + data.chr_wcenter);
+        $('#qty-ok-pr002c').text(data.int_total_pos + ' pcs');
+        $('#qty-ng-pr002c').text(data.int_total_pos + ' pcs');
+        $('#dandori-pr002c').text(data.int_dandori_standard);
         } else {
             
             $('#modal-content-pr002c').hide();
@@ -4871,7 +4424,7 @@
             $('#comment-header-pr002c').css('display', 'none');
         }
     });
-    
+
     socket_pr002c.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr002c').text(data.FREKUENSI);
         $('#minutes-breakdown-pr002c').text(data.INT_TOTAL);
@@ -5077,190 +4630,202 @@
             $('#eff-act12-pr002c').css("color", "#FFFFFF");
         }
     });
+    
+    var socket_pr002d = io.connect('http://172.16.37.231:8080');
 
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pr002d_counter = 0;
-    socket.on('error_pr002d', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr002d').text(' | PR002D');
-            $('#percentage-pr002d').text('DISPLAY');
-            $('#shift-pr002d').text('U N D E R M A I N T E N A N C E');
+
+    if (socket_pr002d.connected == false){
+        $('#workcenter-pr002d').text(' | PR002D');
+        $('#percentage-pr002d').text('DISPLAY');
+        $('#shift-pr002d').text('U N D E R M A I N T E N A N C E');
+    }
+
+    socket_pr002d.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
 
-    socket.on('data_pr002d', function (data) {
-
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
+        //LINE STOP
+        if (data.int_flg_linestop === 1) {
+            if (pr002d_counter % 2 === 0) {
+                $('#half-unit-pr002d').css("background", "#EF484F");
+                $('#half-unit-pr002d').css("background-image", "url('../img/sep-half.png')");
             }
-
-            //LINE STOP
-            if (data.int_flg_linestop === 1) {
-                if (pr002d_counter % 2 === 0) {
-                    $('#half-unit-pr002d').css("background", "#EF484F");
-                    $('#half-unit-pr002d').css("background-image", "url('../img/sep-half.png')");
-                }
-                else {
-                    $('#half-unit-pr002d').css("background", "#3d3d3d");
-                    $('#half-unit-pr002d').css("background-image", "url('../img/sep-half.png')");
-                }
-                ++pr002d_counter;
-
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
-
-                if (data.percentage >= 90) {
-                    img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                } else {
-                    img = '<img src="img/cross.png"/>';
-                }
-
-            } else {
+            else {
                 $('#half-unit-pr002d').css("background", "#3d3d3d");
                 $('#half-unit-pr002d').css("background-image", "url('../img/sep-half.png')");
+            }
+            ++pr002d_counter;
 
-                if (data.percentage >= 90) {
-                    img = '<img src="img/round.png"/>';
-                    status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
-                    img = '<img src="img/triangle.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
+            status = 'LINE STOP - ' + data.chr_losstime;
+
+            if (data.percent >= 90) {
+                img = '<img src="img/round.png"/>';
+            } else if (data.percent >= 80 && data.percent < 90) {
+                img = '<img src="img/triangle.png"/>';
+            } else {
+                img = '<img src="img/cross.png"/>';
+            }
+        } else {
+            $('#half-unit-pr002d').css("background", "#3d3d3d");
+            $('#half-unit-pr002d').css("background-image", "url('../img/sep-half.png')");
+
+            if (data.percent >= 90) {
+                img = '<img src="img/round.png"/>';
+                status = 'NORMAL';
+            } else if (data.percent >= 80 && data.percent < 90) {
+                img = '<img src="img/triangle.png"/>';
+                if (data.chr_message === '' || data.chr_message === null) {
+                    status = 'NO RECOVERY';
                 } else {
-                    img = '<img src="img/cross.png"/>';
-                    if (data.chr_message === '' || data.chr_message === null) {
-                        status = 'NO RECOVERY';
-                    } else {
-                        status = data.chr_message;
-                    }
+                    status = data.chr_message;
+                }
+            } else {
+                img = '<img src="img/cross.png"/>';
+                if (data.chr_message === '' || data.chr_message === null) {
+                    status = 'NO RECOVERY';
+                } else {
+                    status = data.chr_message;
                 }
             }
+        }
 
-                        var jam_mulai = data.chr_jam_masuk;
-            jam_mulai = jam_mulai.substring(0,2);
-            jam_mulai = parseInt(jam_mulai); 
-            var jam1 = jam_mulai;
-            var jam2 = jam_mulai+1;
-            var jam3 = jam_mulai+2;
-            var jam4 = jam_mulai+3;
-            var jam5 = jam_mulai+4;
-            var jam6 = jam_mulai+5;
+        var jam_mulai = data.chr_jam_masuk;
+        jam_mulai = jam_mulai.substring(0,2);
+        jam_mulai = parseInt(jam_mulai); 
+        var jam1 = jam_mulai;
+        var jam2 = jam_mulai+1;
+        var jam3 = jam_mulai+2;
+        var jam4 = jam_mulai+3;
+        var jam5 = jam_mulai+4;
+        var jam6 = jam_mulai+5;
 
-            if(jam6 == 23){
-                var jam7 = 0;
-                var jam8 = 1;
-                var jam9 = 2;
-                var jam10 = 3;
-                var jam11 = 4;
-                var jam12 = 5;
-            }else{
-                var jam7 = jam_mulai+6;
-                var jam8 = jam_mulai+7;
-                var jam9 = jam_mulai+8;
-                var jam10 = jam_mulai+9;
-                var jam11 = jam_mulai+10;
-                var jam12 = jam_mulai+11;
-            }
+        if(jam6 == 23){
+            var jam7 = 0;
+            var jam8 = 1;
+            var jam9 = 2;
+            var jam10 = 3;
+            var jam11 = 4;
+            var jam12 = 5;
+        }else{
+            var jam7 = jam_mulai+6;
+            var jam8 = jam_mulai+7;
+            var jam9 = jam_mulai+8;
+            var jam10 = jam_mulai+9;
+            var jam11 = jam_mulai+10;
+            var jam12 = jam_mulai+11;
+        }
 
 
-            if(jam1.toString().length == 1){
-                jam1 = '0' + String(jam1);
-            }
+        if(jam1.toString().length == 1){
+            jam1 = '0' + String(jam1);
+        }
 
-            if(jam2.toString().length == 1){
-                jam2 = '0' + String(jam2);
-            }
+        if(jam2.toString().length == 1){
+            jam2 = '0' + String(jam2);
+        }
 
-            if(jam3.toString().length == 1){
-                jam3 = '0' + String(jam3);
-            }
+        if(jam3.toString().length == 1){
+            jam3 = '0' + String(jam3);
+        }
 
-            if(jam4.toString().length == 1){
-                jam4 = '0' + String(jam4);
-            }
+        if(jam4.toString().length == 1){
+            jam4 = '0' + String(jam4);
+        }
 
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
+        if(jam5.toString().length == 1){
+            jam5 = '0' + String(jam5);
+        }
 
-            if(jam5.toString().length == 1){
-                jam5 = '0' + String(jam5);
-            }
+        if(jam5.toString().length == 1){
+            jam5 = '0' + String(jam5);
+        }
 
-            if(jam6.toString().length == 1){
-                jam6 = '0' + String(jam6);
-            }
+        if(jam6.toString().length == 1){
+            jam6 = '0' + String(jam6);
+        }
 
-            if(jam7.toString().length == 1){
-                jam7 = '0' + String(jam7);
-            }
+        if(jam7.toString().length == 1){
+            jam7 = '0' + String(jam7);
+        }
 
-            if(jam8.toString().length == 1){
-                jam8 = '0' + String(jam8);
-            }
+        if(jam8.toString().length == 1){
+            jam8 = '0' + String(jam8);
+        }
 
-            if(jam9.toString().length == 1){
-                jam9 = '0' + String(jam9);
-            }
+        if(jam9.toString().length == 1){
+            jam9 = '0' + String(jam9);
+        }
 
-            if(jam10.toString().length == 1){
-                jam10 = '0' + String(jam10);
-            }
+        if(jam10.toString().length == 1){
+            jam10 = '0' + String(jam10);
+        }
 
-            if(jam11.toString().length == 1){
-                jam11 = '0' + String(jam11);
-            }
+        if(jam11.toString().length == 1){
+            jam11 = '0' + String(jam11);
+        }
 
-            if(jam12.toString().length == 1){
-                jam12 = '0' + String(jam12);
-            }
+        if(jam12.toString().length == 1){
+            jam12 = '0' + String(jam12);
+        }
 
-            $('.jam1-pr002d').text(jam1);
-            $('.jam2-pr002d').text(jam2);
-            $('.jam3-pr002d').text(jam3);
-            $('.jam4-pr002d').text(jam4);
-            $('.jam5-pr002d').text(jam5);
-            $('.jam6-pr002d').text(jam6);
-            $('.jam7-pr002d').text(jam7);
-            $('.jam8-pr002d').text(jam8);
-            $('.jam9-pr002d').text(jam9);
-            $('.jam10-pr002d').text(jam10);
-            $('.jam11-pr002d').text(jam11);
-            $('.jam12-pr002d').text(jam12);
+        $('.jam1-pr002d').text(jam1);
+        $('.jam2-pr002d').text(jam2);
+        $('.jam3-pr002d').text(jam3);
+        $('.jam4-pr002d').text(jam4);
+        $('.jam5-pr002d').text(jam5);
+        $('.jam6-pr002d').text(jam6);
+        $('.jam7-pr002d').text(jam7);
+        $('.jam8-pr002d').text(jam8);
+        $('.jam9-pr002d').text(jam9);
+        $('.jam10-pr002d').text(jam10);
+        $('.jam11-pr002d').text(jam11);
+        $('.jam12-pr002d').text(jam12);
 
-            $('#ls-detail-pr002d').text(data.frekuensi);
-            $('#status-detail-pr002d').text(status);
-            $('#ot-pr002d').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
-            $('#ct-pr002d').text(data.int_cycle_time + ' s');
-            $('#tt-pr002d').text(data.int_tt + ' s');
-            $('#actual-ct-pr002d').text(data.actual_ct + ' s');
-            $('#mp-pr002d').text(data.int_man_power + ' MP');
-            $('#contact-pr002d').text(data.chr_no_hp);
-            $('#lastman-pr002d').text(data.chr_npk + " - " + data.chr_lastman);
-            $('#target-pr002d').text(data.int_prdtarget + ' pcs');
-            $('#plan-ct-pr002d').text(data.int_prdplan + ' pcs');
-            $('#plan-tt-pr002d').text(data.int_plan_tt + ' pcs');
-            $('#actual-pr002d').text(data.int_prdcount + ' pcs');
-            $('#part-name-pr002d').text(data.chr_part_name);
-            $('#part-no-pr002d').text(data.chr_pno);
-            $('#back-no-pr002d').text(data.chr_backno);
-            $('#workcenter-pr002d').text(' | ' + data.chr_wcenter);
-            $('#status-pr002d').text(status);
-            $('#img-pr002d').html(img);
-            $('#shift-pr002d').text(shift);
-            $('#percentage-pr002d').text(data.percentage_string);
-            $('#modal-title-pr002d').text('DETAIL ' + data.chr_wcenter);
-            $('#qty-ok-pr002d').text(data.int_total_pos + ' pcs');
-            $('#qty-ng-pr002d').text(data.int_total_pos + ' pcs');
-            $('#dandori-pr002d').text(data.int_dandori_standard);
+
+        $('#modal-content-pr002d').show();
+        $('#modal-comment-pr002d').show();
+
+        $('#ls-detail-pr002d').text(data.frekuensi);
+        $('#status-detail-pr002d').text(status);
+        $('#ot-pr002d').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+        $('#ct-pr002d').text(data.int_cycle_time + ' s');
+        $('#tt-pr002d').text(data.int_tt + ' s');
+        $('#actual-ct-pr002d').text(data.actual_ct + ' s');
+        $('#mp-pr002d').text(data.int_man_power + ' MP');
+        $('#contact-pr002d').text(data.chr_no_hp);
+        $('#lastman-pr002d').text(data.chr_npk + " - " + data.chr_lastman);
+        $('#target-pr002d').text(data.int_prdtarget + ' pcs');
+        $('#plan-ct-pr002d').text(data.int_prdplan + ' pcs');
+        $('#plan-tt-pr002d').text(data.int_plan_tt + ' pcs');
+        $('#actual-pr002d').text(data.int_prdcount + ' pcs');
+        $('#part-name-pr002d').text(data.chr_part_name);
+        $('#part-no-pr002d').text(data.chr_pno);
+        $('#back-no-pr002d').text(data.chr_backno);
+        $('#workcenter-pr002d').text(' | ' + data.chr_wcenter);
+        $('#status-pr002d').text(status);
+        $('#img-pr002d').html(img);
+        $('#shift-pr002d').text(shift);
+        $('#percentage-pr002d').text(data.percentage);
+        $('#modal-title-pr002d').text('DETAIL ' + data.chr_wcenter);
+        $('#qty-ok-pr002d').text(data.int_total_pos + ' pcs');
+        $('#qty-ng-pr002d').text(data.int_total_pos + ' pcs');
+        $('#dandori-pr002d').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr002d').hide();
+            $('#modal-comment-pr002d').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr002d').text(' | ' + data.chr_wcenter);
             $('#status-pr002d').text("");
@@ -5268,29 +4833,11 @@
             $('#ot-pr002d').text("");
             $('#percentage-pr002d').text('NO PROD');
             $('#modal-title-pr002d').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr002d').text('-');
-            $('#tt-pr002d').text('-');
-            $('#actual-ct-pr002d').text(data.actual_ct + ' s');
-            $('#mp-pr002d').text('-');
-            $('#contact-pr002d').text('-');
-            $('#lastman-pr002d').text('-');
-            $('#target-pr002d').text('-');
-            $('#plan-ct-pr002d').text('-');
-            $('#plan-tt-pr002d').text('-');
-            $('#actual-pr002d').text('-');
-            $('#part-name-pr002d').text('-');
-            $('#part-no-pr002d').text('-');
-            $('#back-no-pr002d').text('-');
             $('#shift-pr002d').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr002d').text('-');
-            $('#status-detail-pr002d').text('No Productivity');
-            $('#qty-ok-pr002d').text('0 pcs');
-            $('#qty-ng-pr002d').text('0 pcs');
-            $('#dandori-pr002d').text('');
         }
     });
 
-    socket.on('comment_pr002d', function (data) {
+    socket_pr002d.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr002d').css('display', 'block');
             $('#comment-pr002d').html(data);
@@ -5299,42 +4846,42 @@
         }
     });
 
-    socket.on('ls_breakdown_pr002d', function (data) {
+    socket_pr002d.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr002d').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr002d').text(data.TOTAL);
+        $('#minutes-breakdown-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr002d', function (data) {
+    socket_pr002d.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr002d').text(data.FREKUENSI);
-        $('#minutes-quality-pr002d').text(data.TOTAL);
+        $('#minutes-quality-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr002d', function (data) {
+    socket_pr002d.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr002d').text(data.FREKUENSI);
-        $('#minutes-shortage-pr002d').text(data.TOTAL);
+        $('#minutes-shortage-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr002d', function (data) {
+    socket_pr002d.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr002d').text(data.FREKUENSI);
-        $('#minutes-dandori-pr002d').text(data.TOTAL);
+        $('#minutes-dandori-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr002d', function (data) {
+    socket_pr002d.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr002d').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr002d').text(data.TOTAL);
+        $('#minutes-henkaten-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr002d', function (data) {
+    socket_pr002d.on('ls_other', function (data) {
         $('#frekuensi-others-pr002d').text(data.FREKUENSI);
-        $('#minutes-others-pr002d').text(data.TOTAL);
+        $('#minutes-others-pr002d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr002d', function (data) {
+    socket_pr002d.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr002d').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr002d', function (data) {
+    socket_pr002d.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr002d').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr002d').css("background", "#82C693");
@@ -5505,17 +5052,23 @@
         }
     });
 
-    var pr006i_counter = 0;
-    socket.on('error_pr006i', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr006i').text(' | PR006I');
-            $('#percentage-pr006i').text('DISPLAY');
-            $('#shift-pr006i').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr006i', function (data) {
+     var socket_pr002e = io.connect('http://172.16.37.233:8080');
 
-        if (data.int_flg_panel === 1) {
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pr002e_counter = 0;
+
+    if (socket_pr002e.connected == false){
+        $('#workcenter-pr002e').text(' | PR002E');
+        $('#percentage-pr002e').text('DISPLAY');
+        $('#shift-pr002e').text('U N D E R M A I N T E N A N C E');
+    }
+
+    socket_pr002e.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -5525,34 +5078,33 @@
 
             //LINE STOP
             if (data.int_flg_linestop === 1) {
-                if (pr006i_counter % 2 === 0) {
-                    $('#half-unit-pr006i').css("background", "#EF484F");
-                    $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+                if (pr002e_counter % 2 === 0) {
+                    $('#half-unit-pr002e').css("background", "#EF484F");
+                    $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
                 }
                 else {
-                    $('#half-unit-pr006i').css("background", "#3d3d3d");
-                    $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+                    $('#half-unit-pr002e').css("background", "#3d3d3d");
+                    $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
                 }
-                ++pr006i_counter;
+                ++pr002e_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
-                $('#half-unit-pr006i').css("background", "#3d3d3d");
-                $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+                $('#half-unit-pr002e').css("background", "#3d3d3d");
+                $('#half-unit-pr002e').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -5569,7 +5121,7 @@
                 }
             }
 
-                        var jam_mulai = data.chr_jam_masuk;
+            var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
             jam_mulai = parseInt(jam_mulai); 
             var jam1 = jam_mulai;
@@ -5648,286 +5200,276 @@
                 jam12 = '0' + String(jam12);
             }
 
-            $('.jam1-pr006i').text(jam1);
-            $('.jam2-pr006i').text(jam2);
-            $('.jam3-pr006i').text(jam3);
-            $('.jam4-pr006i').text(jam4);
-            $('.jam5-pr006i').text(jam5);
-            $('.jam6-pr006i').text(jam6);
-            $('.jam7-pr006i').text(jam7);
-            $('.jam8-pr006i').text(jam8);
-            $('.jam9-pr006i').text(jam9);
-            $('.jam10-pr006i').text(jam10);
-            $('.jam11-pr006i').text(jam11);
-            $('.jam12-pr006i').text(jam12);
+            $('.jam1-pr002e').text(jam1);
+            $('.jam2-pr002e').text(jam2);
+            $('.jam3-pr002e').text(jam3);
+            $('.jam4-pr002e').text(jam4);
+            $('.jam5-pr002e').text(jam5);
+            $('.jam6-pr002e').text(jam6);
+            $('.jam7-pr002e').text(jam7);
+            $('.jam8-pr002e').text(jam8);
+            $('.jam9-pr002e').text(jam9);
+            $('.jam10-pr002e').text(jam10);
+            $('.jam11-pr002e').text(jam11);
+            $('.jam12-pr002e').text(jam12);
 
-            $('#ls-detail-pr006i').text(data.frekuensi);
-            $('#status-detail-pr006i').text(status);
-            $('#ot-pr006i').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
-            $('#ct-pr006i').text(data.int_cycle_time + ' s');
-            $('#tt-pr006i').text(data.int_tt + ' s');
-            $('#actual-ct-pr006i').text(data.actual_ct + ' s');
-            $('#mp-pr006i').text(data.int_man_power + ' MP');
-            $('#contact-pr006i').text(data.chr_no_hp);
-            $('#lastman-pr006i').text(data.chr_npk + " - " + data.chr_lastman);
-            $('#target-pr006i').text(data.int_prdtarget + ' pcs');
-            $('#plan-ct-pr006i').text(data.int_prdplan + ' pcs');
-            $('#plan-tt-pr006i').text(data.int_plan_tt + ' pcs');
-            $('#actual-pr006i').text(data.int_prdcount + ' pcs');
-            $('#part-name-pr006i').text(data.chr_part_name);
-            $('#part-no-pr006i').text(data.chr_pno);
-            $('#back-no-pr006i').text(data.chr_backno);
-            $('#workcenter-pr006i').text(' | ' + data.chr_wcenter);
-            $('#status-pr006i').text(status);
-            $('#img-pr006i').html(img);
-            $('#shift-pr006i').text(shift);
-            $('#percentage-pr006i').text(data.percentage_string);
-            $('#modal-title-pr006i').text('DETAIL ' + data.chr_wcenter);
-            $('#qty-ok-pr006i').text(data.int_total_pos + ' pcs');
-            $('#qty-ng-pr006i').text(data.int_total_pos + ' pcs');
-            $('#dandori-pr006i').text(data.int_dandori_standard);
+
+            $('#modal-content-pr002e').show();
+            $('#modal-comment-pr002e').show();
+
+            $('#ls-detail-pr002e').text(data.frekuensi);
+            $('#status-detail-pr002e').text(status);
+            $('#ot-pr002e').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pr002e').text(data.int_cycle_time + ' s');
+            $('#tt-pr002e').text(data.int_tt + ' s');
+            $('#actual-ct-pr002e').text(data.actual_ct + ' s');
+            $('#mp-pr002e').text(data.int_man_power + ' MP');
+            $('#contact-pr002e').text(data.chr_no_hp);
+            $('#lastman-pr002e').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pr002e').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pr002e').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pr002e').text(data.int_plan_tt + ' pcs');
+            $('#actual-pr002e').text(data.int_prdcount + ' pcs');
+            $('#part-name-pr002e').text(data.chr_part_name);
+            $('#part-no-pr002e').text(data.chr_pno);
+            $('#back-no-pr002e').text(data.chr_backno);
+            $('#workcenter-pr002e').text(' | ' + data.chr_wcenter);
+            $('#status-pr002e').text(status);
+            $('#img-pr002e').html(img);
+            $('#shift-pr002e').text(shift);
+            $('#percentage-pr002e').text(data.percentage);
+            $('#modal-title-pr002e').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pr002e').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pr002e').text(data.int_total_pos + ' pcs');
+            $('#dandori-pr002e').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr002e').hide();
+            $('#modal-comment-pr002e').hide();
+
             img = '<img src="img/sep-half.png"/>';
-            $('#workcenter-pr006i').text(' | ' + data.chr_wcenter);
-            $('#status-pr006i').text("");
-            $('#img-pr006i').html(img);
-            $('#ot-pr006i').text("");
-            $('#percentage-pr006i').text('NO PROD');
-            $('#modal-title-pr006i').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr006i').text('-');
-            $('#tt-pr006i').text('-');
-            $('#actual-ct-pr006i').text('-');
-            $('#mp-pr006i').text('-');
-            $('#contact-pr006i').text('-');
-            $('#lastman-pr006i').text('-');
-            $('#target-pr006i').text('-');
-            $('#plan-ct-pr006i').text('-');
-            $('#plan-tt-pr006i').text('-');
-            $('#actual-pr006i').text('-');
-            $('#part-name-pr006i').text('-');
-            $('#part-no-pr006i').text('-');
-            $('#back-no-pr006i').text('-');
-            $('#shift-pr006i').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr006i').text('-');
-            $('#status-detail-pr006i').text('No Productivity');
-            $('#qty-ok-pr006i').text('0 pcs');
-            $('#qty-ng-pr006i').text('0 pcs');
-            $('#dandori-pr006i').text('-');
+            $('#workcenter-pr002e').text(' | ' + data.chr_wcenter);
+            $('#status-pr002e').text("");
+            $('#img-pr002e').html(img);
+            $('#ot-pr002e').text("");
+            $('#percentage-pr002e').text('NO PROD');
+            $('#modal-title-pr002e').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pr002e').text('N O  P R O D U C T I V I T Y');
         }
     });
 
-    socket.on('comment_pr006i', function (data) {
+    socket_pr002e.on('comment', function (data) {
         if (data) {
-            $('#comment-header-pr006i').css('display', 'block');
-            $('#comment-pr006i').html(data);
+            $('#comment-header-pr002e').css('display', 'block');
+            $('#comment-pr002e').html(data);
         } else {
-            $('#comment-header-pr006i').css('display', 'none');
+            $('#comment-header-pr002e').css('display', 'none');
         }
     });
 
-    socket.on('ls_breakdown_pr006i', function (data) {
-        $('#frekuensi-breakdown-pr006i').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pr002e').text(data.FREKUENSI);
+        $('#minutes-breakdown-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr006i', function (data) {
-        $('#frekuensi-quality-pr006i').text(data.FREKUENSI);
-        $('#minutes-quality-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pr002e').text(data.FREKUENSI);
+        $('#minutes-quality-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr006i', function (data) {
-        $('#frekuensi-shortage-pr006i').text(data.FREKUENSI);
-        $('#minutes-shortage-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pr002e').text(data.FREKUENSI);
+        $('#minutes-shortage-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr006i', function (data) {
-        $('#frekuensi-dandori-pr006i').text(data.FREKUENSI);
-        $('#minutes-dandori-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pr002e').text(data.FREKUENSI);
+        $('#minutes-dandori-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr006i', function (data) {
-        $('#frekuensi-dandori-pr006i').text(data.FREKUENSI);
-        $('#minutes-dandori-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pr002e').text(data.FREKUENSI);
+        $('#minutes-henkaten-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr006i', function (data) {
-        $('#frekuensi-others-pr006i').text(data.FREKUENSI);
-        $('#minutes-others-pr006i').text(data.TOTAL);
+    socket_pr002e.on('ls_other', function (data) {
+        $('#frekuensi-others-pr002e').text(data.FREKUENSI);
+        $('#minutes-others-pr002e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr006i', function (data) {
-        $('#minutes-total-pr006i').text(data.TOTAL);
+    socket_pr002e.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pr002e').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr006i', function (data) {
-        $('#eff-act1-pr006i').text(data.INT_ACT1);
+    socket_pr002e.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pr002e').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
-            $('#eff-act1-pr006i').css("background", "#82C693");
-            $('#eff-act1-pr006i').css("color", "#125237");
+            $('#eff-act1-pr002e').css("background", "#82C693");
+            $('#eff-act1-pr002e').css("color", "#125237");
         }else if(data.INT_ACT1 < 80){
-            $('#eff-act1-pr006i').css("background", "#EB676E");
-            $('#eff-act1-pr006i').css("color", "#C62B30");
+            $('#eff-act1-pr002e').css("background", "#EB676E");
+            $('#eff-act1-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
-            $('#eff-act1-pr006i').css("background", "#FDF47F");
-            $('#eff-act1-pr006i').css("color", "#C8BC1A");
+            $('#eff-act1-pr002e').css("background", "#FDF47F");
+            $('#eff-act1-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act1-pr006i').css("background", "#4C4C4C");
-            $('#eff-act1-pr006i').css("color", "#FFFFFF");
+            $('#eff-act1-pr002e').css("background", "#4C4C4C");
+            $('#eff-act1-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act2-pr006i').text(data.INT_ACT2);
+        $('#eff-act2-pr002e').text(data.INT_ACT2);
         if(data.INT_ACT2 >= 90){
-            $('#eff-act2-pr006i').css("background", "#82C693");
-            $('#eff-act2-pr006i').css("color", "#125237");
+            $('#eff-act2-pr002e').css("background", "#82C693");
+            $('#eff-act2-pr002e').css("color", "#125237");
         }else if(data.INT_ACT2 < 80){
-            $('#eff-act2-pr006i').css("background", "#EB676E");
-            $('#eff-act2-pr006i').css("color", "#C62B30");
+            $('#eff-act2-pr002e').css("background", "#EB676E");
+            $('#eff-act2-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
-            $('#eff-act2-pr006i').css("background", "#FDF47F");
-            $('#eff-act2-pr006i').css("color", "#C8BC1A");
+            $('#eff-act2-pr002e').css("background", "#FDF47F");
+            $('#eff-act2-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act2-pr006i').css("background", "#4C4C4C");
-            $('#eff-act2-pr006i').css("color", "#FFFFFF");
+            $('#eff-act2-pr002e').css("background", "#4C4C4C");
+            $('#eff-act2-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act3-pr006i').text(data.INT_ACT3);
+        $('#eff-act3-pr002e').text(data.INT_ACT3);
         if(data.INT_ACT3 >= 90){
-            $('#eff-act3-pr006i').css("background", "#82C693");
-            $('#eff-act3-pr006i').css("color", "#125237");
+            $('#eff-act3-pr002e').css("background", "#82C693");
+            $('#eff-act3-pr002e').css("color", "#125237");
         }else if(data.INT_ACT3 < 80){
-            $('#eff-act3-pr006i').css("background", "#EB676E");
-            $('#eff-act3-pr006i').css("color", "#C62B30");
+            $('#eff-act3-pr002e').css("background", "#EB676E");
+            $('#eff-act3-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
-            $('#eff-act3-pr006i').css("background", "#FDF47F");
-            $('#eff-act3-pr006i').css("color", "#C8BC1A");
+            $('#eff-act3-pr002e').css("background", "#FDF47F");
+            $('#eff-act3-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act3-pr006i').css("background", "#4C4C4C");
-            $('#eff-act3-pr006i').css("color", "#FFFFFF");
+            $('#eff-act3-pr002e').css("background", "#4C4C4C");
+            $('#eff-act3-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act4-pr006i').text(data.INT_ACT4);
+        $('#eff-act4-pr002e').text(data.INT_ACT4);
         if(data.INT_ACT4 >= 90){
-            $('#eff-act4-pr006i').css("background", "#82C693");
-            $('#eff-act4-pr006i').css("color", "#125237");
+            $('#eff-act4-pr002e').css("background", "#82C693");
+            $('#eff-act4-pr002e').css("color", "#125237");
         }else if(data.INT_ACT4 < 80){
-            $('#eff-act4-pr006i').css("background", "#EB676E");
-            $('#eff-act4-pr006i').css("color", "#C62B30");
+            $('#eff-act4-pr002e').css("background", "#EB676E");
+            $('#eff-act4-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
-            $('#eff-act4-pr006i').css("background", "#FDF47F");
-            $('#eff-act4-pr006i').css("color", "#C8BC1A");
+            $('#eff-act4-pr002e').css("background", "#FDF47F");
+            $('#eff-act4-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act4-pr006i').css("background", "#4C4C4C");
-            $('#eff-act4-pr006i').css("color", "#FFFFFF");
+            $('#eff-act4-pr002e').css("background", "#4C4C4C");
+            $('#eff-act4-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act5-pr006i').text(data.INT_ACT5);
+        $('#eff-act5-pr002e').text(data.INT_ACT5);
         if(data.INT_ACT5 >= 90){
-            $('#eff-act5-pr006i').css("background", "#82C693");
-            $('#eff-act5-pr006i').css("color", "#125237");
+            $('#eff-act5-pr002e').css("background", "#82C693");
+            $('#eff-act5-pr002e').css("color", "#125237");
         }else if(data.INT_ACT5 < 80){
-            $('#eff-act5-pr006i').css("background", "#EB676E");
-            $('#eff-act5-pr006i').css("color", "#C62B30");
+            $('#eff-act5-pr002e').css("background", "#EB676E");
+            $('#eff-act5-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
-            $('#eff-act5-pr006i').css("background", "#FDF47F");
-            $('#eff-act5-pr006i').css("color", "#C8BC1A");
+            $('#eff-act5-pr002e').css("background", "#FDF47F");
+            $('#eff-act5-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act5-pr006i').css("background", "#4C4C4C");
-            $('#eff-act5-pr006i').css("color", "#FFFFFF");
+            $('#eff-act5-pr002e').css("background", "#4C4C4C");
+            $('#eff-act5-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act6-pr006i').text(data.INT_ACT6);
+        $('#eff-act6-pr002e').text(data.INT_ACT6);
         if(data.INT_ACT6 >= 90){
-            $('#eff-act6-pr006i').css("background", "#82C693");
-            $('#eff-act6-pr006i').css("color", "#125237");
+            $('#eff-act6-pr002e').css("background", "#82C693");
+            $('#eff-act6-pr002e').css("color", "#125237");
         }else if(data.INT_ACT6 < 80){
-            $('#eff-act6-pr006i').css("background", "#EB676E");
-            $('#eff-act6-pr006i').css("color", "#C62B30");
+            $('#eff-act6-pr002e').css("background", "#EB676E");
+            $('#eff-act6-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
-            $('#eff-act6-pr006i').css("background", "#FDF47F");
-            $('#eff-act6-pr006i').css("color", "#C8BC1A");
+            $('#eff-act6-pr002e').css("background", "#FDF47F");
+            $('#eff-act6-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act6-pr006i').css("background", "#4C4C4C");
-            $('#eff-act6-pr006i').css("color", "#FFFFFF");
+            $('#eff-act6-pr002e').css("background", "#4C4C4C");
+            $('#eff-act6-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act7-pr006i').text(data.INT_ACT7);
+        $('#eff-act7-pr002e').text(data.INT_ACT7);
         if(data.INT_ACT7 >= 90){
-            $('#eff-act7-pr006i').css("background", "#82C693");
-            $('#eff-act7-pr006i').css("color", "#125237");
+            $('#eff-act7-pr002e').css("background", "#82C693");
+            $('#eff-act7-pr002e').css("color", "#125237");
         }else if(data.INT_ACT7 < 80){
-            $('#eff-act7-pr006i').css("background", "#EB676E");
-            $('#eff-act7-pr006i').css("color", "#C62B30");
+            $('#eff-act7-pr002e').css("background", "#EB676E");
+            $('#eff-act7-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
-            $('#eff-act7-pr006i').css("background", "#FDF47F");
-            $('#eff-act7-pr006i').css("color", "#C8BC1A");
+            $('#eff-act7-pr002e').css("background", "#FDF47F");
+            $('#eff-act7-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act7-pr006i').css("background", "#4C4C4C");
-            $('#eff-act7-pr006i').css("color", "#FFFFFF");
+            $('#eff-act7-pr002e').css("background", "#4C4C4C");
+            $('#eff-act7-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act8-pr006i').text(data.INT_ACT8);
+        $('#eff-act8-pr002e').text(data.INT_ACT8);
         if(data.INT_ACT8 >= 90){
-            $('#eff-act8-pr006i').css("background", "#82C693");
-            $('#eff-act8-pr006i').css("color", "#125237");
+            $('#eff-act8-pr002e').css("background", "#82C693");
+            $('#eff-act8-pr002e').css("color", "#125237");
         }else if(data.INT_ACT8 < 80){
-            $('#eff-act8-pr006i').css("background", "#EB676E");
-            $('#eff-act8-pr006i').css("color", "#C62B30");
+            $('#eff-act8-pr002e').css("background", "#EB676E");
+            $('#eff-act8-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
-            $('#eff-act8-pr006i').css("background", "#FDF47F");
-            $('#eff-act8-pr006i').css("color", "#C8BC1A");
+            $('#eff-act8-pr002e').css("background", "#FDF47F");
+            $('#eff-act8-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act8-pr006i').css("background", "#4C4C4C");
-            $('#eff-act8-pr006i').css("color", "#FFFFFF");
+            $('#eff-act8-pr002e').css("background", "#4C4C4C");
+            $('#eff-act8-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act9-pr006i').text(data.INT_ACT9);
+        $('#eff-act9-pr002e').text(data.INT_ACT9);
         if(data.INT_ACT9 >= 90){
-            $('#eff-act9-pr006i').css("background", "#82C693");
-            $('#eff-act9-pr006i').css("color", "#125237");
+            $('#eff-act9-pr002e').css("background", "#82C693");
+            $('#eff-act9-pr002e').css("color", "#125237");
         }else if(data.INT_ACT9 < 80){
-            $('#eff-act9-pr006i').css("background", "#EB676E");
-            $('#eff-act9-pr006i').css("color", "#C62B30");
+            $('#eff-act9-pr002e').css("background", "#EB676E");
+            $('#eff-act9-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
-            $('#eff-act9-pr006i').css("background", "#FDF47F");
-            $('#eff-act9-pr006i').css("color", "#C8BC1A");
+            $('#eff-act9-pr002e').css("background", "#FDF47F");
+            $('#eff-act9-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act9-pr006i').css("background", "#4C4C4C");
-            $('#eff-act9-pr006i').css("color", "#FFFFFF");
+            $('#eff-act9-pr002e').css("background", "#4C4C4C");
+            $('#eff-act9-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act10-pr006i').text(data.INT_ACT10);
+        $('#eff-act10-pr002e').text(data.INT_ACT10);
         if(data.INT_ACT10 >= 90){
-            $('#eff-act10-pr006i').css("background", "#82C693");
-            $('#eff-act10-pr006i').css("color", "#125237");
+            $('#eff-act10-pr002e').css("background", "#82C693");
+            $('#eff-act10-pr002e').css("color", "#125237");
         }else if(data.INT_ACT10 < 80){
-            $('#eff-act10-pr006i').css("background", "#EB676E");
-            $('#eff-act10-pr006i').css("color", "#C62B30");
+            $('#eff-act10-pr002e').css("background", "#EB676E");
+            $('#eff-act10-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
-            $('#eff-act10-pr006i').css("background", "#FDF47F");
-            $('#eff-act10-pr006i').css("color", "#C8BC1A");
+            $('#eff-act10-pr002e').css("background", "#FDF47F");
+            $('#eff-act10-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act10-pr006i').css("background", "#4C4C4C");
-            $('#eff-act10-pr006i').css("color", "#FFFFFF");
+            $('#eff-act10-pr002e').css("background", "#4C4C4C");
+            $('#eff-act10-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act11-pr006i').text(data.INT_ACT11);
+        $('#eff-act11-pr002e').text(data.INT_ACT11);
         if(data.INT_ACT11 >= 90){
-            $('#eff-act11-pr006i').css("background", "#82C693");
-            $('#eff-act11-pr006i').css("color", "#125237");
+            $('#eff-act11-pr002e').css("background", "#82C693");
+            $('#eff-act11-pr002e').css("color", "#125237");
         }else if(data.INT_ACT11 < 80){
-            $('#eff-act11-pr006i').css("background", "#EB676E");
-            $('#eff-act11-pr006i').css("color", "#C62B30");
+            $('#eff-act11-pr002e').css("background", "#EB676E");
+            $('#eff-act11-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
-            $('#eff-act11-pr006i').css("background", "#FDF47F");
-            $('#eff-act11-pr006i').css("color", "#C8BC1A");
+            $('#eff-act11-pr002e').css("background", "#FDF47F");
+            $('#eff-act11-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act11-pr006i').css("background", "#4C4C4C");
-            $('#eff-act11-pr006i').css("color", "#FFFFFF");
+            $('#eff-act11-pr002e').css("background", "#4C4C4C");
+            $('#eff-act11-pr002e').css("color", "#FFFFFF");
         }
-        $('#eff-act12-pr006i').text(data.INT_ACT12);
+        $('#eff-act12-pr002e').text(data.INT_ACT12);
         if(data.INT_ACT12 >= 90){
-            $('#eff-act12-pr006i').css("background", "#82C693");
-            $('#eff-act12-pr006i').css("color", "#125237");
+            $('#eff-act12-pr002e').css("background", "#82C693");
+            $('#eff-act12-pr002e').css("color", "#125237");
         }else if(data.INT_ACT12 < 80){
-            $('#eff-act12-pr006i').css("background", "#EB676E");
-            $('#eff-act12-pr006i').css("color", "#C62B30");
+            $('#eff-act12-pr002e').css("background", "#EB676E");
+            $('#eff-act12-pr002e').css("color", "#C62B30");
         }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
-            $('#eff-act12-pr006i').css("background", "#FDF47F");
-            $('#eff-act12-pr006i').css("color", "#C8BC1A");
+            $('#eff-act12-pr002e').css("background", "#FDF47F");
+            $('#eff-act12-pr002e').css("color", "#C8BC1A");
         }else{
-            $('#eff-act12-pr006i').css("background", "#4C4C4C");
-            $('#eff-act12-pr006i').css("color", "#FFFFFF");
+            $('#eff-act12-pr002e').css("background", "#4C4C4C");
+            $('#eff-act12-pr002e').css("color", "#FFFFFF");
         }
     });
 
@@ -5937,17 +5479,17 @@
     var img = '';
     var status = '';
     var line_stop = '';
-
     var pr006q_counter = 0;
+
     if (socket_pr006q.connected == false){
-        $('#workcenter-pr006c').text(' | PR006Q');
-        $('#percentage-pr006c').text('DISPLAY');
-        $('#shift-pr006c').text('U N D E R M A I N T E N A N C E');
+        $('#workcenter-pr006q').text(' | PR006Q');
+        $('#percentage-pr006q').text('DISPLAY');
+        $('#shift-pr006q').text('U N D E R M A I N T E N A N C E');
     }
     
     socket_pr006q.on('display_data', function (data) {
 
-        if (data.int_flg_panel === 1) {
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -5968,7 +5510,7 @@
                 ++pr006q_counter;
 
                 status = 'LINE STOP - ' + data.chr_losstime;
-                
+
                 if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                 } else if (data.percent >= 80 && data.percent < 90) {
@@ -5976,7 +5518,6 @@
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr006q').css("background", "#3d3d3d");
                 $('#half-unit-pr006q').css("background-image", "url('../img/sep-half.png')");
@@ -6093,6 +5634,7 @@
             $('.jam11-pr006q').text(jam11);
             $('.jam12-pr006q').text(jam12);
 
+
             $('#modal-content-pr006q').show();
             $('#modal-comment-pr006q').show();
 
@@ -6122,6 +5664,7 @@
             $('#qty-ng-pr006q').text(data.int_total_pos + ' pcs');
             $('#dandori-pr006q').text(data.int_dandori_standard);
         } else {
+            
             $('#modal-content-pr006q').hide();
             $('#modal-comment-pr006q').hide();
 
@@ -6133,7 +5676,6 @@
             $('#percentage-pr006q').text('NO PROD');
             $('#modal-title-pr006q').text('DETAIL ' + data.chr_wcenter);
             $('#shift-pr006q').text('N O  P R O D U C T I V I T Y');
-
         }
     });
 
@@ -6145,42 +5687,41 @@
             $('#comment-header-pr006q').css('display', 'none');
         }
     });
-
+    
     socket_pr006q.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr006q').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr006q').text(data.TOTAL);
+        $('#minutes-breakdown-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr006q').text(data.FREKUENSI);
-        $('#minutes-quality-pr006q').text(data.TOTAL);
+        $('#minutes-quality-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr006q').text(data.FREKUENSI);
-        $('#minutes-shortage-pr006q').text(data.TOTAL);
+        $('#minutes-shortage-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr006q').text(data.FREKUENSI);
-        $('#minutes-dandori-pr006q').text(data.TOTAL);
+        $('#minutes-dandori-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr006q').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr006q').text(data.TOTAL);
+        $('#minutes-henkaten-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('ls_other', function (data) {
         $('#frekuensi-others-pr006q').text(data.FREKUENSI);
-        $('#minutes-others-pr006q').text(data.TOTAL);
+        $('#minutes-others-pr006q').text(data.INT_TOTAL);
     });
 
     socket_pr006q.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr006q').text(data.TOTAL);
     });
 
-    
     socket_pr006q.on('DATA_EFF', function (data) {
 
         $('#eff-act1-pr006q').text(data.INT_ACT1);
@@ -6353,6 +5894,427 @@
         }
     });
 
+    var socket_pr006i = io.connect('http://172.16.37.237:8081');
+    
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pr006i_counter = 0;
+
+    if (socket_pr006i.connected == false){
+        $('#workcenter-pr006i').text(' | PR006I');
+        $('#percentage-pr006i').text('DISPLAY');
+        $('#shift-pr006i').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pr006i.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
+
+            if (data.int_flg_longshift === 1) {
+                shift = data.chr_shift + ' (LONG SHIFT)';
+            } else {
+                shift = data.chr_shift + ' (NORMAL)';
+            }
+
+            //LINE STOP
+            if (data.int_flg_linestop === 1) {
+                if (pr006i_counter % 2 === 0) {
+                    $('#half-unit-pr006i').css("background", "#EF484F");
+                    $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+                }
+                else {
+                    $('#half-unit-pr006i').css("background", "#3d3d3d");
+                    $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+                }
+                ++pr006i_counter;
+
+                status = 'LINE STOP - ' + data.chr_losstime;
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                }
+            } else {
+                $('#half-unit-pr006i').css("background", "#3d3d3d");
+                $('#half-unit-pr006i').css("background-image", "url('../img/sep-half.png')");
+
+                if (data.percent >= 90) {
+                    img = '<img src="img/round.png"/>';
+                    status = 'NORMAL';
+                } else if (data.percent >= 80 && data.percent < 90) {
+                    img = '<img src="img/triangle.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                } else {
+                    img = '<img src="img/cross.png"/>';
+                    if (data.chr_message === '' || data.chr_message === null) {
+                        status = 'NO RECOVERY';
+                    } else {
+                        status = data.chr_message;
+                    }
+                }
+            }
+
+            var jam_mulai = data.chr_jam_masuk;
+            jam_mulai = jam_mulai.substring(0,2);
+            jam_mulai = parseInt(jam_mulai); 
+            var jam1 = jam_mulai;
+            var jam2 = jam_mulai+1;
+            var jam3 = jam_mulai+2;
+            var jam4 = jam_mulai+3;
+            var jam5 = jam_mulai+4;
+            var jam6 = jam_mulai+5;
+
+            if(jam6 == 23){
+                var jam7 = 0;
+                var jam8 = 1;
+                var jam9 = 2;
+                var jam10 = 3;
+                var jam11 = 4;
+                var jam12 = 5;
+            }else{
+                var jam7 = jam_mulai+6;
+                var jam8 = jam_mulai+7;
+                var jam9 = jam_mulai+8;
+                var jam10 = jam_mulai+9;
+                var jam11 = jam_mulai+10;
+                var jam12 = jam_mulai+11;
+            }
+
+
+            if(jam1.toString().length == 1){
+                jam1 = '0' + String(jam1);
+            }
+
+            if(jam2.toString().length == 1){
+                jam2 = '0' + String(jam2);
+            }
+
+            if(jam3.toString().length == 1){
+                jam3 = '0' + String(jam3);
+            }
+
+            if(jam4.toString().length == 1){
+                jam4 = '0' + String(jam4);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam5.toString().length == 1){
+                jam5 = '0' + String(jam5);
+            }
+
+            if(jam6.toString().length == 1){
+                jam6 = '0' + String(jam6);
+            }
+
+            if(jam7.toString().length == 1){
+                jam7 = '0' + String(jam7);
+            }
+
+            if(jam8.toString().length == 1){
+                jam8 = '0' + String(jam8);
+            }
+
+            if(jam9.toString().length == 1){
+                jam9 = '0' + String(jam9);
+            }
+
+            if(jam10.toString().length == 1){
+                jam10 = '0' + String(jam10);
+            }
+
+            if(jam11.toString().length == 1){
+                jam11 = '0' + String(jam11);
+            }
+
+            if(jam12.toString().length == 1){
+                jam12 = '0' + String(jam12);
+            }
+
+            $('.jam1-pr006i').text(jam1);
+            $('.jam2-pr006i').text(jam2);
+            $('.jam3-pr006i').text(jam3);
+            $('.jam4-pr006i').text(jam4);
+            $('.jam5-pr006i').text(jam5);
+            $('.jam6-pr006i').text(jam6);
+            $('.jam7-pr006i').text(jam7);
+            $('.jam8-pr006i').text(jam8);
+            $('.jam9-pr006i').text(jam9);
+            $('.jam10-pr006i').text(jam10);
+            $('.jam11-pr006i').text(jam11);
+            $('.jam12-pr006i').text(jam12);
+
+
+            $('#modal-content-pr006i').show();
+            $('#modal-comment-pr006i').show();
+
+            $('#ls-detail-pr006i').text(data.frekuensi);
+            $('#status-detail-pr006i').text(status);
+            $('#ot-pr006i').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
+            $('#ct-pr006i').text(data.int_cycle_time + ' s');
+            $('#tt-pr006i').text(data.int_tt + ' s');
+            $('#actual-ct-pr006i').text(data.actual_ct + ' s');
+            $('#mp-pr006i').text(data.int_man_power + ' MP');
+            $('#contact-pr006i').text(data.chr_no_hp);
+            $('#lastman-pr006i').text(data.chr_npk + " - " + data.chr_lastman);
+            $('#target-pr006i').text(data.int_prdtarget + ' pcs');
+            $('#plan-ct-pr006i').text(data.int_prdplan + ' pcs');
+            $('#plan-tt-pr006i').text(data.int_plan_tt + ' pcs');
+            $('#actual-pr006i').text(data.int_prdcount + ' pcs');
+            $('#part-name-pr006i').text(data.chr_part_name);
+            $('#part-no-pr006i').text(data.chr_pno);
+            $('#back-no-pr006i').text(data.chr_backno);
+            $('#workcenter-pr006i').text(' | ' + data.chr_wcenter);
+            $('#status-pr006i').text(status);
+            $('#img-pr006i').html(img);
+            $('#shift-pr006i').text(shift);
+            $('#percentage-pr006i').text(data.percentage);
+            $('#modal-title-pr006i').text('DETAIL ' + data.chr_wcenter);
+            $('#qty-ok-pr006i').text(data.int_total_pos + ' pcs');
+            $('#qty-ng-pr006i').text(data.int_total_pos + ' pcs');
+            $('#dandori-pr006i').text(data.int_dandori_standard);
+        } else {
+            
+            $('#modal-content-pr006i').hide();
+            $('#modal-comment-pr006i').hide();
+
+            img = '<img src="img/sep-half.png"/>';
+            $('#workcenter-pr006i').text(' | ' + data.chr_wcenter);
+            $('#status-pr006i').text("");
+            $('#img-pr006i').html(img);
+            $('#ot-pr006i').text("");
+            $('#percentage-pr006i').text('NO PROD');
+            $('#modal-title-pr006i').text('DETAIL ' + data.chr_wcenter);
+            $('#shift-pr006i').text('N O  P R O D U C T I V I T Y');
+        }
+    });
+
+    socket_pr006i.on('comment', function (data) {
+        if (data) {
+            $('#comment-header-pr006i').css('display', 'block');
+            $('#comment-pr006i').html(data);
+        } else {
+            $('#comment-header-pr006i').css('display', 'none');
+        }
+    });
+    
+    socket_pr006i.on('ls_breakdown', function (data) {
+        $('#frekuensi-breakdown-pr006i').text(data.FREKUENSI);
+        $('#minutes-breakdown-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('ls_quality', function (data) {
+        $('#frekuensi-quality-pr006i').text(data.FREKUENSI);
+        $('#minutes-quality-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('ls_shortage', function (data) {
+        $('#frekuensi-shortage-pr006i').text(data.FREKUENSI);
+        $('#minutes-shortage-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('ls_dandori', function (data) {
+        $('#frekuensi-dandori-pr006i').text(data.FREKUENSI);
+        $('#minutes-dandori-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('ls_henkaten', function (data) {
+        $('#frekuensi-henkaten-pr006i').text(data.FREKUENSI);
+        $('#minutes-henkaten-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('ls_other', function (data) {
+        $('#frekuensi-others-pr006i').text(data.FREKUENSI);
+        $('#minutes-others-pr006i').text(data.INT_TOTAL);
+    });
+
+    socket_pr006i.on('TOTAL_LS', function (data) {
+        $('#minutes-total-pr006i').text(data.TOTAL);
+    });
+
+    socket_pr006i.on('DATA_EFF', function (data) {
+
+        $('#eff-act1-pr006i').text(data.INT_ACT1);
+        if(data.INT_ACT1 >= 90){
+            $('#eff-act1-pr006i').css("background", "#82C693");
+            $('#eff-act1-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT1 < 80){
+            $('#eff-act1-pr006i').css("background", "#EB676E");
+            $('#eff-act1-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT1 >= 80 && data.INT_ACT1 < 90 ){
+            $('#eff-act1-pr006i').css("background", "#FDF47F");
+            $('#eff-act1-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act1-pr006i').css("background", "#4C4C4C");
+            $('#eff-act1-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act2-pr006i').text(data.INT_ACT2);
+        if(data.INT_ACT2 >= 90){
+            $('#eff-act2-pr006i').css("background", "#82C693");
+            $('#eff-act2-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT2 < 80){
+            $('#eff-act2-pr006i').css("background", "#EB676E");
+            $('#eff-act2-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT2 >= 80 && data.INT_ACT2 < 90 ){
+            $('#eff-act2-pr006i').css("background", "#FDF47F");
+            $('#eff-act2-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act2-pr006i').css("background", "#4C4C4C");
+            $('#eff-act2-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act3-pr006i').text(data.INT_ACT3);
+        if(data.INT_ACT3 >= 90){
+            $('#eff-act3-pr006i').css("background", "#82C693");
+            $('#eff-act3-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT3 < 80){
+            $('#eff-act3-pr006i').css("background", "#EB676E");
+            $('#eff-act3-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT3 >= 80 && data.INT_ACT3 < 90 ){
+            $('#eff-act3-pr006i').css("background", "#FDF47F");
+            $('#eff-act3-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act3-pr006i').css("background", "#4C4C4C");
+            $('#eff-act3-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act4-pr006i').text(data.INT_ACT4);
+        if(data.INT_ACT4 >= 90){
+            $('#eff-act4-pr006i').css("background", "#82C693");
+            $('#eff-act4-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT4 < 80){
+            $('#eff-act4-pr006i').css("background", "#EB676E");
+            $('#eff-act4-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT4 >= 80 && data.INT_ACT4 < 90 ){
+            $('#eff-act4-pr006i').css("background", "#FDF47F");
+            $('#eff-act4-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act4-pr006i').css("background", "#4C4C4C");
+            $('#eff-act4-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act5-pr006i').text(data.INT_ACT5);
+        if(data.INT_ACT5 >= 90){
+            $('#eff-act5-pr006i').css("background", "#82C693");
+            $('#eff-act5-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT5 < 80){
+            $('#eff-act5-pr006i').css("background", "#EB676E");
+            $('#eff-act5-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT5 >= 80 && data.INT_ACT5 < 90 ){
+            $('#eff-act5-pr006i').css("background", "#FDF47F");
+            $('#eff-act5-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act5-pr006i').css("background", "#4C4C4C");
+            $('#eff-act5-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act6-pr006i').text(data.INT_ACT6);
+        if(data.INT_ACT6 >= 90){
+            $('#eff-act6-pr006i').css("background", "#82C693");
+            $('#eff-act6-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT6 < 80){
+            $('#eff-act6-pr006i').css("background", "#EB676E");
+            $('#eff-act6-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT6 >= 80 && data.INT_ACT6 < 90 ){
+            $('#eff-act6-pr006i').css("background", "#FDF47F");
+            $('#eff-act6-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act6-pr006i').css("background", "#4C4C4C");
+            $('#eff-act6-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act7-pr006i').text(data.INT_ACT7);
+        if(data.INT_ACT7 >= 90){
+            $('#eff-act7-pr006i').css("background", "#82C693");
+            $('#eff-act7-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT7 < 80){
+            $('#eff-act7-pr006i').css("background", "#EB676E");
+            $('#eff-act7-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT7 >= 80 && data.INT_ACT7 < 90 ){
+            $('#eff-act7-pr006i').css("background", "#FDF47F");
+            $('#eff-act7-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act7-pr006i').css("background", "#4C4C4C");
+            $('#eff-act7-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act8-pr006i').text(data.INT_ACT8);
+        if(data.INT_ACT8 >= 90){
+            $('#eff-act8-pr006i').css("background", "#82C693");
+            $('#eff-act8-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT8 < 80){
+            $('#eff-act8-pr006i').css("background", "#EB676E");
+            $('#eff-act8-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT8 >= 80 && data.INT_ACT8 < 90 ){
+            $('#eff-act8-pr006i').css("background", "#FDF47F");
+            $('#eff-act8-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act8-pr006i').css("background", "#4C4C4C");
+            $('#eff-act8-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act9-pr006i').text(data.INT_ACT9);
+        if(data.INT_ACT9 >= 90){
+            $('#eff-act9-pr006i').css("background", "#82C693");
+            $('#eff-act9-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT9 < 80){
+            $('#eff-act9-pr006i').css("background", "#EB676E");
+            $('#eff-act9-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT9 >= 80 && data.INT_ACT9 < 90 ){
+            $('#eff-act9-pr006i').css("background", "#FDF47F");
+            $('#eff-act9-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act9-pr006i').css("background", "#4C4C4C");
+            $('#eff-act9-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act10-pr006i').text(data.INT_ACT10);
+        if(data.INT_ACT10 >= 90){
+            $('#eff-act10-pr006i').css("background", "#82C693");
+            $('#eff-act10-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT10 < 80){
+            $('#eff-act10-pr006i').css("background", "#EB676E");
+            $('#eff-act10-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT10 >= 80 && data.INT_ACT10 < 90 ){
+            $('#eff-act10-pr006i').css("background", "#FDF47F");
+            $('#eff-act10-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act10-pr006i').css("background", "#4C4C4C");
+            $('#eff-act10-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act11-pr006i').text(data.INT_ACT11);
+        if(data.INT_ACT11 >= 90){
+            $('#eff-act11-pr006i').css("background", "#82C693");
+            $('#eff-act11-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT11 < 80){
+            $('#eff-act11-pr006i').css("background", "#EB676E");
+            $('#eff-act11-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT11 >= 80 && data.INT_ACT11 < 90 ){
+            $('#eff-act11-pr006i').css("background", "#FDF47F");
+            $('#eff-act11-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act11-pr006i').css("background", "#4C4C4C");
+            $('#eff-act11-pr006i').css("color", "#FFFFFF");
+        }
+        $('#eff-act12-pr006i').text(data.INT_ACT12);
+        if(data.INT_ACT12 >= 90){
+            $('#eff-act12-pr006i').css("background", "#82C693");
+            $('#eff-act12-pr006i').css("color", "#125237");
+        }else if(data.INT_ACT12 < 80){
+            $('#eff-act12-pr006i').css("background", "#EB676E");
+            $('#eff-act12-pr006i').css("color", "#C62B30");
+        }else if(data.INT_ACT12 >= 80 && data.INT_ACT12 < 90 ){
+            $('#eff-act12-pr006i').css("background", "#FDF47F");
+            $('#eff-act12-pr006i').css("color", "#C8BC1A");
+        }else{
+            $('#eff-act12-pr006i').css("background", "#4C4C4C");
+            $('#eff-act12-pr006i').css("color", "#FFFFFF");
+        }
+    });
+
     var today = new Date();
     var dd = today.getDate();
     var mm = today.getMonth()+1; 
@@ -6368,26 +6330,27 @@
 
     today = mm + '/' + dd + '/' + yyyy;
     date = yyyy+''+ mm;
+
+    //link
     document.getElementById('date-pr001a').innerHTML = today; 
     document.getElementById('date-pr001b').innerHTML = today; 
     document.getElementById('date-pr002a').innerHTML = today; 
     document.getElementById('date-pr002b').innerHTML = today; 
+    document.getElementById('date-pr006i').innerHTML = today; 
     document.getElementById('date-pr002c').innerHTML = today; 
     document.getElementById('date-pr002d').innerHTML = today; 
-    document.getElementById('date-pr002e').innerHTML = today; 
-    document.getElementById('date-pr006i').innerHTML = today; 
-    document.getElementById('date-pr006q').innerHTML = today; 
+    document.getElementById('date-pr002e').innerHTML = today;
+    document.getElementById('date-pr006q').innerHTML = today;
 
-    document.getElementById('link_pr001a').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR001A';
-    document.getElementById('link_pr001b').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR001B';
-    document.getElementById('link_pr002a').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR002A';
-    document.getElementById('link_pr002b').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR002B';
-    document.getElementById('link_pr002c').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR002C';
-    document.getElementById('link_pr002d').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR002D';
-    document.getElementById('link_pr002e').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR002E';
-    document.getElementById('link_pr006i').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR006I';
-    document.getElementById('link_pr006q').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/24/PR006Q';
-
+    document.getElementById('link_pr001a').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR001A';
+    document.getElementById('link_pr001b').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR001B';
+    document.getElementById('link_pr002a').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR002A';
+    document.getElementById('link_pr002b').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR002B';
+    document.getElementById('link_pr006i').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR006I';
+    document.getElementById('link_pr002c').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR002C';
+    document.getElementById('link_pr002d').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR002D';
+    document.getElementById('link_pr002e').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR002E';
+    document.getElementById('link_pr006q').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/PR006Q';
 
 </script>
 <!-- NODE JS -->

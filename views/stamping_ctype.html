@@ -15,7 +15,7 @@
         <link href="css/my-slider.css" rel="stylesheet"/>
         <script type="text/javascript" src="js/ism-2.2.min.js"></script>
         <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
-        <script src="http://192.168.0.234:8080/socket.io/socket.io.js"></script>
+        <script src="/socket.io/socket.io.js"></script>
 
         <style type="text/css">
             body {
@@ -113,33 +113,34 @@
                 </div> 
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
                         <div class="dropdown">
                             <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
                             <div id="doorframe_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
                             <div id="Injection_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button style="background:black;color:white;" onclick="myFunction()" class="dropbtn">Stamping</button>
                             <div id="Stamping_dd" class="dropdown-content">
-                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
                             </div>
                         </div>
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
                     </ul>
                 </div>
             </div>
@@ -2419,7 +2420,7 @@
     var pr003c_counter = 0;
 
     if (socket_pr003c.connected == false){
-        $('#workcenter-pr003c').text(' | socket_pr003c');
+        $('#workcenter-pr003c').text(' | PR003C');
         $('#percentage-pr003c').text('DISPLAY');
         $('#shift-pr003c').text('U N D E R M A I N T E N A N C E');
     }
@@ -2831,17 +2832,23 @@
         }
     });
 
-    var pr004c_counter = 0;
-    socket.on('error_pr004c', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr004c').text(' | PR004C');
-            $('#percentage-pr004c').text('DISPLAY');
-            $('#shift-pr004c').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr004c', function (data) {
+    var socket_pr004c = io.connect('http://172.16.37.236:8080');
 
-        if (data.int_flg_panel === 1) {
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pr004c_counter = 0;
+
+    if (socket_pr004c.connected == false){
+        $('#workcenter-pr004c').text(' | PR004C');
+        $('#percentage-pr004c').text('DISPLAY');
+        $('#shift-pr004c').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pr004c.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -2861,24 +2868,23 @@
                 }
                 ++pr004c_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr004c').css("background", "#3d3d3d");
                 $('#half-unit-pr004c').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -2895,7 +2901,6 @@
                 }
             }
 
-            
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
             jam_mulai = parseInt(jam_mulai); 
@@ -2988,6 +2993,10 @@
             $('.jam11-pr004c').text(jam11);
             $('.jam12-pr004c').text(jam12);
 
+
+            $('#modal-content-pr004c').show();
+            $('#modal-comment-pr004c').show();
+
             $('#ls-detail-pr004c').text(data.frekuensi);
             $('#status-detail-pr004c').text(status);
             $('#ot-pr004c').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3008,12 +3017,16 @@
             $('#status-pr004c').text(status);
             $('#img-pr004c').html(img);
             $('#shift-pr004c').text(shift);
-            $('#percentage-pr004c').text(data.percentage_string);
+            $('#percentage-pr004c').text(data.percentage);
             $('#modal-title-pr004c').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pr004c').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pr004c').text(data.int_total_pos + ' pcs');
             $('#dandori-pr004c').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr004c').hide();
+            $('#modal-comment-pr004c').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr004c').text(' | ' + data.chr_wcenter);
             $('#status-pr004c').text("");
@@ -3021,29 +3034,11 @@
             $('#ot-pr004c').text("");
             $('#percentage-pr004c').text('NO PROD');
             $('#modal-title-pr004c').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr004c').text('-');
-            $('#tt-pr004c').text('-');
-            $('#actual-ct-pr004c').text('-');
-            $('#mp-pr004c').text('-');
-            $('#contact-pr004c').text('-');
-            $('#lastman-pr004c').text('-');
-            $('#target-pr004c').text('-');
-            $('#plan-ct-pr004c').text('-');
-            $('#plan-tt-pr004c').text('-');
-            $('#actual-pr004c').text('-');
-            $('#part-name-pr004c').text('-');
-            $('#part-no-pr004c').text('-');
-            $('#back-no-pr004c').text('-');
             $('#shift-pr004c').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr004c').text('-');
-            $('#status-detail-pr004c').text('No Productivity');
-            $('#qty-ok-pr004c').text('0 pcs');
-            $('#qty-ng-pr004c').text('0 pcs');
-            $('#dandori-pr004c').text('0');
         }
     });
 
-    socket.on('comment_pr004c', function (data) {
+    socket_pr004c.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr004c').css('display', 'block');
             $('#comment-pr004c').html(data);
@@ -3051,43 +3046,43 @@
             $('#comment-header-pr004c').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pr004c', function (data) {
+    
+    socket_pr004c.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr004c').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr004c').text(data.TOTAL);
+        $('#minutes-breakdown-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr004c', function (data) {
+    socket_pr004c.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr004c').text(data.FREKUENSI);
-        $('#minutes-quality-pr004c').text(data.TOTAL);
+        $('#minutes-quality-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr004c', function (data) {
+    socket_pr004c.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr004c').text(data.FREKUENSI);
-        $('#minutes-shortage-pr004c').text(data.TOTAL);
+        $('#minutes-shortage-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr004c', function (data) {
+    socket_pr004c.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr004c').text(data.FREKUENSI);
-        $('#minutes-dandori-pr004c').text(data.TOTAL);
+        $('#minutes-dandori-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr004c', function (data) {
+    socket_pr004c.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr004c').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr004c').text(data.TOTAL);
+        $('#minutes-henkaten-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr004c', function (data) {
+    socket_pr004c.on('ls_other', function (data) {
         $('#frekuensi-others-pr004c').text(data.FREKUENSI);
-        $('#minutes-others-pr004c').text(data.TOTAL);
+        $('#minutes-others-pr004c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr004c', function (data) {
+    socket_pr004c.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr004c').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr004c', function (data) {
+    socket_pr004c.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr004c').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr004c').css("background", "#82C693");
@@ -3258,18 +3253,23 @@
         }
     });
 
-    var pr005b_counter = 0;
-    socket.on('error_pr005b', function (data) {
-        if (data == 0) {
-            $('#workcenter-pr005b').text(' | PR005B');
-            $('#percentage-pr005b').text('DISPLAY');
-            $('#shift-pr005b').text('U N D E R M A I N T E N A N C E');
-        }
-    });
-    socket.on('data_pr005b', function (data) {
+    var socket_pr005b = io.connect('http://172.16.37.236:8081');
 
-        if (data.int_flg_panel === 1) {
-            persentage_floor = Math.floor(data.percentage) + '%';
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
+    var pr005b_counter = 0;
+
+    if (socket_pr005b.connected == false){
+        $('#workcenter-pr005b').text(' | PR005B');
+        $('#percentage-pr005b').text('DISPLAY');
+        $('#shift-pr005b').text('U N D E R M A I N T E N A N C E');
+    }
+   
+    socket_pr005b.on('display_data', function (data) {
+
+    if (data.int_flg_panel === 1) {
 
             if (data.int_flg_longshift === 1) {
                 shift = data.chr_shift + ' (LONG SHIFT)';
@@ -3289,24 +3289,23 @@
                 }
                 ++pr005b_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pr005b').css("background", "#3d3d3d");
                 $('#half-unit-pr005b').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -3322,7 +3321,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -3416,6 +3414,10 @@
             $('.jam11-pr005b').text(jam11);
             $('.jam12-pr005b').text(jam12);
 
+
+            $('#modal-content-pr005b').show();
+            $('#modal-comment-pr005b').show();
+
             $('#ls-detail-pr005b').text(data.frekuensi);
             $('#status-detail-pr005b').text(status);
             $('#ot-pr005b').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3436,12 +3438,16 @@
             $('#status-pr005b').text(status);
             $('#img-pr005b').html(img);
             $('#shift-pr005b').text(shift);
-            $('#percentage-pr005b').text(data.percentage_string);
+            $('#percentage-pr005b').text(data.percentage);
             $('#modal-title-pr005b').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pr005b').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pr005b').text(data.int_total_pos + ' pcs');
             $('#dandori-pr005b').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pr005b').hide();
+            $('#modal-comment-pr005b').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pr005b').text(' | ' + data.chr_wcenter);
             $('#status-pr005b').text("");
@@ -3449,29 +3455,11 @@
             $('#ot-pr005b').text("");
             $('#percentage-pr005b').text('NO PROD');
             $('#modal-title-pr005b').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pr005b').text('-');
-            $('#tt-pr005b').text('-');
-            $('#actual-ct-pr005b').text('-');
-            $('#mp-pr005b').text('-');
-            $('#contact-pr005b').text('-');
-            $('#lastman-pr005b').text('-');
-            $('#target-pr005b').text('-');
-            $('#plan-ct-pr005b').text('-');
-            $('#plan-tt-pr005b').text('-');
-            $('#actual-pr005b').text('-');
-            $('#part-name-pr005b').text('-');
-            $('#part-no-pr005b').text('-');
-            $('#back-no-pr005b').text('-');
             $('#shift-pr005b').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pr005b').text('-');
-            $('#status-detail-pr005b').text('No Productivity');
-            $('#qty-ok-pr005b').text('0 pcs');
-            $('#qty-ng-pr005b').text('0 pcs');
-            $('#dandori-pr005b').text('0');
         }
     });
 
-    socket.on('comment_pr005b', function (data) {
+    socket_pr005b.on('comment', function (data) {
         if (data) {
             $('#comment-header-pr005b').css('display', 'block');
             $('#comment-pr005b').html(data);
@@ -3479,43 +3467,43 @@
             $('#comment-header-pr005b').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pr005b', function (data) {
+    
+    socket_pr005b.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pr005b').text(data.FREKUENSI);
-        $('#minutes-breakdown-pr005b').text(data.TOTAL);
+        $('#minutes-breakdown-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pr005b', function (data) {
+    socket_pr005b.on('ls_quality', function (data) {
         $('#frekuensi-quality-pr005b').text(data.FREKUENSI);
-        $('#minutes-quality-pr005b').text(data.TOTAL);
+        $('#minutes-quality-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pr005b', function (data) {
+    socket_pr005b.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pr005b').text(data.FREKUENSI);
-        $('#minutes-shortage-pr005b').text(data.TOTAL);
+        $('#minutes-shortage-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pr005b', function (data) {
+    socket_pr005b.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pr005b').text(data.FREKUENSI);
-        $('#minutes-dandori-pr005b').text(data.TOTAL);
+        $('#minutes-dandori-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pr005b', function (data) {
+    socket_pr005b.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pr005b').text(data.FREKUENSI);
-        $('#minutes-henkaten-pr005b').text(data.TOTAL);
+        $('#minutes-henkaten-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pr005b', function (data) {
+    socket_pr005b.on('ls_other', function (data) {
         $('#frekuensi-others-pr005b').text(data.FREKUENSI);
-        $('#minutes-others-pr005b').text(data.TOTAL);
+        $('#minutes-others-pr005b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pr005b', function (data) {
+    socket_pr005b.on('TOTAL_LS', function (data) {
         $('#minutes-total-pr005b').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pr005b', function (data) {
+    socket_pr005b.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pr005b').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pr005b').css("background", "#82C693");

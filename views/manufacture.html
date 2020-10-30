@@ -1,0 +1,1068 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Dashboard Production</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="author" content="loop3r">
+
+        <link href="css/bootstrap.css" rel="stylesheet">
+        <link href="css/main.css" rel="stylesheet">
+        <link href="css/font-style.css" rel="stylesheet">
+        <link href="css/my-slider.css" rel="stylesheet"/>
+        <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
+
+        <script type="text/javascript" src="js/jquery-latest.js"></script>
+        <script type="text/javascript" src="js/bootstrap.js"></script>
+        <script type="text/javascript" src="js/ism-2.2.min.js"></script>
+        <script type="text/javascript" src="js/mqttws31.min.js"></script>
+        <script type="text/javascript" src="line/manufacture.js"></script>
+        <style type="text/css">
+            body {
+                padding-top: 80px;
+            }
+            .dropbtn {
+                background-color: #252525;
+                color: #9A9791;
+                padding: 15px;
+                font-size: 15px;
+                border: none;
+                cursor: pointer;
+            }
+            .dropbtn:hover, .dropbtn:focus {
+                color: white;
+                outline: none;
+            }
+            .dropdown {
+                position: relative;
+                display: inline-block;
+            }
+            .dropdown-content {
+                display: none;
+                position: absolute;
+                background-color: #ffffff;
+                min-width: 160px;
+                overflow: auto;
+                box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+                z-index: 1;
+            }
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+            .show {
+                display:block;
+            }
+            .dropdown a:hover {
+                background-color: #f1f1f1;
+            }
+        </style>
+    </head>
+
+    <body>
+    <script>
+        function myFunction_doorframe() {
+            document.getElementById("doorframe_dd").classList.toggle("show");
+        }
+
+        function myFunction() {
+            document.getElementById("Stamping_dd").classList.toggle("show");
+        }
+
+        function myFunction_injection() {
+            document.getElementById("Injection_dd").classList.toggle("show");
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropbtn')) {
+                    var dropdowns = document.getElementsByClassName("dropdown-content");
+                    var i;
+                    for (i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="http://192.168.0.231/AIS_PP/index.php"><img src="img/logo30.png" alt=""></a>
+                </div> 
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <div class="dropdown">
+                            <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                            <div id="doorframe_dd" class="dropdown-content">
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                            <div id="Injection_dd" class="dropdown-content">
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button onclick="myFunction()" class="dropbtn">Stamping</button>
+                            <div id="Stamping_dd" class="dropdown-content">
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            </div>
+                        </div> 
+                        <li class="active"><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+            
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-MADS01" data-toggle="modal" class="half-unit" id="half-unit-MADS01">
+                        <dtitle id="ot-MADS01"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-MADS01"></span><bold id="percentage-MADS01"></bold><span id="line-MADS01">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-MADS01"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-MADS01"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-MADS02" data-toggle="modal" class="half-unit" id="half-unit-MADS02">
+                        <dtitle id="ot-MADS02"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-MADS02"></span><bold id="percentage-MADS02"></bold><span id="line-MADS02">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-MADS02"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-MADS02"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-MADS03" data-toggle="modal" class="half-unit" id="half-unit-MADS03">
+                        <dtitle id="ot-MADS03"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-MADS03"></span><bold id="percentage-MADS03"></bold><span id="line-MADS03">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-MADS03"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-MADS03"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-MADS04" data-toggle="modal" class="half-unit" id="half-unit-MADS04">
+                        <dtitle id="ot-MADS04"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-MADS04"></span><bold id="percentage-MADS04"></bold><span id="line-MADS04">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-MADS04"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-MADS04"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal fade" id="myModal-MADS01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-MADS01"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-MADS01">                           
+                                <div class="col-sm-12" style="width:100%;text-align:center;">
+                                    <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#FFFFFF;">
+                                                    <th colspan="12">EFFECTIVITY RECORDS (%)</th>
+                                                </tr>
+                                            </thead>
+                                            <tr style="background: #F6F6F6;color:#4B4B4B;font-weight:600">
+                                                <td style="width:40px;" class="jam1-MADS01">1</td>
+                                                <td style="width:40px;" class="jam2-MADS01">2</td>
+                                                <td style="width:40px;" class="jam3-MADS01">3</td>
+                                                <td style="width:40px;" class="jam4-MADS01">4</td>
+                                                <td style="width:40px;" class="jam5-MADS01">5</td>
+                                                <td style="width:40px;" class="jam6-MADS01">6</td>
+                                                <td style="width:40px;" class="jam7-MADS01">7</td>
+                                                <td style="width:40px;" class="jam8-MADS01">8</td>
+                                                <td style="width:40px;" class="jam9-MADS01">9</td>
+                                                <td style="width:40px;" class="jam10-MADS01">10</td>
+                                                <td style="width:40px;" class="jam11-MADS01">11</td>
+                                                <td style="width:40px;" class="jam12-MADS01">12</td>
+                                            </tr>
+                                            <tr style="color: #4B4B4B;">
+                                                <td id="eff-act1-MADS01"></td>
+                                                <td id="eff-act2-MADS01"></td>
+                                                <td id="eff-act3-MADS01"></td>
+                                                <td id="eff-act4-MADS01"></td>
+                                                <td id="eff-act5-MADS01"></td>
+                                                <td id="eff-act6-MADS01"></td>
+                                                <td id="eff-act7-MADS01"></td>
+                                                <td id="eff-act8-MADS01"></td>
+                                                <td id="eff-act9-MADS01"></td>
+                                                <td id="eff-act10-MADS01"></td>
+                                                <td id="eff-act11-MADS01"></td>
+                                                <td id="eff-act12-MADS01"></td>
+                                            </tr>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Target 1 Shift</td>
+                                                <td><label id="target-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Cust. Requirement</td>
+                                                <td><label id="plan-tt-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Production</td>
+                                                <td><label id="plan-ct-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual Production</td>
+                                                <td><label id="actual-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Takt Time</td>
+                                                <td><label id="tt-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target CT</td>
+                                                <td><label id="ct-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual CT</td>
+                                                <td><label id="actual-ct-MADS01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style="text-align:center;">PROBLEM</th>
+                                                <th style="text-align:center;">FREQUENCY</th>
+                                                <th style="text-align:center;">MINUTE(S)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-MADS01"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-MADS01"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L <label style='display:none;' id="frekuensi-total-MADS01"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-total-MADS01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="3">OTHER DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-MADS01"></label> - <label id="back-no-MADS01"></label></td>
+                                                <td><label id="qty-ok-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-MADS01"></label></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td><label id="dandori-MADS01"></label></td>
+                                                <td><label></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-MADS01"></label></td>
+                                                <td ></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-MADS01"></label></td>
+                                                <td><label id="contact-MADS01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Status</td>
+                                                <td><label style='text-transform:uppercase;' id="status-detail-MADS01"></label></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-MADS01">
+                                    <div class="container bootstrap snippet">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#1E201F;">
+                                                        <div class="portlet-title">
+                                                            <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="chat" class="panel-collapse collapse in">
+                                                        <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <span class="text-center text-muted small" id="date-MADS01"></span>
+                                                                </div>
+                                                            </div>
+                                                            <div id="comment-MADS01" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="link_MADS01" class="btn btn-success">Report Performance</a>
+                            <a id="modal-comment-MADS01" target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/MADS01" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-MADS02" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-MADS02"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-MADS02">                           
+                                <div class="col-sm-12" style="width:100%;text-align:center;">
+                                    <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#FFFFFF;">
+                                                    <th colspan="12">EFFECTIVITY RECORDS (%)</th>
+                                                </tr>
+                                            </thead>
+                                            <tr style="background: #F6F6F6;color:#4B4B4B;font-weight:600">
+                                                <td style="width:40px;" class="jam1-MADS02">1</td>
+                                                <td style="width:40px;" class="jam2-MADS02">2</td>
+                                                <td style="width:40px;" class="jam3-MADS02">3</td>
+                                                <td style="width:40px;" class="jam4-MADS02">4</td>
+                                                <td style="width:40px;" class="jam5-MADS02">5</td>
+                                                <td style="width:40px;" class="jam6-MADS02">6</td>
+                                                <td style="width:40px;" class="jam7-MADS02">7</td>
+                                                <td style="width:40px;" class="jam8-MADS02">8</td>
+                                                <td style="width:40px;" class="jam9-MADS02">9</td>
+                                                <td style="width:40px;" class="jam10-MADS02">10</td>
+                                                <td style="width:40px;" class="jam11-MADS02">11</td>
+                                                <td style="width:40px;" class="jam12-MADS02">12</td>
+                                            </tr>
+                                            <tr style="color: #4B4B4B;">
+                                                <td id="eff-act1-MADS02"></td>
+                                                <td id="eff-act2-MADS02"></td>
+                                                <td id="eff-act3-MADS02"></td>
+                                                <td id="eff-act4-MADS02"></td>
+                                                <td id="eff-act5-MADS02"></td>
+                                                <td id="eff-act6-MADS02"></td>
+                                                <td id="eff-act7-MADS02"></td>
+                                                <td id="eff-act8-MADS02"></td>
+                                                <td id="eff-act9-MADS02"></td>
+                                                <td id="eff-act10-MADS02"></td>
+                                                <td id="eff-act11-MADS02"></td>
+                                                <td id="eff-act12-MADS02"></td>
+                                            </tr>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Target 1 Shift</td>
+                                                <td><label id="target-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Cust. Requirement</td>
+                                                <td><label id="plan-tt-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Production</td>
+                                                <td><label id="plan-ct-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual Production</td>
+                                                <td><label id="actual-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Takt Time</td>
+                                                <td><label id="tt-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target CT</td>
+                                                <td><label id="ct-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual CT</td>
+                                                <td><label id="actual-ct-MADS02"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style="text-align:center;">PROBLEM</th>
+                                                <th style="text-align:center;">FREQUENCY</th>
+                                                <th style="text-align:center;">MINUTE(S)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-MADS02"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-MADS02"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L <label style='display:none;' id="frekuensi-total-MADS02"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-total-MADS02"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="3">OTHER DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-MADS02"></label> - <label id="back-no-MADS02"></label></td>
+                                                <td><label id="qty-ok-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-MADS02"></label></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td><label id="dandori-MADS02"></label></td>
+                                                <td><label></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-MADS02"></label></td>
+                                                <td ></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-MADS02"></label></td>
+                                                <td><label id="contact-MADS02"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Status</td>
+                                                <td><label style='text-transform:uppercase;' id="status-detail-MADS02"></label></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-MADS02">
+                                    <div class="container bootstrap snippet">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#1E201F;">
+                                                        <div class="portlet-title">
+                                                            <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="chat" class="panel-collapse collapse in">
+                                                        <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <span class="text-center text-muted small" id="date-MADS02"></span>
+                                                                </div>
+                                                            </div>
+                                                            <div id="comment-MADS02" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="link_MADS02" class="btn btn-success">Report Performance</a>
+                            <a id="modal-comment-MADS02" target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/MADS02" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-MADS03" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-MADS03"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-MADS03">                           
+                                <div class="col-sm-12" style="width:100%;text-align:center;">
+                                    <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#FFFFFF;">
+                                                    <th colspan="12">EFFECTIVITY RECORDS (%)</th>
+                                                </tr>
+                                            </thead>
+                                            <tr style="background: #F6F6F6;color:#4B4B4B;font-weight:600">
+                                                <td style="width:40px;" class="jam1-MADS03">1</td>
+                                                <td style="width:40px;" class="jam2-MADS03">2</td>
+                                                <td style="width:40px;" class="jam3-MADS03">3</td>
+                                                <td style="width:40px;" class="jam4-MADS03">4</td>
+                                                <td style="width:40px;" class="jam5-MADS03">5</td>
+                                                <td style="width:40px;" class="jam6-MADS03">6</td>
+                                                <td style="width:40px;" class="jam7-MADS03">7</td>
+                                                <td style="width:40px;" class="jam8-MADS03">8</td>
+                                                <td style="width:40px;" class="jam9-MADS03">9</td>
+                                                <td style="width:40px;" class="jam10-MADS03">10</td>
+                                                <td style="width:40px;" class="jam11-MADS03">11</td>
+                                                <td style="width:40px;" class="jam12-MADS03">12</td>
+                                            </tr>
+                                            <tr style="color: #4B4B4B;">
+                                                <td id="eff-act1-MADS03"></td>
+                                                <td id="eff-act2-MADS03"></td>
+                                                <td id="eff-act3-MADS03"></td>
+                                                <td id="eff-act4-MADS03"></td>
+                                                <td id="eff-act5-MADS03"></td>
+                                                <td id="eff-act6-MADS03"></td>
+                                                <td id="eff-act7-MADS03"></td>
+                                                <td id="eff-act8-MADS03"></td>
+                                                <td id="eff-act9-MADS03"></td>
+                                                <td id="eff-act10-MADS03"></td>
+                                                <td id="eff-act11-MADS03"></td>
+                                                <td id="eff-act12-MADS03"></td>
+                                            </tr>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Target 1 Shift</td>
+                                                <td><label id="target-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Cust. Requirement</td>
+                                                <td><label id="plan-tt-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Production</td>
+                                                <td><label id="plan-ct-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual Production</td>
+                                                <td><label id="actual-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Takt Time</td>
+                                                <td><label id="tt-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target CT</td>
+                                                <td><label id="ct-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual CT</td>
+                                                <td><label id="actual-ct-MADS03"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style="text-align:center;">PROBLEM</th>
+                                                <th style="text-align:center;">FREQUENCY</th>
+                                                <th style="text-align:center;">MINUTE(S)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-MADS03"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-MADS03"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L <label style='display:none;' id="frekuensi-total-MADS03"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-total-MADS03"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="3">OTHER DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-MADS03"></label> - <label id="back-no-MADS03"></label></td>
+                                                <td><label id="qty-ok-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-MADS03"></label></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td><label id="dandori-MADS03"></label></td>
+                                                <td><label></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-MADS03"></label></td>
+                                                <td ></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-MADS03"></label></td>
+                                                <td><label id="contact-MADS03"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Status</td>
+                                                <td><label style='text-transform:uppercase;' id="status-detail-MADS03"></label></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-MADS03">
+                                    <div class="container bootstrap snippet">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#1E201F;">
+                                                        <div class="portlet-title">
+                                                            <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="chat" class="panel-collapse collapse in">
+                                                        <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <span class="text-center text-muted small" id="date-MADS03"></span>
+                                                                </div>
+                                                            </div>
+                                                            <div id="comment-MADS03" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="link_MADS03" class="btn btn-success">Report Performance</a>
+                            <a id="modal-comment-MADS03" target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/MADS03" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-MADS04" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-MADS04"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-MADS04">                           
+                                <div class="col-sm-12" style="width:100%;text-align:center;">
+                                    <table class="table table-condensed table-bordered display" cellspacing="0" width="100%">
+                                            <thead>
+                                                <tr style="background: #4B4B4B;color:#FFFFFF;">
+                                                    <th colspan="12">EFFECTIVITY RECORDS (%)</th>
+                                                </tr>
+                                            </thead>
+                                            <tr style="background: #F6F6F6;color:#4B4B4B;font-weight:600">
+                                                <td style="width:40px;" class="jam1-MADS04">1</td>
+                                                <td style="width:40px;" class="jam2-MADS04">2</td>
+                                                <td style="width:40px;" class="jam3-MADS04">3</td>
+                                                <td style="width:40px;" class="jam4-MADS04">4</td>
+                                                <td style="width:40px;" class="jam5-MADS04">5</td>
+                                                <td style="width:40px;" class="jam6-MADS04">6</td>
+                                                <td style="width:40px;" class="jam7-MADS04">7</td>
+                                                <td style="width:40px;" class="jam8-MADS04">8</td>
+                                                <td style="width:40px;" class="jam9-MADS04">9</td>
+                                                <td style="width:40px;" class="jam10-MADS04">10</td>
+                                                <td style="width:40px;" class="jam11-MADS04">11</td>
+                                                <td style="width:40px;" class="jam12-MADS04">12</td>
+                                            </tr>
+                                            <tr style="color: #4B4B4B;">
+                                                <td id="eff-act1-MADS04"></td>
+                                                <td id="eff-act2-MADS04"></td>
+                                                <td id="eff-act3-MADS04"></td>
+                                                <td id="eff-act4-MADS04"></td>
+                                                <td id="eff-act5-MADS04"></td>
+                                                <td id="eff-act6-MADS04"></td>
+                                                <td id="eff-act7-MADS04"></td>
+                                                <td id="eff-act8-MADS04"></td>
+                                                <td id="eff-act9-MADS04"></td>
+                                                <td id="eff-act10-MADS04"></td>
+                                                <td id="eff-act11-MADS04"></td>
+                                                <td id="eff-act12-MADS04"></td>
+                                            </tr>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="2">PRODUCTIVITY DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Target 1 Shift</td>
+                                                <td><label id="target-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Cust. Requirement</td>
+                                                <td><label id="plan-tt-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Production</td>
+                                                <td><label id="plan-ct-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual Production</td>
+                                                <td><label id="actual-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Takt Time</td>
+                                                <td><label id="tt-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target CT</td>
+                                                <td><label id="ct-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Actual CT</td>
+                                                <td><label id="actual-ct-MADS04"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover table-bordered display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style="text-align:center;">PROBLEM</th>
+                                                <th style="text-align:center;">FREQUENCY</th>
+                                                <th style="text-align:center;">MINUTE(S)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-MADS04"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-MADS04"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="text-align: center;font-weight: 600;">T O T A L <label style='display:none;' id="frekuensi-total-MADS04"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-total-MADS04"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;">
+                                    <table class="table table-striped table-condensed table-hover display" cellspacing="0" width="100%">
+                                        <thead>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th colspan="3">OTHER DETAIL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-MADS04"></label> - <label id="back-no-MADS04"></label></td>
+                                                <td><label id="qty-ok-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-MADS04"></label></td>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td><label id="dandori-MADS04"></label></td>
+                                                <td><label></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-MADS04"></label></td>
+                                                <td ></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-MADS04"></label></td>
+                                                <td><label id="contact-MADS04"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Status</td>
+                                                <td><label style='text-transform:uppercase;' id="status-detail-MADS04"></label></td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;" id="comment-header-MADS04">
+                                    <div class="container bootstrap snippet">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#1E201F;">
+                                                        <div class="portlet-title">
+                                                            <h6 style="font-weight:600;font-size:10pt;">ISSUE & CORRECTIVE ACT.</h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="chat" class="panel-collapse collapse in">
+                                                        <div class="portlet-body chat-widget" style="overflow-y: auto; width: auto; height: auto;">
+                                                            <div class="row">
+                                                                <div class="col-lg-12">
+                                                                    <span class="text-center text-muted small" id="date-MADS04"></span>
+                                                                </div>
+                                                            </div>
+                                                            <div id="comment-MADS04" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="link_MADS04" class="btn btn-success">Report Performance</a>
+                            <a id="modal-comment-MADS04" target="_blank" href="http://192.168.0.231/AIS_PP/index.php/display_prod/feedback_recovery_prod_c/create_feedback/MADS04" class="btn btn-primary" style="margin-right:200px;">Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="footerwrap">
+            <div class="col-sm-6 col-lg-12">
+                <p>Developed by MIS @2017</p> 
+            </div>	
+        </div>
+
+    </body>
+</html>

@@ -113,33 +113,35 @@
                 </div> 
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                        <li class="active"><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li class="active"><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
                         <div class="dropdown">
                             <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
                             <div id="doorframe_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
                             <div id="Injection_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction()" class="dropbtn">Stamping</button>
                             <div id="Stamping_dd" class="dropdown-content">
-                            <li><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
-                            <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
                             </div>
                         </div> 
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+
                     </ul>
                 </div>
             </div>
@@ -6331,15 +6333,15 @@
     document.getElementById('date-asdl12').innerHTML = today;
     document.getElementById('date-asdl13').innerHTML = today;
 
-    document.getElementById('link_asdl03').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL03';
-    document.getElementById('link_asdl04').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL04';
-    document.getElementById('link_asdl05').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL05';
-    document.getElementById('link_asdl07').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL07';
-    document.getElementById('link_asdl08').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL08';
-    document.getElementById('link_asdl09').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL09';
-    document.getElementById('link_asdl10').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL10';
-    document.getElementById('link_asdl12').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL12';
-    document.getElementById('link_asdl13').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/23/ASDL13';
+    document.getElementById('link_asdl03').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL03';
+    document.getElementById('link_asdl04').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL04';
+    document.getElementById('link_asdl05').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL05';
+    document.getElementById('link_asdl07').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL07';
+    document.getElementById('link_asdl08').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL08';
+    document.getElementById('link_asdl09').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL09';
+    document.getElementById('link_asdl10').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL10';
+    document.getElementById('link_asdl12').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL12';
+    document.getElementById('link_asdl13').href='http://192.168.0.231/AIS_PP/index.php/pes_new/report_prod_date_c/search_prod_entry/'+date+'/21/ASDL13';
 
 </script>
 <!-- NODE JS -->

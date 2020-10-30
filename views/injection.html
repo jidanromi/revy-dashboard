@@ -15,7 +15,7 @@
         <link href="css/my-slider.css" rel="stylesheet"/>
         <script type="text/javascript" src="js/ism-2.2.min.js"></script>
         <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
-        <script src="http://192.168.0.234:8080/socket.io/socket.io.js"></script>
+        <script src="/socket.io/socket.io.js"></script>
 
         <style type="text/css">
             body {
@@ -113,33 +113,35 @@
                 </div> 
                 <div class="navbar-collapse collapse">
                     <ul class="nav navbar-nav">
-                        <li><a href="http://192.168.0.234:8080/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                        <li><a href="http://192.168.0.234:8080/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
                         <div class="dropdown">
                             <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
                             <div id="doorframe_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                                <li><a href="http://192.168.0.234:8080/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                                <li><a href="http://192.168.0.234:8080/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button style="background:black;color:white;" onclick="myFunction_injection()" class="dropbtn">Injection</button>
                             <div id="Injection_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
-                                <li><a href="http://192.168.0.234:8080/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
-                                <li style="background:whitesmoke;color:#2d2d2d;"><a href="http://192.168.0.234:8080/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li style="background:whitesmoke;color:#2d2d2d;"><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
                             </div>
                         </div>
                         <div class="dropdown">
                             <button onclick="myFunction()" class="dropbtn">Stamping</button>
                             <div id="Stamping_dd" class="dropdown-content">
-                                <li><a href="http://192.168.0.234:8080/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
-                                <li><a href="http://192.168.0.234:8080/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
-                                <li><a href="http://192.168.0.234:8080/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                                <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                                <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                                <li><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
                             </div>
                         </div>
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+
                     </ul>
                 </div>
             </div>
@@ -2273,32 +2275,31 @@
 <!-- NODE JS -->
 <script type="text/javascript">
 
-    var socket = io.connect('http://192.168.0.234:8080');
+    var socket_pc003a = io.connect('http://172.16.37.156:8081');
 
     var shift = '';
     var img = '';
     var status = '';
     var line_stop = '';
-
     var pc003a_counter = 0;
-    socket.on('error_pc003a', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003a').text(' | PC003A');
-            $('#percentage-pc003a').text('DISPLAY');
-            $('#shift-pc003a').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003a.connected == false){
+        $('#workcenter-pc003a').text(' | PC003A');
+        $('#percentage-pc003a').text('DISPLAY');
+        $('#shift-pc003a').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003a.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003a', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003a_counter % 2 === 0) {
                     $('#half-unit-pc003a').css("background", "#EF484F");
@@ -2310,11 +2311,11 @@
                 }
                 ++pc003a_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
@@ -2323,10 +2324,10 @@
                 $('#half-unit-pc003a').css("background", "#3d3d3d");
                 $('#half-unit-pc003a').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -2435,6 +2436,10 @@
             $('.jam11-pc003a').text(jam11);
             $('.jam12-pc003a').text(jam12);
 
+
+            $('#modal-content-pc003a').show();
+            $('#modal-comment-pc003a').show();
+
             $('#ls-detail-pc003a').text(data.frekuensi);
             $('#status-detail-pc003a').text(status);
             $('#ot-pc003a').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -2455,12 +2460,16 @@
             $('#status-pc003a').text(status);
             $('#img-pc003a').html(img);
             $('#shift-pc003a').text(shift);
-            $('#percentage-pc003a').text(data.percentage_string);
+            $('#percentage-pc003a').text(data.percentage);
             $('#modal-title-pc003a').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003a').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003a').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003a').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003a').hide();
+            $('#modal-comment-pc003a').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003a').text(' | ' + data.chr_wcenter);
             $('#status-pc003a').text("");
@@ -2468,29 +2477,11 @@
             $('#ot-pc003a').text("");
             $('#percentage-pc003a').text('NO PROD');
             $('#modal-title-pc003a').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003a').text('-');
-            $('#tt-pc003a').text('-');
-            $('#actual-ct-pc003a').text('-');
-            $('#mp-pc003a').text('-');
-            $('#contact-pc003a').text('-');
-            $('#lastman-pc003a').text('-');
-            $('#target-pc003a').text('-');
-            $('#plan-ct-pc003a').text('-');
-            $('#plan-tt-pc003a').text('-');
-            $('#actual-pc003a').text('-');
-            $('#part-name-pc003a').text('-');
-            $('#part-no-pc003a').text('-');
-            $('#back-no-pc003a').text('-');
             $('#shift-pc003a').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003a').text('-');
-            $('#status-detail-pc003a').text('No Productivity');
-            $('#qty-ok-pc003a').text('0 pcs');
-            $('#qty-ng-pc003a').text('0 pcs');
-            $('#dandori-pc003a').text('');
         }
     });
 
-    socket.on('comment_pc003a', function (data) {
+    socket_pc003a.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003a').css('display', 'block');
             $('#comment-pc003a').html(data);
@@ -2498,43 +2489,43 @@
             $('#comment-header-pc003a').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003a', function (data) {
+    
+    socket_pc003a.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003a').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003a').text(data.TOTAL);
+        $('#minutes-breakdown-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003a', function (data) {
+    socket_pc003a.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003a').text(data.FREKUENSI);
-        $('#minutes-quality-pc003a').text(data.TOTAL);
+        $('#minutes-quality-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003a', function (data) {
+    socket_pc003a.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003a').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003a').text(data.TOTAL);
+        $('#minutes-shortage-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003a', function (data) {
+    socket_pc003a.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003a').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003a').text(data.TOTAL);
+        $('#minutes-dandori-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003a', function (data) {
+    socket_pc003a.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003a').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003a').text(data.TOTAL);
+        $('#minutes-henkaten-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003a', function (data) {
+    socket_pc003a.on('ls_other', function (data) {
         $('#frekuensi-others-pc003a').text(data.FREKUENSI);
-        $('#minutes-others-pc003a').text(data.TOTAL);
+        $('#minutes-others-pc003a').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003a', function (data) {
+    socket_pc003a.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003a').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pc003a', function (data) {
+    socket_pc003a.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pc003a').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003a').css("background", "#82C693");
@@ -2705,25 +2696,32 @@
         }
     });
 
+    
+    var socket_pc003b = io.connect('http://172.16.37.157:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003b_counter = 0;
-    socket.on('error_pc003b', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003b').text(' | PC003B');
-            $('#percentage-pc003b').text('DISPLAY');
-            $('#shift-pc003b').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003b.connected == false){
+        $('#workcenter-pc003b').text(' | PC003B');
+        $('#percentage-pc003b').text('DISPLAY');
+        $('#shift-pc003b').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003b.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003b', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003b_counter % 2 === 0) {
                     $('#half-unit-pc003b').css("background", "#EF484F");
@@ -2735,11 +2733,11 @@
                 }
                 ++pc003b_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
@@ -2748,10 +2746,10 @@
                 $('#half-unit-pc003b').css("background", "#3d3d3d");
                 $('#half-unit-pc003b').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -2767,7 +2765,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -2861,6 +2858,10 @@
             $('.jam11-pc003b').text(jam11);
             $('.jam12-pc003b').text(jam12);
 
+
+            $('#modal-content-pc003b').show();
+            $('#modal-comment-pc003b').show();
+
             $('#ls-detail-pc003b').text(data.frekuensi);
             $('#status-detail-pc003b').text(status);
             $('#ot-pc003b').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -2881,12 +2882,16 @@
             $('#status-pc003b').text(status);
             $('#img-pc003b').html(img);
             $('#shift-pc003b').text(shift);
-            $('#percentage-pc003b').text(data.percentage_string);
+            $('#percentage-pc003b').text(data.percentage);
             $('#modal-title-pc003b').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003b').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003b').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003b').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003b').hide();
+            $('#modal-comment-pc003b').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003b').text(' | ' + data.chr_wcenter);
             $('#status-pc003b').text("");
@@ -2894,29 +2899,11 @@
             $('#ot-pc003b').text("");
             $('#percentage-pc003b').text('NO PROD');
             $('#modal-title-pc003b').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003b').text('-');
-            $('#tt-pc003b').text('-');
-            $('#actual-ct-pc003b').text('-');
-            $('#mp-pc003b').text('-');
-            $('#contact-pc003b').text('-');
-            $('#lastman-pc003b').text('-');
-            $('#target-pc003b').text('-');
-            $('#plan-ct-pc003b').text('-');
-            $('#plan-tt-pc003b').text('-');
-            $('#actual-pc003b').text('-');
-            $('#part-name-pc003b').text('-');
-            $('#part-no-pc003b').text('-');
-            $('#back-no-pc003b').text('-');
             $('#shift-pc003b').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003b').text('-');
-            $('#status-detail-pc003b').text('No Productivity');
-            $('#qty-ok-pc003b').text('0 pcs');
-            $('#qty-ng-pc003b').text('0 pcs');
-            $('#dandori-pc003b').text('');
         }
     });
 
-    socket.on('comment_pc003b', function (data) {
+    socket_pc003b.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003b').css('display', 'block');
             $('#comment-pc003b').html(data);
@@ -2924,43 +2911,43 @@
             $('#comment-header-pc003b').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003b', function (data) {
+    
+    socket_pc003b.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003b').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003b').text(data.TOTAL);
+        $('#minutes-breakdown-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003b', function (data) {
+    socket_pc003b.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003b').text(data.FREKUENSI);
-        $('#minutes-quality-pc003b').text(data.TOTAL);
+        $('#minutes-quality-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003b', function (data) {
+    socket_pc003b.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003b').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003b').text(data.TOTAL);
+        $('#minutes-shortage-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003b', function (data) {
+    socket_pc003b.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003b').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003b').text(data.TOTAL);
+        $('#minutes-dandori-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003b', function (data) {
+    socket_pc003b.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003b').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003b').text(data.TOTAL);
+        $('#minutes-henkaten-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003b', function (data) {
+    socket_pc003b.on('ls_other', function (data) {
         $('#frekuensi-others-pc003b').text(data.FREKUENSI);
-        $('#minutes-others-pc003b').text(data.TOTAL);
+        $('#minutes-others-pc003b').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003b', function (data) {
+    socket_pc003b.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003b').text(data.TOTAL);
     });
 
+    socket_pc003b.on('DATA_EFF', function (data) {
 
-    socket.on('data_eff_pc003b', function (data) {
         $('#eff-act1-pc003b').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003b').css("background", "#82C693");
@@ -3131,30 +3118,36 @@
         }
     });
 
+    
+    var socket_pc003c = io.connect('http://172.16.37.158:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003c_counter = 0;
-    socket.on('error_pc003c', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003c').text(' | PC003A');
-            $('#percentage-pc003c').text('DISPLAY');
-            $('#shift-pc003c').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003c.connected == false){
+        $('#workcenter-pc003c').text(' | PC003C');
+        $('#percentage-pc003c').text('DISPLAY');
+        $('#shift-pc003c').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003c.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
 
-    socket.on('data_pc003c', function (data) {
-
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003c_counter % 2 === 0) {
                     $('#half-unit-pc003c').css("background", "#EF484F");
-                    $('#half-unit-pc003a').css("background-image", "url('../img/sep-half.png')");
+                    $('#half-unit-pc003c').css("background-image", "url('../img/sep-half.png')");
                 }
                 else {
                     $('#half-unit-pc003c').css("background", "#3d3d3d");
@@ -3162,24 +3155,23 @@
                 }
                 ++pc003c_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003c').css("background", "#3d3d3d");
                 $('#half-unit-pc003c').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -3195,7 +3187,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -3289,6 +3280,10 @@
             $('.jam11-pc003c').text(jam11);
             $('.jam12-pc003c').text(jam12);
 
+
+            $('#modal-content-pc003c').show();
+            $('#modal-comment-pc003c').show();
+
             $('#ls-detail-pc003c').text(data.frekuensi);
             $('#status-detail-pc003c').text(status);
             $('#ot-pc003c').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3309,12 +3304,16 @@
             $('#status-pc003c').text(status);
             $('#img-pc003c').html(img);
             $('#shift-pc003c').text(shift);
-            $('#percentage-pc003c').text(data.percentage_string);
+            $('#percentage-pc003c').text(data.percentage);
             $('#modal-title-pc003c').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003c').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003c').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003c').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003c').hide();
+            $('#modal-comment-pc003c').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003c').text(' | ' + data.chr_wcenter);
             $('#status-pc003c').text("");
@@ -3322,29 +3321,11 @@
             $('#ot-pc003c').text("");
             $('#percentage-pc003c').text('NO PROD');
             $('#modal-title-pc003c').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003c').text('-');
-            $('#tt-pc003c').text('-');
-            $('#actual-ct-pc003c').text('-');
-            $('#mp-pc003c').text('-');
-            $('#contact-pc003c').text('-');
-            $('#lastman-pc003c').text('-');
-            $('#target-pc003c').text('-');
-            $('#plan-ct-pc003c').text('-');
-            $('#plan-tt-pc003c').text('-');
-            $('#actual-pc003c').text('-');
-            $('#part-name-pc003c').text('-');
-            $('#part-no-pc003c').text('-');
-            $('#back-no-pc003c').text('-');
             $('#shift-pc003c').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003c').text('-');
-            $('#status-detail-pc003c').text('No Productivity');
-            $('#qty-ok-pc003c').text('0 pcs');
-            $('#qty-ng-pc003c').text('0 pcs');
-            $('#dandori-pc003c').text('');
         }
     });
 
-    socket.on('comment_pc003c', function (data) {
+    socket_pc003c.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003c').css('display', 'block');
             $('#comment-pc003c').html(data);
@@ -3352,43 +3333,43 @@
             $('#comment-header-pc003c').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003c', function (data) {
+    
+    socket_pc003c.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003c').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003c').text(data.TOTAL);
+        $('#minutes-breakdown-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003c', function (data) {
+    socket_pc003c.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003c').text(data.FREKUENSI);
-        $('#minutes-quality-pc003c').text(data.TOTAL);
+        $('#minutes-quality-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003c', function (data) {
+    socket_pc003c.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003c').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003c').text(data.TOTAL);
+        $('#minutes-shortage-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003c', function (data) {
+    socket_pc003c.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003c').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003c').text(data.TOTAL);
+        $('#minutes-dandori-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003c', function (data) {
+    socket_pc003c.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003c').text(data.FREKUENSI);
-        $('#minutes-danhenkatendori-pc003c').text(data.TOTAL);
+        $('#minutes-henkaten-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003c', function (data) {
+    socket_pc003c.on('ls_other', function (data) {
         $('#frekuensi-others-pc003c').text(data.FREKUENSI);
-        $('#minutes-others-pc003c').text(data.TOTAL);
+        $('#minutes-others-pc003c').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003c', function (data) {
+    socket_pc003c.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003c').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pc003c', function (data) {
+    socket_pc003c.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pc003c').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003c').css("background", "#82C693");
@@ -3559,25 +3540,32 @@
         }
     });
 
+    
+    var socket_pc003d = io.connect('http://172.16.37.207:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003d_counter = 0;
-    socket.on('error_pc003d', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003d').text(' | PC003d');
-            $('#percentage-pc003d').text('DISPLAY');
-            $('#shift-pc003d').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003d.connected == false){
+        $('#workcenter-pc003d').text(' | PC003D');
+        $('#percentage-pc003d').text('DISPLAY');
+        $('#shift-pc003d').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003d.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003d', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003d_counter % 2 === 0) {
                     $('#half-unit-pc003d').css("background", "#EF484F");
@@ -3589,24 +3577,23 @@
                 }
                 ++pc003d_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003d').css("background", "#3d3d3d");
                 $('#half-unit-pc003d').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -3622,7 +3609,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -3716,6 +3702,10 @@
             $('.jam11-pc003d').text(jam11);
             $('.jam12-pc003d').text(jam12);
 
+
+            $('#modal-content-pc003d').show();
+            $('#modal-comment-pc003d').show();
+
             $('#ls-detail-pc003d').text(data.frekuensi);
             $('#status-detail-pc003d').text(status);
             $('#ot-pc003d').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -3736,12 +3726,16 @@
             $('#status-pc003d').text(status);
             $('#img-pc003d').html(img);
             $('#shift-pc003d').text(shift);
-            $('#percentage-pc003d').text(data.percentage_string);
+            $('#percentage-pc003d').text(data.percentage);
             $('#modal-title-pc003d').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003d').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003d').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003d').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003d').hide();
+            $('#modal-comment-pc003d').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003d').text(' | ' + data.chr_wcenter);
             $('#status-pc003d').text("");
@@ -3749,29 +3743,11 @@
             $('#ot-pc003d').text("");
             $('#percentage-pc003d').text('NO PROD');
             $('#modal-title-pc003d').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003d').text('-');
-            $('#tt-pc003d').text('-');
-            $('#actual-ct-pc003d').text('-');
-            $('#mp-pc003d').text('-');
-            $('#contact-pc003d').text('-');
-            $('#lastman-pc003d').text('-');
-            $('#target-pc003d').text('-');
-            $('#plan-ct-pc003d').text('-');
-            $('#plan-tt-pc003d').text('-');
-            $('#actual-pc003d').text('-');
-            $('#part-name-pc003d').text('-');
-            $('#part-no-pc003d').text('-');
-            $('#back-no-pc003d').text('-');
             $('#shift-pc003d').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003d').text('-');
-            $('#status-detail-pc003d').text('No Productivity');
-            $('#qty-ok-pc003d').text('0 pcs');
-            $('#qty-ng-pc003d').text('0 pcs');
-            $('#dandori-pc003d').text('');
         }
     });
 
-    socket.on('comment_pc003d', function (data) {
+    socket_pc003d.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003d').css('display', 'block');
             $('#comment-pc003d').html(data);
@@ -3779,43 +3755,43 @@
             $('#comment-header-pc003d').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003d', function (data) {
+    
+    socket_pc003d.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003d').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003d').text(data.TOTAL);
+        $('#minutes-breakdown-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003d', function (data) {
+    socket_pc003d.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003d').text(data.FREKUENSI);
-        $('#minutes-quality-pc003d').text(data.TOTAL);
+        $('#minutes-quality-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003d', function (data) {
+    socket_pc003d.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003d').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003d').text(data.TOTAL);
+        $('#minutes-shortage-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003d', function (data) {
+    socket_pc003d.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003d').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003d').text(data.TOTAL);
+        $('#minutes-dandori-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003d', function (data) {
+    socket_pc003d.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003d').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003d').text(data.TOTAL);
+        $('#minutes-henkaten-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003d', function (data) {
+    socket_pc003d.on('ls_other', function (data) {
         $('#frekuensi-others-pc003d').text(data.FREKUENSI);
-        $('#minutes-others-pc003d').text(data.TOTAL);
+        $('#minutes-others-pc003d').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003d', function (data) {
+    socket_pc003d.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003d').text(data.TOTAL);
     });
 
+    socket_pc003d.on('DATA_EFF', function (data) {
 
-    socket.on('data_eff_pc003d', function (data) {
         $('#eff-act1-pc003d').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003d').css("background", "#82C693");
@@ -3986,25 +3962,32 @@
         }
     });
 
+    
+    var socket_pc003e = io.connect('http://172.16.37.122:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003e_counter = 0;
-    socket.on('error_pc003e', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003e').text(' | PC003E');
-            $('#percentage-pc003e').text('DISPLAY');
-            $('#shift-pc003e').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003e.connected == false){
+        $('#workcenter-pc003e').text(' | PC003E');
+        $('#percentage-pc003e').text('DISPLAY');
+        $('#shift-pc003e').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003e.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003e', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003e_counter % 2 === 0) {
                     $('#half-unit-pc003e').css("background", "#EF484F");
@@ -4016,24 +3999,23 @@
                 }
                 ++pc003e_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003e').css("background", "#3d3d3d");
                 $('#half-unit-pc003e').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -4049,7 +4031,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -4143,6 +4124,10 @@
             $('.jam11-pc003e').text(jam11);
             $('.jam12-pc003e').text(jam12);
 
+
+            $('#modal-content-pc003e').show();
+            $('#modal-comment-pc003e').show();
+
             $('#ls-detail-pc003e').text(data.frekuensi);
             $('#status-detail-pc003e').text(status);
             $('#ot-pc003e').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -4163,12 +4148,16 @@
             $('#status-pc003e').text(status);
             $('#img-pc003e').html(img);
             $('#shift-pc003e').text(shift);
-            $('#percentage-pc003e').text(data.percentage_string);
+            $('#percentage-pc003e').text(data.percentage);
             $('#modal-title-pc003e').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003e').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003e').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003e').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003e').hide();
+            $('#modal-comment-pc003e').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003e').text(' | ' + data.chr_wcenter);
             $('#status-pc003e').text("");
@@ -4176,29 +4165,11 @@
             $('#ot-pc003e').text("");
             $('#percentage-pc003e').text('NO PROD');
             $('#modal-title-pc003e').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003e').text('-');
-            $('#tt-pc003e').text('-');
-            $('#actual-ct-pc003e').text('-');
-            $('#mp-pc003e').text('-');
-            $('#contact-pc003e').text('-');
-            $('#lastman-pc003e').text('-');
-            $('#target-pc003e').text('-');
-            $('#plan-ct-pc003e').text('-');
-            $('#plan-tt-pc003e').text('-');
-            $('#actual-pc003e').text('-');
-            $('#part-name-pc003e').text('-');
-            $('#part-no-pc003e').text('-');
-            $('#back-no-pc003e').text('-');
             $('#shift-pc003e').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003e').text('-');
-            $('#status-detail-pc003e').text('No Productivity');
-            $('#qty-ok-pc003e').text('0 pcs');
-            $('#qty-ng-pc003e').text('0 pcs');
-            $('#dandori-pc003e').text('');
         }
     });
 
-    socket.on('comment_pc003e', function (data) {
+    socket_pc003e.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003e').css('display', 'block');
             $('#comment-pc003e').html(data);
@@ -4206,43 +4177,43 @@
             $('#comment-header-pc003e').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003e', function (data) {
+    
+    socket_pc003e.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003e').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003e').text(data.TOTAL);
+        $('#minutes-breakdown-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003e', function (data) {
+    socket_pc003e.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003e').text(data.FREKUENSI);
-        $('#minutes-quality-pc003e').text(data.TOTAL);
+        $('#minutes-quality-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003e', function (data) {
+    socket_pc003e.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003e').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003e').text(data.TOTAL);
+        $('#minutes-shortage-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003e', function (data) {
+    socket_pc003e.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003e').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003e').text(data.TOTAL);
+        $('#minutes-dandori-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003e', function (data) {
+    socket_pc003e.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003e').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003e').text(data.TOTAL);
+        $('#minutes-henkaten-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003e', function (data) {
+    socket_pc003e.on('ls_other', function (data) {
         $('#frekuensi-others-pc003e').text(data.FREKUENSI);
-        $('#minutes-others-pc003e').text(data.TOTAL);
+        $('#minutes-others-pc003e').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003e', function (data) {
+    socket_pc003e.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003e').text(data.TOTAL);
     });
 
+    socket_pc003e.on('DATA_EFF', function (data) {
 
-    socket.on('data_eff_pc003e', function (data) {
         $('#eff-act1-pc003e').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003e').css("background", "#82C693");
@@ -4413,26 +4384,32 @@
         }
     });
 
-    //pc003f
+    
+    var socket_pc003f = io.connect('http://172.16.37.124:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003f_counter = 0;
-    socket.on('error_pc003f', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003f').text(' | PC003F');
-            $('#percentage-pc003f').text('DISPLAY');
-            $('#shift-pc003f').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003f.connected == false){
+        $('#workcenter-pc003f').text(' | PC003F');
+        $('#percentage-pc003f').text('DISPLAY');
+        $('#shift-pc003f').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003f.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003f', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003f_counter % 2 === 0) {
                     $('#half-unit-pc003f').css("background", "#EF484F");
@@ -4444,24 +4421,23 @@
                 }
                 ++pc003f_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003f').css("background", "#3d3d3d");
                 $('#half-unit-pc003f').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -4477,7 +4453,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -4571,6 +4546,10 @@
             $('.jam11-pc003f').text(jam11);
             $('.jam12-pc003f').text(jam12);
 
+
+            $('#modal-content-pc003f').show();
+            $('#modal-comment-pc003f').show();
+
             $('#ls-detail-pc003f').text(data.frekuensi);
             $('#status-detail-pc003f').text(status);
             $('#ot-pc003f').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -4591,12 +4570,16 @@
             $('#status-pc003f').text(status);
             $('#img-pc003f').html(img);
             $('#shift-pc003f').text(shift);
-            $('#percentage-pc003f').text(data.percentage_string);
+            $('#percentage-pc003f').text(data.percentage);
             $('#modal-title-pc003f').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003f').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003f').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003f').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003f').hide();
+            $('#modal-comment-pc003f').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003f').text(' | ' + data.chr_wcenter);
             $('#status-pc003f').text("");
@@ -4604,29 +4587,11 @@
             $('#ot-pc003f').text("");
             $('#percentage-pc003f').text('NO PROD');
             $('#modal-title-pc003f').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003f').text('-');
-            $('#tt-pc003f').text('-');
-            $('#actual-ct-pc003f').text('-');
-            $('#mp-pc003f').text('-');
-            $('#contact-pc003f').text('-');
-            $('#lastman-pc003f').text('-');
-            $('#target-pc003f').text('-');
-            $('#plan-ct-pc003f').text('-');
-            $('#plan-tt-pc003f').text('-');
-            $('#actual-pc003f').text('-');
-            $('#part-name-pc003f').text('-');
-            $('#part-no-pc003f').text('-');
-            $('#back-no-pc003f').text('-');
             $('#shift-pc003f').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003f').text('-');
-            $('#status-detail-pc003f').text('No Productivity');
-            $('#qty-ok-pc003f').text('0 pcs');
-            $('#qty-ng-pc003f').text('0 pcs');
-            $('#dandori-pc003f').text('');
         }
     });
 
-    socket.on('comment_pc003f', function (data) {
+    socket_pc003f.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003f').css('display', 'block');
             $('#comment-pc003f').html(data);
@@ -4634,43 +4599,43 @@
             $('#comment-header-pc003f').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003f', function (data) {
+    
+    socket_pc003f.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003f').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003f').text(data.TOTAL);
+        $('#minutes-breakdown-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003f', function (data) {
+    socket_pc003f.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003f').text(data.FREKUENSI);
-        $('#minutes-quality-pc003f').text(data.TOTAL);
+        $('#minutes-quality-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003f', function (data) {
+    socket_pc003f.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003f').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003f').text(data.TOTAL);
+        $('#minutes-shortage-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003f', function (data) {
+    socket_pc003f.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003f').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003f').text(data.TOTAL);
+        $('#minutes-dandori-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003f', function (data) {
+    socket_pc003f.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003f').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003f').text(data.TOTAL);
+        $('#minutes-henkaten-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003f', function (data) {
+    socket_pc003f.on('ls_other', function (data) {
         $('#frekuensi-others-pc003f').text(data.FREKUENSI);
-        $('#minutes-others-pc003f').text(data.TOTAL);
+        $('#minutes-others-pc003f').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003f', function (data) {
+    socket_pc003f.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003f').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pc003f', function (data) {
+    socket_pc003f.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pc003f').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003f').css("background", "#82C693");
@@ -4841,26 +4806,32 @@
         }
     });
 
-    //pc003g
+    
+    var socket_pc003g = io.connect('http://172.16.37.125:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003g_counter = 0;
-    socket.on('error_pc003g', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003g').text(' | PC003G');
-            $('#percentage-pc003g').text('DISPLAY');
-            $('#shift-pc003g').text('U N D E R M A I N T E N A N C E');
+    
+    if (socket_pc003g.connected == false){
+        $('#workcenter-pc003g').text(' | PC003G');
+        $('#percentage-pc003g').text('DISPLAY');
+        $('#shift-pc003g').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003g.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003g', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003g_counter % 2 === 0) {
                     $('#half-unit-pc003g').css("background", "#EF484F");
@@ -4872,24 +4843,23 @@
                 }
                 ++pc003g_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003g').css("background", "#3d3d3d");
                 $('#half-unit-pc003g').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -4905,7 +4875,6 @@
                     }
                 }
             }
-
 
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
@@ -4999,6 +4968,10 @@
             $('.jam11-pc003g').text(jam11);
             $('.jam12-pc003g').text(jam12);
 
+
+            $('#modal-content-pc003g').show();
+            $('#modal-comment-pc003g').show();
+
             $('#ls-detail-pc003g').text(data.frekuensi);
             $('#status-detail-pc003g').text(status);
             $('#ot-pc003g').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -5019,12 +4992,16 @@
             $('#status-pc003g').text(status);
             $('#img-pc003g').html(img);
             $('#shift-pc003g').text(shift);
-            $('#percentage-pc003g').text(data.percentage_string);
+            $('#percentage-pc003g').text(data.percentage);
             $('#modal-title-pc003g').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003g').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003g').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003g').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003g').hide();
+            $('#modal-comment-pc003g').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003g').text(' | ' + data.chr_wcenter);
             $('#status-pc003g').text("");
@@ -5032,29 +5009,11 @@
             $('#ot-pc003g').text("");
             $('#percentage-pc003g').text('NO PROD');
             $('#modal-title-pc003g').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003g').text('-');
-            $('#tt-pc003g').text('-');
-            $('#actual-ct-pc003g').text('-');
-            $('#mp-pc003g').text('-');
-            $('#contact-pc003g').text('-');
-            $('#lastman-pc003g').text('-');
-            $('#target-pc003g').text('-');
-            $('#plan-ct-pc003g').text('-');
-            $('#plan-tt-pc003g').text('-');
-            $('#actual-pc003g').text('-');
-            $('#part-name-pc003g').text('-');
-            $('#part-no-pc003g').text('-');
-            $('#back-no-pc003g').text('-');
             $('#shift-pc003g').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003g').text('-');
-            $('#status-detail-pc003g').text('No Productivity');
-            $('#qty-ok-pc003g').text('0 pcs');
-            $('#qty-ng-pc003g').text('0 pcs');
-            $('#dandori-pc003g').text('');
         }
     });
 
-    socket.on('comment_pc003g', function (data) {
+    socket_pc003g.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003g').css('display', 'block');
             $('#comment-pc003g').html(data);
@@ -5062,43 +5021,43 @@
             $('#comment-header-pc003g').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003g', function (data) {
+    
+    socket_pc003g.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003g').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003g').text(data.TOTAL);
+        $('#minutes-breakdown-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003g', function (data) {
+    socket_pc003g.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003g').text(data.FREKUENSI);
-        $('#minutes-quality-pc003g').text(data.TOTAL);
+        $('#minutes-quality-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003g', function (data) {
+    socket_pc003g.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003g').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003g').text(data.TOTAL);
+        $('#minutes-shortage-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003g', function (data) {
+    socket_pc003g.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003g').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003g').text(data.TOTAL);
+        $('#minutes-dandori-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003g', function (data) {
+    socket_pc003g.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003g').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003g').text(data.TOTAL);
+        $('#minutes-henkaten-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003g', function (data) {
+    socket_pc003g.on('ls_other', function (data) {
         $('#frekuensi-others-pc003g').text(data.FREKUENSI);
-        $('#minutes-others-pc003g').text(data.TOTAL);
+        $('#minutes-others-pc003g').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003g', function (data) {
+    socket_pc003g.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003g').text(data.TOTAL);
     });
 
+    socket_pc003g.on('DATA_EFF', function (data) {
 
-    socket.on('data_eff_pc003g', function (data) {
         $('#eff-act1-pc003g').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003g').css("background", "#82C693");
@@ -5269,26 +5228,32 @@
         }
     });
 
-    //pc003i
+    
+    var socket_pc003i = io.connect('http://172.16.37.123:8081');
+
+    var shift = '';
+    var img = '';
+    var status = '';
+    var line_stop = '';
     var pc003i_counter = 0;
-    socket.on('error_pc003i', function (data) {
-        if (data == 0) {
-            $('#workcenter-pc003i').text(' | PC003I');
-            $('#percentage-pc003i').text('DISPLAY');
-            $('#shift-pc003i').text('U N D E R M A I N T E N A N C E');
+
+    if (socket_pc003i.connected == false){
+        $('#workcenter-pc003i').text(' | PC003I');
+        $('#percentage-pc003i').text('DISPLAY');
+        $('#shift-pc003i').text('U N D E R M A I N T E N A N C E');
+    }
+    
+    socket_pc003i.on('display_data', function (data, data_eff) {
+
+    if (data.int_flg_panel === 1) {
+    
+        if (data.int_flg_longshift === 1) {
+            shift = data.chr_shift + ' (LONG SHIFT)';
+        } else {
+            shift = data.chr_shift + ' (NORMAL)';
         }
-    });
-    socket.on('data_pc003i', function (data) {
 
-        if (data.int_flg_panel === 1) {
-
-            if (data.int_flg_longshift === 1) {
-                shift = data.chr_shift + ' (LONG SHIFT)';
-            } else {
-                shift = data.chr_shift + ' (NORMAL)';
-            }
-
-            //LINE STOP
+        //LINE STOP
             if (data.int_flg_linestop === 1) {
                 if (pc003i_counter % 2 === 0) {
                     $('#half-unit-pc003i').css("background", "#EF484F");
@@ -5300,24 +5265,23 @@
                 }
                 ++pc003i_counter;
 
-                status = 'LINE STOP - ' + data.chr_losstime + ' (' + data.frekuensi + ')';
+                status = 'LINE STOP - ' + data.chr_losstime;
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                 } else {
                     img = '<img src="img/cross.png"/>';
                 }
-
             } else {
                 $('#half-unit-pc003i').css("background", "#3d3d3d");
                 $('#half-unit-pc003i').css("background-image", "url('../img/sep-half.png')");
 
-                if (data.percentage >= 90) {
+                if (data.percent >= 90) {
                     img = '<img src="img/round.png"/>';
                     status = 'NORMAL';
-                } else if (data.percentage >= 80 && data.percentage < 90) {
+                } else if (data.percent >= 80 && data.percent < 90) {
                     img = '<img src="img/triangle.png"/>';
                     if (data.chr_message === '' || data.chr_message === null) {
                         status = 'NO RECOVERY';
@@ -5334,7 +5298,6 @@
                 }
             }
 
-            
             var jam_mulai = data.chr_jam_masuk;
             jam_mulai = jam_mulai.substring(0,2);
             jam_mulai = parseInt(jam_mulai); 
@@ -5427,6 +5390,10 @@
             $('.jam11-pc003i').text(jam11);
             $('.jam12-pc003i').text(jam12);
 
+
+            $('#modal-content-pc003i').show();
+            $('#modal-comment-pc003i').show();
+
             $('#ls-detail-pc003i').text(data.frekuensi);
             $('#status-detail-pc003i').text(status);
             $('#ot-pc003i').text('CT : ' + data.int_cycle_time + ' s' + ' | TT : ' + data.int_tt + ' s' + ' | OVERTIME : ' + data.ot + ' hour(s)');
@@ -5447,12 +5414,16 @@
             $('#status-pc003i').text(status);
             $('#img-pc003i').html(img);
             $('#shift-pc003i').text(shift);
-            $('#percentage-pc003i').text(data.percentage_string);
+            $('#percentage-pc003i').text(data.percentage);
             $('#modal-title-pc003i').text('DETAIL ' + data.chr_wcenter);
             $('#qty-ok-pc003i').text(data.int_total_pos + ' pcs');
             $('#qty-ng-pc003i').text(data.int_total_pos + ' pcs');
             $('#dandori-pc003i').text(data.int_dandori_standard);
         } else {
+            
+            $('#modal-content-pc003i').hide();
+            $('#modal-comment-pc003i').hide();
+
             img = '<img src="img/sep-half.png"/>';
             $('#workcenter-pc003i').text(' | ' + data.chr_wcenter);
             $('#status-pc003i').text("");
@@ -5460,29 +5431,11 @@
             $('#ot-pc003i').text("");
             $('#percentage-pc003i').text('NO PROD');
             $('#modal-title-pc003i').text('DETAIL ' + data.chr_wcenter);
-            $('#ct-pc003i').text('-');
-            $('#tt-pc003i').text('-');
-            $('#actual-ct-pc003i').text('-');
-            $('#mp-pc003i').text('-');
-            $('#contact-pc003i').text('-');
-            $('#lastman-pc003i').text('-');
-            $('#target-pc003i').text('-');
-            $('#plan-ct-pc003i').text('-');
-            $('#plan-tt-pc003i').text('-');
-            $('#actual-pc003i').text('-');
-            $('#part-name-pc003i').text('-');
-            $('#part-no-pc003i').text('-');
-            $('#back-no-pc003i').text('-');
             $('#shift-pc003i').text('N O  P R O D U C T I V I T Y');
-            $('#ls-detail-pc003i').text('-');
-            $('#status-detail-pc003i').text('No Productivity');
-            $('#qty-ok-pc003i').text('0 pcs');
-            $('#qty-ng-pc003i').text('0 pcs');
-            $('#dandori-pc003i').text('');
         }
     });
 
-    socket.on('comment_pc003i', function (data) {
+    socket_pc003i.on('comment', function (data) {
         if (data) {
             $('#comment-header-pc003i').css('display', 'block');
             $('#comment-pc003i').html(data);
@@ -5490,43 +5443,43 @@
             $('#comment-header-pc003i').css('display', 'none');
         }
     });
-
-    socket.on('ls_breakdown_pc003i', function (data) {
+    
+    socket_pc003i.on('ls_breakdown', function (data) {
         $('#frekuensi-breakdown-pc003i').text(data.FREKUENSI);
-        $('#minutes-breakdown-pc003i').text(data.TOTAL);
+        $('#minutes-breakdown-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_quality_pc003i', function (data) {
+    socket_pc003i.on('ls_quality', function (data) {
         $('#frekuensi-quality-pc003i').text(data.FREKUENSI);
-        $('#minutes-quality-pc003i').text(data.TOTAL);
+        $('#minutes-quality-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_shortage_pc003i', function (data) {
+    socket_pc003i.on('ls_shortage', function (data) {
         $('#frekuensi-shortage-pc003i').text(data.FREKUENSI);
-        $('#minutes-shortage-pc003i').text(data.TOTAL);
+        $('#minutes-shortage-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_dandori_pc003i', function (data) {
+    socket_pc003i.on('ls_dandori', function (data) {
         $('#frekuensi-dandori-pc003i').text(data.FREKUENSI);
-        $('#minutes-dandori-pc003i').text(data.TOTAL);
+        $('#minutes-dandori-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_henkaten_pc003i', function (data) {
+    socket_pc003i.on('ls_henkaten', function (data) {
         $('#frekuensi-henkaten-pc003i').text(data.FREKUENSI);
-        $('#minutes-henkaten-pc003i').text(data.TOTAL);
+        $('#minutes-henkaten-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_other_pc003i', function (data) {
+    socket_pc003i.on('ls_other', function (data) {
         $('#frekuensi-others-pc003i').text(data.FREKUENSI);
-        $('#minutes-others-pc003i').text(data.TOTAL);
+        $('#minutes-others-pc003i').text(data.INT_TOTAL);
     });
 
-    socket.on('ls_total_pc003i', function (data) {
+    socket_pc003i.on('TOTAL_LS', function (data) {
         $('#minutes-total-pc003i').text(data.TOTAL);
     });
 
-    
-    socket.on('data_eff_pc003i', function (data) {
+    socket_pc003i.on('DATA_EFF', function (data) {
+
         $('#eff-act1-pc003i').text(data.INT_ACT1);
         if(data.INT_ACT1 >= 90){
             $('#eff-act1-pc003i').css("background", "#82C693");
@@ -5696,7 +5649,7 @@
             $('#eff-act12-pc003i').css("color", "#FFFFFF");
         }
     });
-    
+
     var today = new Date();
     var dd = today.getDate();
     var mm = today.getMonth()+1; 

@@ -19,16 +19,15 @@
     <body class="body-layout">
 
             <script src="/socket.io/socket.io.js"></script>
-            <script src="https://code.jquery.com/jquery-1.11.1.js"></script>
 
             <script>
                 $(function () {
 
-                    var socket = io.connect('http://172.16.38.9:8081');
+                        var socket_subassy = io.connect('http://172.16.38.9:8081');
 
-                        socket.on('ls_detail', function(data){
+                        socket_subassy.on('ls_detail', function(data){
 
-                            if(data[0].INT_FLG_LS == 0){ 
+                            if(data[0].INT_FLG_LS == 0){
                                 $('#tr-0').hide();
                             }else{
                                 $('#tr-0').show();
@@ -485,19 +484,20 @@
         <!-- HEADER -->
         <div class="navbar-nav navbar-inverse navbar-fixed-top">
             <div class="container">
-                <div class="navbar-header" >
-                    <a class="navbar-brand"  href="#"><img src="img/logo30.png" alt=""></a>
-                </div> 
-                <ul class="nav navbar-brand">
-                    <li >
-                        <label style="color:white;">LINE STOP MONITORING - SUB ASSY</label>
-                    </li>
-                </ul>
-                <ul class="nav navbar-brand-clock">
-                    <li >
-                        <label id='clock'></label>
-                    </li>
-                </ul>
+                <table style="width:100%;height:60px;">
+                    <tr>
+                        <td style="text-align:left;width:33%;">
+                            <img width=50% src="img/logo30.png" alt="loggo-aisin"></img>
+                        </td>
+                        <td style="text-align:center;width:33%;">
+                            <label style='color:#FFFFFF;font-weight:600;font-size: 1.6em;letter-spacing: 3px;'>LEMMON - SUBASSY</label>
+                        </td>
+                        <td style="text-align:right;width:33%;">
+                            <label style='color:rgb(206, 206, 206);font-size: 1.6em;' id='clock'><i class="icon-home icon-white"></i></label>  
+                            <!--<img width=40% src="img/aisingroup.png" alt="">-->
+                        </td>
+                    </tr>
+                </table>
             </div>
         </div>
 
@@ -628,30 +628,19 @@
                 </tbody>
         </table>
 
-        <div style="width:300px; height:100px; color:#262626;  position: fixed; z-index: 10; bottom: 0px; left: 0px; height: 120px;">
-            <div class="col-sm-6 col-lg-12">
-                <div style="height:110px;width:450px;background: white;padding:5px;position: absolute;">
-                    <span style="font-weight: 800;font-size: 1.5em;margin-left:10px;">L E G E N D S</span>
-                    <table style="width:100%;">
-                        <tr style="border-style: solid;border-width: 10px;border-color: white;">
-                            <td style="background:#FEFE00;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
-                            <td style="text-align:right;font-weight:600;width:30%;">STAND BY</td>
-                            <td style="width:5%"></td>
-                            <td style="background:#036BC4;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
-                            <td style="text-align:right;font-weight:600;width:30%;">ON REPAIR</td>
-                        </tr>
-                        
-                        <tr style="border-style: solid;border-width: 10px;border-color: white;">
-                            <td style="background:#EF484F;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
-                            <td style="text-align:right;font-weight:600;width:30%;">NEED FOLLOW UP</td>
-                            <td style="width:5%"></td>
-                            <td style="background:#A72185;width:20%;border-style: solid;border-width: 0px;border-color: white;"></td>
-                            <td style="text-align:right;font-weight:600;width:30%;">> 2 HOURS</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>	
-        </div>
+         <footer>
+            <div class="col-md-2" style="background-color: #222222;border-color: #080808;;width:100%;bottom:0px;height:40px;position:fixed;z-index:5;padding-top:10px;">
+              <table style="font-size:0.8em;text-align:center;font-weight:600;margin-left:25%;margin-right:25%;width:50%;">
+                  <td style="background:#FEFE00;color:#222222;height:15px;width:20%;letter-spacing: 2px;">STAND BY</td>
+  
+                  <td style="background:#036BC4;height:15px;width:20%;letter-spacing: 2px;">ON REPAIR</td>
+  
+                  <td style="background:#EF484F;height:15px;width:20%;letter-spacing: 2px;">NEED FOLLOW UP</td>
+  
+                  <td style="background:#A72185;height:15px;width:20%;letter-spacing: 2px;">> 2 HOURS</td>
+              </table>
+          </div> 
+      </footer>
 
         <!-- <div class='modal fade' id='1' tabindex='-1' role='dialog' aria-labelledby='myModalLabel' aria-hidden='true' >
             <div class='modal-dialog'>    
