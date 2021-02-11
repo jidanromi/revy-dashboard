@@ -1,0 +1,995 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Dashboard Production</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="">
+        <meta name="author" content="loop3r">
+
+        <link href="css/bootstrap.css" rel="stylesheet">
+        <link href="css/main.css" rel="stylesheet">
+        <link href="css/font-style.css" rel="stylesheet">
+        <link href="css/my-slider.css" rel="stylesheet"/>
+        <link rel="shortcut icon" type="image/png" href="img/icon.png"/>
+
+        <script type="text/javascript" src="js/jquery-latest.js"></script>
+        <script type="text/javascript" src="js/bootstrap.js"></script>
+        <script type="text/javascript" src="js/ism-2.2.min.js"></script>
+        <script type="text/javascript" src="js/video_streamer.js"></script>
+        <script type="text/javascript" src="js/mqttws31.min.js"></script>
+        <script type="text/javascript" src="line/stamping_manual.js"></script>
+        <script type="text/javascript" src="js/raphael-min.js"></script>
+        <script type="text/javascript" src="js/justgage.min.js"></script>
+        
+        <style type="text/css">
+            body {
+                padding-top: 80px;
+            }
+            .dropbtn {
+                background-color: #252525;
+                color: #9A9791;
+                padding: 15px;
+                font-size: 15px;
+                border: none;
+                cursor: pointer;
+            }
+            .dropbtn:hover, .dropbtn:focus {
+                color: white;
+                outline: none;
+            }
+            .dropdown {
+                position: relative;
+                display: inline-block;
+            }
+            .dropdown-content {
+                display: none;
+                position: absolute;
+                background-color: #ffffff;
+                min-width: 160px;
+                overflow: auto;
+                box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+                z-index: 1;
+            }
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+            .show {
+                display:block;
+            }
+            .dropdown a:hover {
+                background-color: #f1f1f1;
+            }
+            .gauge {
+                width:120px; 
+                height:80px;
+                display: inline-block;
+            }
+        </style>
+
+    </head>
+    <body>
+
+        <script>
+            /* When the user clicks on the button, 
+            toggle between hiding and showing the dropdown content */
+            function myFunction_doorframe() {
+                document.getElementById("doorframe_dd").classList.toggle("show");
+            }
+
+            function myFunction() {
+                document.getElementById("Stamping_dd").classList.toggle("show");
+            }
+            
+            function myFunction_injection() {
+                document.getElementById("Injection_dd").classList.toggle("show");
+            }
+            
+            // Close the dropdown if the user clicks outside of it
+            window.onclick = function(event) {
+              if (!event.target.matches('.dropbtn')) {
+            
+                var dropdowns = document.getElementsByClassName("dropdown-content");
+                var i;
+                for (i = 0; i < dropdowns.length; i++) {
+                  var openDropdown = dropdowns[i];
+                  if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                  }
+                }
+              }
+            }
+        </script>
+
+        <!-- NAVIGATION MENU -->
+
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="http://192.168.0.231/AIS_PP/index.php"><img src="img/logo30.png" alt=""></a>
+                </div> 
+                <div class="navbar-collapse collapse">
+                    <ul class="nav navbar-nav">
+                        <li><a href="/unitparts"><i class="icon-home icon-white"></i> Unit Parts</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <div class="dropdown">
+                            <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                            <div id="doorframe_dd" class="dropdown-content">
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                            <div id="Injection_dd" class="dropdown-content">
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i> Injection 70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> Injection 280T</a></li>
+                                <li><a href="/injection"><i class="icon-th icon-white"></i> Injection 650T</a></li>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button style="background:black;color:white;"  onclick="myFunction()" class="dropbtn">Stamping</button>
+                            <div id="Stamping_dd" class="dropdown-content">
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i> Stamping C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i> Stamping K-Type</a></li>
+                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/stamping_manual"><i class="icon-th icon-white"></i> Stamping Manual</a></li>
+                            </div>
+                        </div>
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- container -->
+        <div class="container">
+
+            <div class="row">
+            
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-PR007C" data-toggle="modal" class="half-unit" id="half-unit-PR007C">
+                        <dtitle id="ot"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-PR007C"></span><bold id="percentage-PR007C"></bold><span id="line-PR007C">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-PR007C"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-PR007C"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-PR008B" data-toggle="modal" class="half-unit" id="half-unit-PR008B">
+                        <dtitle id="ot"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-PR008B"></span><bold id="percentage-PR008B"></bold><span id="line-PR008B">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-PR008B"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-PR008B"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-3 col-lg-3">
+                    <div href="#myModal-PR009B" data-toggle="modal" class="half-unit" id="half-unit-PR009B">
+                        <dtitle id="ot"></dtitle>
+                        <hr>
+                        <div class="cont">
+                            <p><span id="img-PR009B"></span><bold id="percentage-PR009B"></bold><span id="line-PR009B">Loading...</span></p>
+                            <div class="text">              
+                                <p class="overtime" id="shift-PR009B"></p>                       
+                            </div>
+                            <marquee><span class="message" id="status-PR009B"></span></marquee>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+        <div class="popup">
+                
+            <div class="modal fade" id="myModal-PR007C" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-PR007C"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-PR007C">        
+                                <input type='hidden' id='flg-panel-PR007C' value=0 >
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-PR007C' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;"><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-PR007C"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-PR007C"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-PR007C" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-PR007C" ></a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td><div id="oee_PR007C" class='gauge'></div></td>
+                                            <td><div id="availability_PR007C" class='gauge'></div></td>
+                                            <td><div id="productivity_PR007C"  class='gauge'></div></td>
+                                            <td><div id="quality_PR007C"  class='gauge'></div></td>
+                                        </tr>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-PR007C"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                        <tr>
+                                            <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                            <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="plan-tt-PR007C"></label></td>
+                                            <td colspan="2"><label id="plan-ct-PR007C"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Takt Time</td>
+                                            <td colspan="2">Cycle Time</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="tt-PR007C"></label></td>
+                                            <td colspan="2"><label id="ct-PR007C"></label></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-PR007C"></label></td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-PR007C"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-PR007C"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-PR007C"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-PR007C"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-PR007C"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-PR007C"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-PR007C"></label>
+                                                    <label id="minutes-total-PR007C"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-PR007C"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-PR007C"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-PR007C"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-PR007C" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>                                                            
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-PR007C"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-PR007C" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-PR007C" class="btn btn-primary" >Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-PR008B" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-PR008B"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-PR008B">        
+                                <input type='hidden' id='flg-panel-PR008B' value=0 >
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-PR008B' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;"><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-PR008B"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-PR008B"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-PR008B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-PR008B" ></a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td><div id="oee_PR008B" class='gauge'></div></td>
+                                            <td><div id="availability_PR008B" class='gauge'></div></td>
+                                            <td><div id="productivity_PR008B"  class='gauge'></div></td>
+                                            <td><div id="quality_PR008B"  class='gauge'></div></td>
+                                        </tr>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-PR008B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                        <tr>
+                                            <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                            <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="plan-tt-PR008B"></label></td>
+                                            <td colspan="2"><label id="plan-ct-PR008B"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Takt Time</td>
+                                            <td colspan="2">Cycle Time</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="tt-PR008B"></label></td>
+                                            <td colspan="2"><label id="ct-PR008B"></label></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-PR008B"></label></td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-PR008B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-PR008B"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-PR008B"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-PR008B"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-PR008B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-PR008B"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-PR008B"></label>
+                                                    <label id="minutes-total-PR008B"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-PR008B"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-PR008B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-PR008B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-PR008B" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>                                                            
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-PR008B"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-PR008B" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-PR008B" class="btn btn-primary" >Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-PR009B" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-PR009B"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-PR009B">        
+                                <input type='hidden' id='flg-panel-PR009B' value=0 >
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-PR009B' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;"><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-PR009B"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-PR009B"></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-PR009B" ></a></td>
+                                                <td style="width:40px;border-top:0px solid #000;" ><a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-PR009B" ></a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td><div id="oee_PR009B" class='gauge'></div></td>
+                                            <td><div id="availability_PR009B" class='gauge'></div></td>
+                                            <td><div id="productivity_PR009B"  class='gauge'></div></td>
+                                            <td><div id="quality_PR009B"  class='gauge'></div></td>
+                                        </tr>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-PR009B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                        <tr>
+                                            <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                            <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="plan-tt-PR009B"></label></td>
+                                            <td colspan="2"><label id="plan-ct-PR009B"></label></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">Takt Time</td>
+                                            <td colspan="2">Cycle Time</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2"><label id="tt-PR009B"></label></td>
+                                            <td colspan="2"><label id="ct-PR009B"></label></td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-PR009B"></label></td>
+                                            </tr>
+                                            
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-PR009B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                    <td style="text-align:center;"><label id="frekuensi-henkaten-PR009B"></label></td>
+                                                    <td style="text-align:center;"><label id="minutes-henkaten-PR009B"></label></td>
+                                                </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-PR009B"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-PR009B"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-PR009B"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-PR009B"></label>
+                                                    <label id="minutes-total-PR009B"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-PR009B"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td >Part Name</td>
+                                                <td><label id="part-name-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-PR009B"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-PR009B"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+            
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-PR009B" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>                                                            
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-PR009B"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-PR009B" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-PR009B" class="btn btn-primary" >Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="popup">
+            <div class="modal fade" id="myModal-video" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style='z-index: 2040;'>
+                <div class="modal-dialog-cctv">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-vid"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <video id="video-player" preload="none" width=100% controls="controls" controlsList="nodownload" autoplay>
+                                <source id="video-source" type="video/mp4" >
+                            </video>
+                            <span style='font-weight:600;' id="modal-caption-vid"></span>&bull;<span style='font-weight:200;font-style:italic;color:#6d6d6d;' id="modal-caption-vid-detail"></span>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+    </div> 
+    <!-- /container -->
+
+    <div id="footerwrap">
+        <div class="col-sm-6 col-lg-12">
+            <p>Revy Version 1.1 &copy; 2020 &#8212; Developed By MIS</p>  
+        </div>	
+    </div>
+
+    
+</body>
+</html>
