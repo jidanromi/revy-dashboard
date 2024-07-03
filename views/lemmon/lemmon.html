@@ -1,91 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8">
-        <title>LEMMON - Line Stop Machine Monitoring</title> 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="lemmon">
-        <meta name="author" content="loop3r">
-        <script type="text/javascript" src="js/jquery-latest.js"></script>
-        <script type="text/javascript" src="js/bootstrap.js"></script>
-        <script type="text/javascript" src="js/ism-2.2.min.js"></script>
-        <link href="css/table/bootstrap.css" type="text/css" rel="stylesheet">
-        <link href="css/table/main.css" rel="stylesheet" type="text/css" >
-        <link rel="shortcut icon" type="image/png" href="img/icon-lemmon.png"/>
-    </head>
-    <body class="body-layout">
-        <script type="text/javascript" src="/socket.io/socket.io.js"></script>
-        <script>
-            $(function () {
-                var socket = io.connect('');
-                socket.on('LINESTOP/DETAIL', function(data){
-                    $('#data-linestop').html(data);
-                });
-            });
-        </script>
+  <head>
+    <meta charset="utf-8" />
+    <title>Lemmon Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="lemmon" />
+    <meta name="author" content="loop3r" />
+    <link rel="shortcut icon" type="image/png" href="img/icon-lemmon.png" />
 
-        <div class="navbar-nav navbar-inverse navbar-fixed-top">
-            <div class="container">
-                <table style="width:100%;height:60px;">
-                    <tr>
-                        <td style="text-align:left;width:33%;">
-                            <img width=50% src="img/logo30.png" alt="loggo-aisin"></img>
-                        </td>
-                        <td style="text-align:center;width:33%;">
-                            <label style='color:#FFFFFF;font-weight:600;font-size: 1.6em;letter-spacing: 3px;'>LEMMON</label>
-                        </td>
-                        <td style="text-align:right;width:33%;">
-                            <label style='color:rgb(206, 206, 206);font-size: 1.6em;' id='clock'><i class="icon-home icon-white"></i></label>  
-                        </td>
-                    </tr>
-                </table>
-            </div>
+    <link href="css/bootstrap.css" type="text/css" rel="stylesheet" />
+    <link href="css/dashboard.css" type="text/css" rel="stylesheet" />
+
+    <script src="js/jquery.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      var socket = io.connect();
+      socket.on("LINESTOP/DETAIL", function (data) {
+        $("#data-linestop").html(data);
+      });
+    </script>
+  </head>
+
+  <body>
+    <header>
+      <div class="navbar-fixed-top">
+        <div class="container">
+          <table style="width: 100%">
+            <tr>
+              <td style="text-align: left; width: 30%">
+                <img
+                  src="img/aisin-loggo.svg"
+                  style="max-width: 80%"
+                  alt="loggo-aisin"
+                />
+              </td>
+              <td style="text-align: center"><h1>LEMMON</h1></td>
+              <td style="text-align: right; width: 30%">
+                <h2 id="date"></h2>
+              </td>
+            </tr>
+          </table>
         </div>
+      </div>
+    </header>
 
-        <table class="container-table" id="table-ls" style="margin-top:70px;font-size: 0.8em;">
-            <thead>
-                <tr>
-                    <th class='grey'>Work Center</th>
-                    <th class='grey'>Start Time</th>
-                    <th class='grey'>Problem</th>
-                    <th class='grey'>Duration</th>
-                    <th class='grey'>Followed Up By</th>
-                </tr>
-            </thead>
-            <tbody id='data-linestop'>
-            </tbody>
-        </table>
+    <div style="padding-top: 70px"></div>
 
-        <footer>
-            <div class="col-md-2" style="background-color: #222222;border-color: #080808;;width:100%;bottom:0px;height:40px;position:fixed;z-index:5;padding-top:10px;">
-                <table style="font-size:0.8em;text-align:center;font-weight:600;margin-left:25%;margin-right:25%;width:50%;">
-                    <td style="background:#FEFE00;color:#222222;height:15px;width:20%;letter-spacing: 2Px;">STAND BY</td>
-                    <td style="background:#036BC4;height:15px;width:20%;letter-spacing: 2Px;">ON REPAIR</td>
-                    <td style="background:#EF484F;height:15px;width:20%;letter-spacing: 2Px;">NEED FOLLOW UP</td>
-                    <td style="background:#A72185;height:15px;width:20%;letter-spacing: 2Px;">> 2 HOURS</td>
-                </table>
-            </div> 
-        </footer>
-    </body>
+    <table cellspacing="0" cellpadding="0" class="container-table">
+      <thead>
+        <tr>
+          <th class="grey">LINE</th>
+          <th class="grey">START AT</th>
+          <th class="grey">LS</th>
+          <th class="grey">DURATION</th>
+          <th class="grey">FOLLOWUP BY</th>
+        </tr>
+      </thead>
+      <tbody id="data-linestop"></tbody>
+    </table>
+  </body>
+  <footer>
+    <div class="footer-flex">
+      <div style="background: #f4b617; padding: 5px 0 5px 0">
+        <span>Stand By</span>
+      </div>
+      <div style="background: #036bc4; padding: 5px 0 5px 0">
+        <span>On Repair</span>
+      </div>
+      <div style="background: #ef484f; padding: 5px 0 5px 0">
+        <span>Need Followup</span>
+      </div>
+      <div style="background: #c106fa; padding: 5px 0 5px 0">
+        <span>> 2 Hours</span>
+      </div>
+    </div>
+  </footer>
 </html>
 
 <script>
+  startTime();
 
-startTime();
-
-function startTime() {
+  function startTime() {
     var today = new Date();
+    var year = today.getFullYear();
+    var month = today.getMonth();
+
+    month = parseInt(month) + 1;
+
+    if (month < 10) {
+      month = "0" + month;
+    }
+    var date = today.getDate();
+    if (date < 10) {
+      date = "0" + date;
+    }
     var h = today.getHours();
     var m = today.getMinutes();
     var s = today.getSeconds();
+    if (h < 10) {
+      h = "0" + h;
+    }
     if (m < 10) {
-        m = "0" + m;
-    };
+      m = "0" + m;
+    }
     if (s < 10) {
-        s = "0" + s;
-    };
-    $('#clock').html(h + ":" + m + ":" + s);
+      s = "0" + s;
+    }
+    //year + "-" + month + "-" + date + " ~ " +
+    $("#date").html(h + ":" + m + ":" + s);
     var t = setTimeout(startTime, 500);
-}
-
+  }
 </script>

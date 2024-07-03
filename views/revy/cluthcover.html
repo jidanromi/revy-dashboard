@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Dashboard Production</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <meta name="author" content="loop3r" />
+    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <link href="css/main.css" rel="stylesheet" />
+    <link href="css/font-style.css" rel="stylesheet" />
+    <link href="css/timeline.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="js/jquery-latest.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script type="text/javascript" src="js/video_streamer.js"></script>
+    <script type="text/javascript" src="js/mqttws31.min.js"></script>
+    <script type="text/javascript" src="line/cluthcover.js"></script>
+    <script type="text/javascript" src="js/raphael-min.js"></script>
+    <script type="text/javascript" src="js/justgage.min.js"></script>
+
+    <style type="text/css">
+      body {
+        padding-top: 70px;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <div class="navbar-nav navbar-inverse navbar-fixed-top">
+      <div class="container">
+        <div class="navbar-header">
+          <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <div class="dropdown">
+              <button
+                style="background:#1d1d1d; color:whitesmoke;"
+                onclick="unitPartDropDown()"
+                class="dropbtn"
+              >
+                Unit Part
+              </button>
+              <div id="unitpart_dd" class="dropdown-content">
+                <li style="background:whitesmoke;color:#2d2d2d;">
+                  <a href="/cluthcover"
+                    ><i class="icon-th icon-white"></i>Cluth Cover</a
+                  >
+                </li>
+                <li>
+                  <a href="/cluthdisk"
+                    ><i class="icon-th icon-white"></i>Cluth Disk</a
+                  >
+                </li>
+                <li>
+                  <a href="/"
+                    ><i class="icon-th icon-white"></i>Imani & Hybrid</a
+                  >
+                </li>
+              </div>
+            </div>
+            <li>
+              <a href="/bodyparts"
+                ><i class="icon-folder-open icon-white"></i> Body Parts</a
+              >
+            </li>
+            <li>
+              <a href="/doorlock"
+                ><i class="icon-th icon-white"></i> Door Lock</a
+              >
+            </li>
+            <div class="dropdown">
+              <button onclick="myFunction_doorframe()" class="dropbtn">
+                Door Frame
+              </button>
+              <div id="doorframe_dd" class="dropdown-content">
+                <li>
+                  <a href="/doorframe"
+                    ><i class="icon-th icon-white"></i>Assembly</a
+                  >
+                </li>
+                <li>
+                  <a href="/welding_doorframe"
+                    ><i class="icon-th icon-white"></i>Welding</a
+                  >
+                </li>
+                <li>
+                  <a href="/rollforming"
+                    ><i class="icon-th icon-white"></i>Rollforming</a
+                  >
+                </li>
+              </div>
+            </div>
+            <div class="dropdown">
+              <button onclick="myFunction_injection()" class="dropbtn">
+                Injection
+              </button>
+              <div id="Injection_dd" class="dropdown-content">
+                <li>
+                  <a href="/injection70"
+                    ><i class="icon-th icon-white"></i>70T</a
+                  >
+                </li>
+                <li>
+                  <a href="/injection280"
+                    ><i class="icon-th icon-white"></i> 280T</a
+                  >
+                </li>
+                <li>
+                  <a href="/injection"
+                    ><i class="icon-th icon-white"></i>650T</a
+                  >
+                </li>
+              </div>
+            </div>
+            <div class="dropdown">
+              <button onclick="myFunction()" class="dropbtn">Stamping</button>
+              <div id="Stamping_dd" class="dropdown-content">
+                <li>
+                  <a href="/stamping_ctype"
+                    ><i class="icon-th icon-white"></i>C-Type</a
+                  >
+                </li>
+                <li>
+                  <a href="/stamping_ktype"
+                    ><i class="icon-th icon-white"></i>K-Type</a
+                  >
+                </li>
+                <li>
+                  <a href="/stamping_manual"
+                    ><i class="icon-th icon-white"></i>Manual</a
+                  >
+                </li>
+              </div>
+            </div>
+            <li>
+              <a href="/manufacture"
+                ><i class="icon-th icon-white"></i> Manufacture</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCC01"
+            data-toggle="modal"
+            onclick="myFunction()"
+            class="half-unit"
+            id="half-unit-ASCC01"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCC01"></span>
+                <bold id="percentage-ASCC01"></bold
+                ><span id="line-ASCC01">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCC01"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCC01"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCC02"
+            data-toggle="modal"
+            class="half-unit"
+            id="half-unit-ASCC02"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCC02"></span>
+                <bold id="percentage-ASCC02"></bold
+                ><span id="line-ASCC02">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCC02"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCC02"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCC03"
+            data-toggle="modal"
+            class="half-unit"
+            id="half-unit-ASCC03"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCC03"></span>
+                <bold id="percentage-ASCC03"></bold
+                ><span id="line-ASCC03">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCC03"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCC03"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCC04"
+            data-toggle="modal"
+            class="half-unit"
+            id="half-unit-ASCC04"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCC04"></span>
+                <bold id="percentage-ASCC04"></bold
+                ><span id="line-ASCC04">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCC04"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCC04"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCC05"
+            data-toggle="modal"
+            class="half-unit"
+            id="half-unit-ASCC05"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCC05"></span>
+                <bold id="percentage-ASCC05"></bold
+                ><span id="line-ASCC05">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCC05"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCC05"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-3 col-lg-3">
+          <div
+            href="#myModal-ASCH01"
+            data-toggle="modal"
+            class="half-unit"
+            id="half-unit-ASCH01"
+          >
+            <dtitle id="ot"></dtitle>
+            <hr />
+            <div class="cont">
+              <p>
+                <span id="img-ASCH01"></span>
+                <bold id="percentage-ASCH01"></bold
+                ><span id="line-ASCH01">Loading...</span>
+              </p>
+              <div class="text">
+                <p class="overtime" id="shift-ASCH01"></p>
+              </div>
+              <marquee
+                ><span class="message" id="status-ASCH01"></span
+              ></marquee>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup">
+        <div
+          class="modal fade"
+          id="myModal-ASCC01"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCC01"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCC01">
+                  <input type="hidden" id="flg-panel-ASCC01" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCC01"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCC01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCC01"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCC01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCC01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCC01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCC01" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCC01"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCC01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCC01"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCC01"></label></td>
+                          <td colspan="2"><label id="ct-ASCC01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCC01"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCC01"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCC01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCC01"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCC01"></label>
+                            <label id="minutes-total-ASCC01"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCC01"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCC01"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCC01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCC01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCC01"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCC01"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCC01"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCC01"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="myModal-ASCC02"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCC02"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCC02">
+                  <input type="hidden" id="flg-panel-ASCC02" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCC02"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCC02"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCC02"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCC02" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCC02" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCC02" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCC02" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCC02"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCC02"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCC02"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCC02"></label></td>
+                          <td colspan="2"><label id="ct-ASCC02"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCC02"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCC02"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCC02"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCC02"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCC02"></label>
+                            <label id="minutes-total-ASCC02"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCC02"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCC02"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCC02"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCC02"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCC02"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCC02"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCC02"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCC02"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="myModal-ASCC03"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCC03"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCC03">
+                  <input type="hidden" id="flg-panel-ASCC03" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCC03"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCC03"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCC03"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCC03" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCC03" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCC03" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCC03" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCC03"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCC03"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCC03"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCC03"></label></td>
+                          <td colspan="2"><label id="ct-ASCC03"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCC03"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCC03"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCC03"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCC03"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCC03"></label>
+                            <label id="minutes-total-ASCC03"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCC03"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCC03"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCC03"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCC03"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCC03"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCC03"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCC03"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCC03"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="myModal-ASCC04"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCC04"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCC04">
+                  <input type="hidden" id="flg-panel-ASCC04" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCC04"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCC04"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCC04"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCC04" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCC04" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCC04" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCC04" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCC04"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCC04"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCC04"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCC04"></label></td>
+                          <td colspan="2"><label id="ct-ASCC04"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCC04"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCC04"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCC04"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCC04"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCC04"></label>
+                            <label id="minutes-total-ASCC04"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCC04"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCC04"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCC04"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCC04"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCC04"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCC04"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCC04"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCC04"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="myModal-ASCC05"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCC05"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCC05">
+                  <input type="hidden" id="flg-panel-ASCC05" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCC05"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCC05"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCC05"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCC05" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCC05" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCC05" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCC05" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCC05"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCC05"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCC05"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCC05"></label></td>
+                          <td colspan="2"><label id="ct-ASCC05"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCC05"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCC05"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCC05"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCC05"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCC05"></label>
+                            <label id="minutes-total-ASCC05"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCC05"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCC05"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCC05"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCC05"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCC05"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCC05"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCC05"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCC05"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="myModal-ASCH01"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-ASCH01"></h4>
+              </div>
+              <div class="modal-body">
+                <div class="form-group" id="modal-content-ASCH01">
+                  <input type="hidden" id="flg-panel-ASCH01" value="0" />
+                  <!--VIDEO-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: 10px">
+                    <table class="table display" width="100%">
+                      <tbody>
+                        <tr style="background: #4b4b4b; color: #fff">
+                          <th style="border-top: 0px solid #000" colspan="12">
+                            <img src="img/play.png" width="20" /> Live Streaming
+                            & Playback
+                          </th>
+                        </tr>
+                        <tr>
+                          <td
+                            style="border-top: 0px solid #000; padding: 0px"
+                            colspan="12"
+                          >
+                            <img
+                              alt="video not founded"
+                              id="live-video-ASCH01"
+                              width="100%"
+                            />
+                          </td>
+                        </tr>
+                        <tr
+                          style="
+                            background: #4b4b4b;
+                            color: #fff;
+                            text-align: center;
+                            font-weight: 600;
+                          "
+                        >
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam1-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam2-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam3-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam4-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam5-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam6-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam7-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam8-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam9-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam10-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam11-ASCH01"
+                            ></a>
+                          </td>
+                          <td style="width: 40px; border-top: 0px solid #000">
+                            <a
+                              href="#myModal-video"
+                              onclick="get_video(this);"
+                              data-toggle="modal"
+                              class="jam12-ASCH01"
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--VIDEO-->
+                  <!--PRODUCTION DETAIL-->
+                  <div class="col-sm-12" style="width: 100%; margin-top: -10px">
+                    <table
+                      style="text-align: center; margin-bottom: 10px"
+                      width="100%;"
+                    >
+                      <tr>
+                        <td>
+                          <div id="oee_ASCH01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="availability_ASCH01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="performance_ASCH01" class="gauge"></div>
+                        </td>
+                        <td>
+                          <div id="quality_ASCH01" class="gauge"></div>
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div class="time-line" id="timeline-ASCH01"></div>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td width="50%">Target per Shift</td>
+                          <td><label id="target-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Target Runtime</td>
+                          <td><label id="target-runtime-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total OK</td>
+                          <td><label id="total-ok-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total NG</td>
+                          <td><label id="total-ng-ASCH01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      style="text-align: center"
+                      class="table table-striped table-bordered table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="50%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Cust. Requirement
+                          </td>
+                          <td
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                            colspan="2"
+                          >
+                            Target Production
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">
+                            <label id="plan-tt-ASCH01"></label>
+                          </td>
+                          <td colspan="2">
+                            <label id="plan-ct-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colspan="2">Takt Time</td>
+                          <td colspan="2">Cycle Time</td>
+                        </tr>
+                        <tr>
+                          <td colspan="2"><label id="tt-ASCH01"></label></td>
+                          <td colspan="2"><label id="ct-ASCH01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                            "
+                          >
+                            Production Timeline
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            &nbsp;&nbsp;
+                          </td>
+                          <td
+                            width="33%"
+                            style="
+                              font-weight: 600;
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Plant Operating Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="plant-operating-time-ASCH01"></label>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>Planned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-downtime-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Planned Production Time</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="planned-production-time-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Unplanned Downtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="unplanned-downtime-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Production Runtime</td>
+                          <td style="text-align: center">&nbsp;&nbsp;</td>
+                          <td style="text-align: center">
+                            <label id="production-runtime-ASCH01"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <th
+                            width="33%"
+                            style="background: #4b4b4b; color: #fff"
+                          >
+                            Unplanned Downtime
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Frequency
+                          </th>
+                          <th
+                            width="33%"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                            "
+                          >
+                            Duration
+                          </th>
+                        </tr>
+                        <tr>
+                          <td>Dandori</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-dandori-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-dandori-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Henkaten</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-henkaten-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-henkaten-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Breakdown</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-breakdown-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-breakdown-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Mat. Shortage</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-shortage-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-shortage-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Quality</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-quality-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-quality-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Others</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-others-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-others-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td>Bridging</td>
+                          <td style="text-align: center">
+                            <label id="frekuensi-bridging-ASCH01"></label>
+                          </td>
+                          <td style="text-align: center">
+                            <label id="minutes-bridging-ASCH01"></label>
+                          </td>
+                        </tr>
+                        <tr style="display: none">
+                          <td
+                            colspan="4"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              text-align: center;
+                              font-weight: 600;
+                            "
+                          >
+                            Total Unplanned Downtime
+                            <label id="frekuensi-total-ASCH01"></label>
+                            <label id="minutes-total-ASCH01"></label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <table
+                      class="table table-striped table-condensed display"
+                      cellspacing="0"
+                      width="100%"
+                    >
+                      <tbody>
+                        <tr>
+                          <td
+                            colspan="2"
+                            style="
+                              background: #4b4b4b;
+                              color: #fff;
+                              font-weight: 600;
+                            "
+                          >
+                            Production Detail
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>P/N - B/N</td>
+                          <td>
+                            <label id="part-no-ASCH01"></label
+                            >&nbsp;&nbsp;&nbsp;<label
+                              id="back-no-ASCH01"
+                            ></label>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Part Name</td>
+                          <td><label id="part-name-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Man Power</td>
+                          <td><label id="mp-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Lastman</td>
+                          <td><label id="lastman-ASCH01"></label></td>
+                        </tr>
+                        <tr>
+                          <td>Total Dandori</td>
+                          <td><label id="dandori-ASCH01"></label></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <!--/PRODUCTION DETAIL-->
+                  <!--COMMENT-->
+                  <div class="col-sm-12" style="width: 100%; font-size: 10pt">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-13">
+                          <div class="portlet portlet-default">
+                            <div
+                              class="portlet-heading"
+                              style="background: #4b4b4b"
+                            >
+                              <div class="portlet-title">
+                                <h6 class="title-comment">
+                                  Issues & Corrective Action
+                                </h6>
+                              </div>
+                              <div class="clearfix"></div>
+                            </div>
+                            <div
+                              class="panel-collapse"
+                              style="padding-top: 20px"
+                            >
+                              <div class="portlet-body">
+                                <div
+                                  id="comment-ASCH01"
+                                  style="font-size: 9pt"
+                                ></div>
+                              </div>
+                            </div>
+                            <div class="row">
+                              <div class="col-lg-12" style="text-align: center">
+                                <span
+                                  class="text-muted small"
+                                  id="date-ASCH01"
+                                ></span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--COMMENT-->
+                </div>
+              </div>
+              <div class="modal-footer">
+                <a
+                  target="_blank"
+                  id="btn-report-perf-ASCH01"
+                  class="btn btn-success"
+                  >Report Performance</a
+                >
+                <a
+                  target="_blank"
+                  id="btn-comment-ASCH01"
+                  class="btn btn-primary"
+                  >Add Comment</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-default"
+                  data-dismiss="modal"
+                  style="margin-left: 30%; margin-right: 20px"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup">
+        <div
+          class="modal fade"
+          id="myModal-video"
+          tabindex="-1"
+          role="dialog"
+          aria-labelledby="myModalLabel"
+          aria-hidden="true"
+          style="z-index: 2040"
+        >
+          <div class="modal-dialog-cctv">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-hidden="true"
+                >
+                  &times;
+                </button>
+                <h4 class="modal-title" id="modal-title-vid"></h4>
+              </div>
+              <div class="modal-body">
+                <video
+                  id="video-player"
+                  preload="none"
+                  width="100%"
+                  controls="controls"
+                  controlsList="nodownload"
+                  autoplay
+                >
+                  <source id="video-source" type="video/mp4" />
+                </video>
+                <span style="font-weight: 600" id="modal-caption-vid"></span
+                >&bull;<span
+                  style="font-weight: 200; font-style: italic; color: #6d6d6d"
+                  id="modal-caption-vid-detail"
+                ></span>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  data-dismiss="modal"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footerwrap">
+      <div class="col-sm-6 col-lg-12">
+        <p>Revy Version 1.1 &copy; 2020 &#8212; Developed By MIS</p>
+      </div>
+    </div>
+  </body>
+</html>
