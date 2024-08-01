@@ -7,9 +7,6 @@ const { db_display } = require("./config/db_config");
 const server = http.createServer(app);
 const io = require("socket.io")(server);
 
-const mqtt = require("mqtt");
-const mqtt_client = mqtt.connect("mqtts://mqtt.aisin-indonesia.co.id:8883", { rejectUnauthorized: false });
-
 app.use(express.static("public"));
 
 app.get("/cluthcover", function (req, res) {
@@ -78,10 +75,6 @@ app.get("/rollforming", function (req, res) {
 
 app.get("/lemmon", function (req, res) {
   res.sendFile("views/lemmon/lemmon.html", { root: __dirname });
-});
-
-app.get("/lemmoneng", function (req, res) {
-  res.sendFile("views/lemmon/lemmon_eng.html", { root: __dirname });
 });
 
 var pool = mysql.createPool(db_display);
@@ -194,15 +187,7 @@ setInterval(function () {
             }
           }
 
-          // if (flg_read) {
-          //   mqtt_client.publish(
-          //     "PRODUCTION/DISPLAY/LINESTOP/ALL",
-          //     JSON.stringify(message_whatapps)
-          //   );
-          // }
-
           io.emit("LINESTOP/DETAIL", tr);
-          io.emit("LINESTOP/DETAIL/ENG", tr_eng);
         }
       );
 

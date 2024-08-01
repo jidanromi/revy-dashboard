@@ -34,7 +34,7 @@ const mqtt_port = 8081;
 
 const link_report = 'https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/';
 const link_comment= 'https://ais.aisin-indonesia.co.id/v1/index.php/prd/production_comment_c/create_comment/';
-const link_stream = 'https://10.8.8.221:81/mjpg/';
+const link_stream = 'https://cctv.aisin-indonesia.co.id/mjpg/';
 
 window.onload = function() {
     ASCC01Subscribe('ASCC01');
@@ -131,7 +131,7 @@ function ASCC01OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/ASCC01/video.mjpg';
+                var src_image = link_stream + work_center + '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -433,7 +433,7 @@ function ASCC02OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -736,7 +736,7 @@ function ASCC03OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -1038,7 +1038,7 @@ function ASCC04OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/ASCC03/video.mjpg';
+                var src_image = 'https://cctv.aisin-indonesia.co.id/mjpg/ASCC03/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -1340,7 +1340,7 @@ function ASCC05OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -1642,7 +1642,7 @@ function ASCD01OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -1945,7 +1945,7 @@ function ASCD02OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -2248,7 +2248,7 @@ function ASCD03OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/ASCD01/video.mjpg';
+                var src_image = 'https://cctv.aisin-indonesia.co.id/mjpg/ASCD01/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -2550,7 +2550,7 @@ function ASCH01OnMessageArrived(message) {
 
                 var url_report = link_report + data.date.substr(0, 6) + '/' + work_center;
                 var url_comment = link_comment + work_center;
-                var src_image = 'https://10.8.8.221:81/mjpg/' + work_center + '/video.mjpg';
+                var src_image = link_stream + work_center +  '/video.mjpg';
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);

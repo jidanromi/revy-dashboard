@@ -28,7 +28,7 @@ const mqtt_port = 8081;
 
 const link_report = 'https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/';
 const link_comment= 'https://ais.aisin-indonesia.co.id/v1/index.php/prd/production_comment_c/create_comment/';
-const link_stream = 'https://10.8.8.221:81/mjpg/';
+const link_stream = 'https://cctv.aisin-indonesia.co.id/mjpg/';
 
 window.onload = function() {
     ASHV01Subscribe('ASHV01');

@@ -23,7 +23,7 @@ const mqtt_port = 8081;
 
 const link_report = 'https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/';
 const link_comment= 'https://ais.aisin-indonesia.co.id/v1/index.php/prd/production_comment_c/create_comment/';
-const link_stream = 'https://10.8.8.221:81/mjpg/';
+const link_stream = 'https://cctv.aisin-indonesia.co.id/mjpg/';
 
 window.onload = function() {
     PC001ASubscribe('PC001A');
@@ -420,7 +420,7 @@ function PC001BOnMessageArrived(message){
 
             var url_report = link_report+data.date.substr(0, 6)+'/'+work_center;
             var url_comment = link_comment+work_center;
-            var src_image = 'http://10.8.8.221:81/mjpg/PC001A/video.mjpg';
+            var src_image = 'https://cctv.aisin-indonesia.co.id/mjpg/PC001A/video.mjpg';
 
             $('#status-'+work_center).text('');
             $('#shift-'+work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -723,7 +723,7 @@ function PC001COnMessageArrived(message){
 
             var url_report = link_report+data.date.substr(0, 6)+'/'+work_center;
             var url_comment = link_comment+work_center;
-            var src_image = 'http://10.8.8.221:81/mjpg/PC001A/video.mjpg';
+            var src_image = 'https://cctv.aisin-indonesia.co.id/mjpg/PC001A/video.mjpg';
 
             $('#status-'+work_center).text('');
             $('#shift-'+work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
@@ -1025,7 +1025,7 @@ function PC001DOnMessageArrived(message){
 
             var url_report = link_report+data.date.substr(0, 6)+'/'+work_center;
             var url_comment = link_comment+work_center;
-            var src_image = 'http://10.8.8.221:81/mjpg/PC001A/video.mjpg';
+            var src_image = 'https://cctv.aisin-indonesia.co.id/mjpg/PC001A/video.mjpg';
 
             $('#status-'+work_center).text('');
             $('#shift-'+work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
