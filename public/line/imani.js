@@ -128,7 +128,7 @@ function ASHV01OnMessageArrived(message) {
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#img-' + work_center).html('<img src="img/cross.png"/>');
 
                 $('#live-video-' + work_center).attr('src', src_image);
@@ -181,7 +181,7 @@ function ASHV01OnMessageArrived(message) {
 
             if ($('#flg-panel-' + work_center).val() == true) {
 
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#plan-ct-' + work_center).text(data.plan_ct + ' Pcs');
 
                 if (data.flg_ls != 1) {
@@ -206,7 +206,7 @@ function ASHV01OnMessageArrived(message) {
             var data = JSON.parse(message.payloadString);
 
             if ($('#flg-panel-' + work_center).val() == true) {
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#total-ok-' + work_center).text(data.total_ok + ' Pcs');
             }
             break;
@@ -319,6 +319,7 @@ function ASHV01OnMessageArrived(message) {
         case 'PRODUCTION/' + work_center + '/DISPLAY/OEE':
             var data = JSON.parse(message.payloadString);
             gauge_oee_ASHV01.refresh(data);
+            $('#percentage-' + work_center).text(data + '%');
             break;
         case 'PRODUCTION/' + work_center + '/DISPLAY/TIMELINE':
             var data = JSON.parse(message.payloadString);
@@ -430,7 +431,7 @@ function ASIM01OnMessageArrived(message) {
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#img-' + work_center).html('<img src="img/cross.png"/>');
 
                 $('#live-video-' + work_center).attr('src', src_image);
@@ -483,7 +484,7 @@ function ASIM01OnMessageArrived(message) {
 
             if ($('#flg-panel-' + work_center).val() == true) {
 
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#plan-ct-' + work_center).text(data.plan_ct + ' Pcs');
 
                 if (data.flg_ls != 1) {
@@ -508,7 +509,7 @@ function ASIM01OnMessageArrived(message) {
             var data = JSON.parse(message.payloadString);
 
             if ($('#flg-panel-' + work_center).val() == true) {
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#total-ok-' + work_center).text(data.total_ok + ' Pcs');
             }
             break;
@@ -621,6 +622,7 @@ function ASIM01OnMessageArrived(message) {
         case 'PRODUCTION/' + work_center + '/DISPLAY/OEE':
             var data = JSON.parse(message.payloadString);
             gauge_oee_ASIM01.refresh(data);
+            $('#percentage-' + work_center).text(data + '%');
             break;
         case 'PRODUCTION/' + work_center + '/DISPLAY/TIMELINE':
             var data = JSON.parse(message.payloadString);
@@ -732,7 +734,7 @@ function ASIM02OnMessageArrived(message) {
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#img-' + work_center).html('<img src="img/cross.png"/>');
 
                 $('#live-video-' + work_center).attr('src', src_image);
@@ -785,7 +787,7 @@ function ASIM02OnMessageArrived(message) {
 
             if ($('#flg-panel-' + work_center).val() == true) {
 
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#plan-ct-' + work_center).text(data.plan_ct + ' Pcs');
 
                 if (data.flg_ls != 1) {
@@ -810,7 +812,7 @@ function ASIM02OnMessageArrived(message) {
             var data = JSON.parse(message.payloadString);
 
             if ($('#flg-panel-' + work_center).val() == true) {
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#total-ok-' + work_center).text(data.total_ok + ' Pcs');
             }
             break;
@@ -923,6 +925,7 @@ function ASIM02OnMessageArrived(message) {
         case 'PRODUCTION/' + work_center + '/DISPLAY/OEE':
             var data = JSON.parse(message.payloadString);
             gauge_oee_ASIM02.refresh(data);
+            $('#percentage-' + work_center).text(data + '%');
             break;
         case 'PRODUCTION/' + work_center + '/DISPLAY/TIMELINE':
             var data = JSON.parse(message.payloadString);
@@ -1041,7 +1044,7 @@ function ASIM03OnMessageArrived(message) {
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#img-' + work_center).html('<img src="img/cross.png"/>');
 
                 $('#live-video-' + work_center).attr('src', src_image);
@@ -1094,7 +1097,7 @@ function ASIM03OnMessageArrived(message) {
 
             if ($('#flg-panel-' + work_center).val() == true) {
 
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#plan-ct-' + work_center).text(data.plan_ct + ' Pcs');
 
                 if (data.flg_ls != 1) {
@@ -1119,7 +1122,7 @@ function ASIM03OnMessageArrived(message) {
             var data = JSON.parse(message.payloadString);
 
             if ($('#flg-panel-' + work_center).val() == true) {
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#total-ok-' + work_center).text(data.total_ok + ' Pcs');
             }
             break;
@@ -1232,6 +1235,7 @@ function ASIM03OnMessageArrived(message) {
         case 'PRODUCTION/' + work_center + '/DISPLAY/OEE':
             var data = JSON.parse(message.payloadString);
             gauge_oee_ASIM03.refresh(data);
+            $('#percentage-' + work_center).text(data + '%');
             break;
         case 'PRODUCTION/' + work_center + '/DISPLAY/TIMELINE':
             var data = JSON.parse(message.payloadString);
@@ -1343,7 +1347,7 @@ function ASIM04OnMessageArrived(message) {
 
                 $('#status-' + work_center).text('');
                 $('#shift-' + work_center).text('SHIFT ' + data.shift + ' ' + data.shift_type);
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#img-' + work_center).html('<img src="img/cross.png"/>');
 
                 $('#live-video-' + work_center).attr('src', src_image);
@@ -1396,7 +1400,7 @@ function ASIM04OnMessageArrived(message) {
 
             if ($('#flg-panel-' + work_center).val() == true) {
 
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#plan-ct-' + work_center).text(data.plan_ct + ' Pcs');
 
                 if (data.flg_ls != 1) {
@@ -1421,7 +1425,7 @@ function ASIM04OnMessageArrived(message) {
             var data = JSON.parse(message.payloadString);
 
             if ($('#flg-panel-' + work_center).val() == true) {
-                $('#percentage-' + work_center).text(data.percent + '%');
+                
                 $('#total-ok-' + work_center).text(data.total_ok + ' Pcs');
             }
             break;
@@ -1534,6 +1538,7 @@ function ASIM04OnMessageArrived(message) {
         case 'PRODUCTION/' + work_center + '/DISPLAY/OEE':
             var data = JSON.parse(message.payloadString);
             gauge_oee_ASIM04.refresh(data);
+            $('#percentage-' + work_center).text(data + '%');
             break;
         case 'PRODUCTION/' + work_center + '/DISPLAY/TIMELINE':
             var data = JSON.parse(message.payloadString);
