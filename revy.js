@@ -1,11 +1,23 @@
 require("dotenv").config();
-const http = require("http");
+
+const https = require("https");
+
+const fs = require("fs");
+var privateKey = fs.readFileSync(process.env.CERTIFICATE_KEY,"utf8");
+var certificate = fs.readFileSync(process.env.CERTIFICATE_CRT,"utf8");
+var credentials = { key: privateKey, cert: certificate };
+
 const express = require("express");
-const mysql = require("mysql");
 const app = (module.exports.app = express());
+
+const server = https.createServer(credentials, app);
+const io = require("socket.io")(server, {
+  cors: {
+    origin: "*",
+  },
+});
+const mysql = require("mysql");
 const { db_display } = require("./config/db_config");
-const server = http.createServer(app);
-const io = require("socket.io")(server);
 
 app.use(express.static("public"));
 
@@ -194,7 +206,7 @@ setInterval(function () {
       connection.release();
     }
   });
-}, 10000);
+}, process.env.INTERVAL);
 
 io.on("connection", function (socket) {});
 
