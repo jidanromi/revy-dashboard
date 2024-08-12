@@ -8,10 +8,10 @@ var gauge_pro_ASDL03;
 var gauge_qua_ASDL03;
 var gauge_oee_ASDL03;
 
-var gauge_ava_ASDL04;
-var gauge_pro_ASDL04;
-var gauge_qua_ASDL04;
-var gauge_oee_ASDL04;
+var gauge_ava_ASDL15;
+var gauge_pro_ASDL15;
+var gauge_qua_ASDL15;
+var gauge_oee_ASDL15;
 
 var gauge_ava_ASDL05;
 var gauge_pro_ASDL05;
@@ -56,7 +56,7 @@ window.onload = function () {
   ASDL12Subscribe("ASDL12");
   ASDL06Subscribe("ASDL06");
   ASDL03Subscribe("ASDL03");
-  ASDL04Subscribe("ASDL04");
+  ASDL15Subscribe("ASDL15");
   ASDL05Subscribe("ASDL05");
   ASDL07Subscribe("ASDL07");
   ASDL08Subscribe("ASDL08");
@@ -378,7 +378,9 @@ function ASDL12OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL12.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -712,7 +714,9 @@ function ASDL06OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL06.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -1046,7 +1050,9 @@ function ASDL03OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL03.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -1067,8 +1073,8 @@ function ASDL03OnConnectionLost(responseObject) {
   // location.reload();
 }
 
-function ASDL04Subscribe(work_center) {
-  gauge_ava_ASDL04 = new JustGage({
+function ASDL15Subscribe(work_center) {
+  gauge_ava_ASDL15 = new JustGage({
     id: "availability_" + work_center,
     value: 0,
     min: 0,
@@ -1082,7 +1088,7 @@ function ASDL04Subscribe(work_center) {
     donut: false,
   });
 
-  gauge_pro_ASDL04 = new JustGage({
+  gauge_pro_ASDL15 = new JustGage({
     id: "performance_" + work_center,
     value: 0,
     min: 0,
@@ -1095,7 +1101,7 @@ function ASDL04Subscribe(work_center) {
     },
   });
 
-  gauge_qua_ASDL04 = new JustGage({
+  gauge_qua_ASDL15 = new JustGage({
     id: "quality_" + work_center,
     value: 0,
     min: 0,
@@ -1108,7 +1114,7 @@ function ASDL04Subscribe(work_center) {
     },
   });
 
-  gauge_oee_ASDL04 = new JustGage({
+  gauge_oee_ASDL15 = new JustGage({
     id: "oee_" + work_center,
     value: 0,
     min: 0,
@@ -1122,17 +1128,17 @@ function ASDL04Subscribe(work_center) {
   });
 
   var clientID = work_center + new Date().getTime();
-  client_ASDL04 = new Paho.MQTT.Client(mqtt_server, mqtt_port, clientID);
-  client_ASDL04.onConnectionLost = ASDL04OnConnectionLost;
-  client_ASDL04.onMessageArrived = ASDL04OnMessageArrived;
-  client_ASDL04.connect({ onSuccess: ASDL04OnSubscribe, useSSL: true });
+  client_ASDL15 = new Paho.MQTT.Client(mqtt_server, mqtt_port, clientID);
+  client_ASDL15.onConnectionLost = ASDL15OnConnectionLost;
+  client_ASDL15.onMessageArrived = ASDL15OnMessageArrived;
+  client_ASDL15.connect({ onSuccess: ASDL15OnSubscribe, useSSL: true });
 }
 
-function ASDL04OnSubscribe() {
-  client_ASDL04.subscribe("PRODUCTION/ASDL04/DISPLAY/#");
+function ASDL15OnSubscribe() {
+  client_ASDL15.subscribe("PRODUCTION/ASDL15/DISPLAY/#");
 }
 
-function ASDL04OnMessageArrived(message) {
+function ASDL15OnMessageArrived(message) {
   var res = message.destinationName.split("/");
   var work_center = res[1];
   switch (message.destinationName) {
@@ -1368,20 +1374,22 @@ function ASDL04OnMessageArrived(message) {
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/AVAILABILITY":
       var data = JSON.parse(message.payloadString);
-      gauge_ava_ASDL04.refresh(data);
+      gauge_ava_ASDL15.refresh(data);
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/PRODUCTIVITY":
       var data = JSON.parse(message.payloadString);
-      gauge_pro_ASDL04.refresh(data);
+      gauge_pro_ASDL15.refresh(data);
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/QUALITY":
       var data = JSON.parse(message.payloadString);
-      gauge_qua_ASDL04.refresh(data);
+      gauge_qua_ASDL15.refresh(data);
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
-      gauge_oee_ASDL04.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      gauge_oee_ASDL15.refresh(data);
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -1390,15 +1398,15 @@ function ASDL04OnMessageArrived(message) {
   }
 }
 
-function ASDL04OnConnectionLost(responseObject) {
+function ASDL15OnConnectionLost(responseObject) {
   if (responseObject.errorCode !== 0) {
     console.log(responseObject.errorMessage);
   }
-  var clientID = "ASDL04" + new Date().getTime();
-  client_ASDL04 = new Paho.MQTT.Client(mqtt_server, mqtt_port, clientID);
-  client_ASDL04.onConnectionLost = ASDL04OnConnectionLost;
-  client_ASDL04.onMessageArrived = ASDL04OnMessageArrived;
-  client_ASDL04.connect({ onSuccess: ASDL04OnSubscribe, useSSL: true });
+  var clientID = "ASDL15" + new Date().getTime();
+  client_ASDL15 = new Paho.MQTT.Client(mqtt_server, mqtt_port, clientID);
+  client_ASDL15.onConnectionLost = ASDL15OnConnectionLost;
+  client_ASDL15.onMessageArrived = ASDL15OnMessageArrived;
+  client_ASDL15.connect({ onSuccess: ASDL15OnSubscribe, useSSL: true });
   // location.reload();
 }
 
@@ -1715,7 +1723,9 @@ function ASDL05OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL05.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -2049,7 +2059,9 @@ function ASDL07OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL07.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -2384,7 +2396,9 @@ function ASDL08OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL08.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -2718,7 +2732,9 @@ function ASDL09OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL09.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
@@ -2912,9 +2928,7 @@ function ASDL10OnMessageArrived(message) {
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/SCAN":
       var data = JSON.parse(message.payloadString);
-
       if ($("#flg-panel-" + work_center).val() == true) {
-        
         $("#total-ok-" + work_center).text(data.total_ok + " Pcs");
       }
       break;
@@ -3052,7 +3066,9 @@ function ASDL10OnMessageArrived(message) {
     case "PRODUCTION/" + work_center + "/DISPLAY/OEE":
       var data = JSON.parse(message.payloadString);
       gauge_oee_ASDL10.refresh(data);
-      $('#percentage-' + work_center).text(data + '%');
+      if ($("#flg-panel-" + work_center).val() == true) {
+        $('#percentage-' + work_center).text(data + '%');
+      }
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/TIMELINE":
       var data = JSON.parse(message.payloadString);
