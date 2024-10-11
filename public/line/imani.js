@@ -26,10 +26,8 @@ var gauge_oee_ASIM04;
 const mqtt_server = "mqtt.aisin-indonesia.co.id";
 const mqtt_port = 8081;
 
-const link_report =
-  "https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/";
-const link_comment =
-  "https://ais.aisin-indonesia.co.id/v1/index.php/prd/production_comment_c/create_comment/";
+const link_report = "https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/";
+const link_comment = "https://ais.aisin-indonesia.co.id/v2/index.php/prd/production_comment_c/index";
 const link_stream = "https://cctv.aisin-indonesia.co.id/mjpg/";
 
 window.onload = function () {
@@ -128,9 +126,8 @@ function ASHV01OnMessageArrived(message) {
         $("#btn-comment-" + work_center).show();
         $("#btn-report-perf-" + work_center).show();
 
-        var url_report =
-          link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_report = link_report + data.date.substr(0, 6) + "/" + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -463,7 +460,7 @@ function ASIM01OnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -796,7 +793,7 @@ function ASIM02OnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -1135,7 +1132,7 @@ function ASIM03OnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -1468,7 +1465,7 @@ function ASIM04OnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");

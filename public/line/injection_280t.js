@@ -44,7 +44,7 @@ const mqtt_port = 8081;
 const link_report =
   "https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/";
 const link_comment =
-  "https://ais.aisin-indonesia.co.id/v1/index.php/prd/production_comment_c/create_comment/";
+  "https://ais.aisin-indonesia.co.id/v2/index.php/prd/production_comment_c/index";
 const link_stream = "https://cctv.aisin-indonesia.co.id/mjpg/";
 
 window.onload = function () {
@@ -152,7 +152,7 @@ function PC002FOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -492,7 +492,7 @@ function PC002KOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -832,7 +832,7 @@ function PC002LOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -1172,7 +1172,7 @@ function PC002MOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -1512,7 +1512,7 @@ function PC002OOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -1852,7 +1852,7 @@ function PC002POnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -2192,7 +2192,7 @@ function PC002QOnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
@@ -2532,7 +2532,7 @@ function PC002ROnMessageArrived(message) {
 
         var url_report =
           link_report + data.date.substr(0, 6) + "/" + work_center;
-        var url_comment = link_comment + work_center;
+        var url_comment = link_comment;
         var src_image = link_stream + work_center + "/video.mjpg";
 
         $("#status-" + work_center).text("");
