@@ -3,8 +3,8 @@ require("dotenv").config();
 const https = require("https");
 
 const fs = require("fs");
-var privateKey = fs.readFileSync(process.env.CERTIFICATE_KEY,"utf8");
-var certificate = fs.readFileSync(process.env.CERTIFICATE_CRT,"utf8");
+var privateKey = fs.readFileSync(process.env.CERTIFICATE_KEY, "utf8");
+var certificate = fs.readFileSync(process.env.CERTIFICATE_CRT, "utf8");
 var credentials = { key: privateKey, cert: certificate };
 
 const express = require("express");
@@ -16,6 +16,12 @@ const io = require("socket.io")(server, {
     origin: "*",
   },
 });
+
+const mqtt = require("mqtt");
+const mqtt_client = mqtt.connect("mqtts://mqtt.aisin-indonesia.co.id:8883", {
+  rejectUnauthorized: false,
+});
+
 const mysql = require("mysql");
 const { db_display } = require("./config/db_config");
 
@@ -96,87 +102,66 @@ setInterval(function () {
     if (err) {
     } else {
       connection.query(
-        "SELECT prob.id, prob.work_center, prob.id_ls, problem AS problem_desc, flg_status, flg_read, \n\
+        "SELECT prob.id, prob.work_center, prob.id_ls, problem AS problem_desc, flg_status, flg_read, flg_breakdown, \n\
             CASE flg_status WHEN 1 THEN 'Stand By' WHEN 2 THEN 'Need Followup' ELSE 'On Repair' END AS status, \n\
             IFNULL(follower,'-') follower,  problem_duration AS problem_duration_second, CAST(LEFT(TIME(problem_start),5) AS VARCHAR(5)) problem_start,  \n\
-            SEC_TO_TIME(problem_duration) AS problem_duration FROM problem prob INNER JOIN master_problem mp ON mp.id_ls = prob.id_ls \n\
+            SEC_TO_TIME(problem_duration) AS problem_duration, SEC_TO_TIME(waiting_duration) AS waiting_duration, SEC_TO_TIME(repair_duration) AS repair_duration FROM problem prob INNER JOIN master_problem mp ON mp.id_ls = prob.id_ls \n\
             LEFT JOIN production_result pr ON pr.wo_number = prob.wo_number AND flg_panel = 1 \n\
             WHERE prob.id_ls IN ('LS4','LS5','LS23','LS24') AND flg_status > 0",
         function (err, result) {
-          var tr = "";
-          var tr_eng = "";
           var message_whatapps = "";
-          var flg_read = false;
+          var add_message_whatapps = "";
+          var bot = 0;
+
           for (var i = 0; i < result.length; i++) {
-            tr += "<tr style='font-weight:600;'>";
-            if (result[i].problem_duration_second >= 7200) {
-              tr +=
-                "<td style='background:#A72185;color:#ffffff;'>" +
-                result[i].work_center +
-                "</td>";
-            } else {
-              if (result[i].flg_status == 3) {
-                tr +=
-                  "<td style='background:#2F318B;color:#ffffff;'>" +
-                  result[i].work_center +
-                  "</td>";
-              } else if (result[i].flg_status == 2) {
-                tr +=
-                  "<td style='background:#ec3838;color:#ffffff;'>" +
-                  result[i].work_center +
-                  "</td>";
-              } else {
-                tr +=
-                  "<td style='background:#FFF842;color:#403E10;'>" +
-                  result[i].work_center +
-                  "</td>";
-              }
-            }
-            tr += "<td>" + result[i].problem_start + "</td>";
-            tr += "<td>" + result[i].problem_desc + "</td>";
-            tr += "<td>" + result[i].problem_duration + "</td>";
-            tr += "<td>" + result[i].follower + "</td>";
-            tr += "</tr>";
+            add_message_whatapps = "";
 
-            if (result[i].id_ls == "LS4") {
-              tr_eng += "<tr style='font-weight:600;'>";
-              if (result[i].problem_duration_second >= 7200) {
-                tr_eng +=
-                  "<td style='background:#A72185;color:#ffffff;'>" +
-                  result[i].work_center +
-                  "</td>";
-              } else {
-                if (result[i].flg_status == 3) {
-                  tr_eng +=
-                    "<td style='background:#2F318B;color:#ffffff;'>" +
-                    result[i].work_center +
-                    "</td>";
-                } else if (result[i].flg_status == 2) {
-                  tr_eng +=
-                    "<td style='background:#ec3838;color:#ffffff;'>" +
-                    result[i].work_center +
-                    "</td>";
-                } else {
-                  tr_eng +=
-                    "<td style='background:#FFF842;color:#403E10;'>" +
-                    result[i].work_center +
-                    "</td>";
-                }
-              }
-              tr_eng += "<td>" + result[i].problem_start + "</td>";
-              tr_eng += "<td>" + result[i].problem_desc + "</td>";
-              tr_eng += "<td>" + result[i].problem_duration + "</td>";
-              tr_eng += "<td>" + result[i].follower + "</td>";
-              tr_eng += "</tr>";
+            if (result[i].flg_status == 2) {
+              add_message_whatapps += "Waiting Duration : " + result[i].waiting_duration;
             }
 
-            if (result[i].flg_read == 1) {
+            if (result[i].flg_status == 3) {
+              add_message_whatapps += "Waiting Duration : " + result[i].waiting_duration;
+              add_message_whatapps += "\n" + "Repair Duration : " + result[i].repair_duration;
+              add_message_whatapps += "\n" + "Repaired By : " + result[i].follower;
+            }
+
+            if (
+              result[i].problem_duration_second >= 1800 &&
+              result[i].flg_status > 1 &&
+              result[i].flg_breakdown == 0 &&
+              result[i].flg_read == 1
+            ) {
+              bot = 1;
+              connection.query(
+                "UPDATE problem SET flg_breakdown = 1, flg_read = 0 WHERE id = ?",
+                [result[i].id]
+              );
+            }
+
+            if (result[i].flg_breakdown == 1 && result[i].flg_read == 1) {
+              bot = 1;
+              connection.query(
+                "UPDATE problem SET flg_breakdown = 1, flg_read = 0 WHERE id = ?",
+                [result[i].id]
+              );
+            }
+
+            if (bot) {
               message_whatapps +=
+                "Berikut Line yang mengalami line stop Breakdown lebih dari 30 menit" +
+                "\n\n" +
+                "Id Number : " +
+                result[i].id +
+                "\n" +
                 "Work Center : *" +
                 result[i].work_center +
                 "*\n" +
                 "Breakdown Desc. : " +
                 result[i].problem_desc +
+                "\n" +
+                "Breakdown Duration : " +
+                result[i].problem_duration +
                 "\n" +
                 "Status : _" +
                 result[i].status +
@@ -184,22 +169,26 @@ setInterval(function () {
                 "Start At : " +
                 result[i].problem_start +
                 "\n" +
-                "Duration : " +
-                result[i].problem_duration +
-                "\n" +
-                "Repaired By : " +
-                result[i].follower +
-                "\n\n";
-              connection.query(
-                "UPDATE problem SET flg_read = 0 WHERE id = ?",
-                [result[i].id],
-                (err) => {}
+                add_message_whatapps;
+
+              // mqtt_client.publish(
+              //   "PRODUCTION/DISPLAY/LINESTOP/ALL",
+              //   JSON.stringify(message_whatapps)
+              // );
+
+              mqtt_client.publish(
+                "/chatbot/sendmessage",
+                JSON.stringify({
+                  to: "62818118406-1469409159@g.us",
+                  message: message_whatapps,
+                })
               );
-              flg_read = true;
+
+              bot = 0;
             }
           }
 
-          io.emit("LINESTOP/DETAIL", tr);
+          io.emit("LINESTOP/DETAIL_DATA", result);
         }
       );
 

@@ -260,6 +260,7 @@ function ASCC01OnMessageArrived(message) {
       if ($("#flg-panel-" + work_center).val() == true) {
         $("#comment-" + work_center).html(comment);
       }
+      
       break;
     case "PRODUCTION/" + work_center + "/DISPLAY/CHANGE":
       var data = JSON.parse(message.payloadString);
