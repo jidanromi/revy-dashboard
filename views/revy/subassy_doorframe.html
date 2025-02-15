@@ -1,0 +1,1031 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard Production</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="loop3r">
+
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/main.css" rel="stylesheet">
+    <link href="css/font-style.css" rel="stylesheet">
+    <link href="css/timeline.css" rel="stylesheet" />
+    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+
+    <script type="text/javascript" src="js/jquery-latest.js"></script>
+    <script type="text/javascript" src="js/bootstrap.js"></script>
+    <script type="text/javascript" src="js/video_streamer.js"></script>
+    <script type="text/javascript" src="js/mqttws31.min.js"></script>
+    <script type="text/javascript" src="line/subassy_doorframe.js"></script>
+    <script type="text/javascript" src="js/raphael-min.js"></script>
+    <script type="text/javascript" src="js/justgage.min.js"></script>
+
+    <style type="text/css">
+        body {
+            padding-top: 70px;
+        }
+    </style>
+
+</head>
+
+    <div class="navbar-nav navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
+              </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <div class="dropdown">
+                        <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
+                        <div id="unitpart_dd" class="dropdown-content">
+                            <li><a href="/cluthcover"><i class="icon-th icon-white"></i>Cluth Cover</a></li>
+                            <li><a href="/cluthdisk"><i class="icon-th icon-white"></i>Cluth Disk</a></li>
+                            <li><a href="/"><i class="icon-th icon-white"></i>Imani & Hybrid</a></li>
+                        </div>
+                    </div>
+                    <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                    <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                    <div class="dropdown">
+                        <button style="background:#1d1d1d;color:whitesmoke;" onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                        <div id="doorframe_dd" class="dropdown-content">
+                            <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                            <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
+                            <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
+                            <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                        <div id="Injection_dd" class="dropdown-content">
+                            <li><a href="/injection70"><i class="icon-th icon-white"></i>70T</a></li>
+                            <li><a href="/injection280"><i class="icon-th icon-white"></i> 280T</a></li>
+                            <li><a href="/injection"><i class="icon-th icon-white"></i>650T</a></li>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button onclick="myFunction()" class="dropbtn">Stamping</button>
+                        <div id="Stamping_dd" class="dropdown-content">
+                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i>C-Type</a></li>
+                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i>K-Type</a></li>
+                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i>Manual</a></li>
+                        </div>
+                    </div>
+                    <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-sm-3 col-lg-3">
+                <div href="#myModal-SADF07" data-toggle="modal" class="half-unit" id="half-unit-SADF07">
+                    <dtitle id="ot"></dtitle>
+                    <hr>
+                    <div class="cont">
+                        <p><span id="img-SADF07"></span>
+                            <bold id="percentage-SADF07"></bold><span id="line-SADF07">Loading...</span></p>
+                        <div class="text">
+                            <p class="overtime" id="shift-SADF07"></p>
+                        </div>
+                        <marquee><span class="message" id="status-SADF07"></span></marquee>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3 col-lg-3">
+                <div href="#myModal-SADF08" data-toggle="modal" class="half-unit" id="half-unit-SADF08">
+                    <dtitle id="ot"></dtitle>
+                    <hr>
+                    <div class="cont">
+                        <p><span id="img-SADF08"></span>
+                            <bold id="percentage-SADF08"></bold><span id="line-SADF08">Loading...</span></p>
+                        <div class="text">
+                            <p class="overtime" id="shift-SADF08"></p>
+                        </div>
+                        <marquee><span class="message" id="status-SADF08"></span></marquee>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3 col-lg-3">
+                <div href="#myModal-SADF09" data-toggle="modal" class="half-unit" id="half-unit-SADF09">
+                    <dtitle id="ot"></dtitle>
+                    <hr>
+                    <div class="cont">
+                        <p><span id="img-SADF09"></span>
+                            <bold id="percentage-SADF09"></bold><span id="line-SADF09">Loading...</span></p>
+                        <div class="text">
+                            <p class="overtime" id="shift-SADF09"></p>
+                        </div>
+                        <marquee><span class="message" id="status-SADF09"></span></marquee>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3 col-lg-3">
+                
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm-3 col-lg-3">
+                
+            </div>
+
+        </div>
+
+        <div class="popup">
+
+            <div class="modal fade" id="myModal-SADF07" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-SADF07"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-SADF07">
+                                <input type='hidden' id='flg-panel-SADF07' value=0>
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-SADF07' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-SADF07"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-SADF07"></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td>
+                                                <div id="oee_SADF07" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="availability_SADF07" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="performance_SADF07" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="quality_SADF07" class='gauge'></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="time-line" id="timeline-SADF07"></div>
+
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-SADF07"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="plan-tt-SADF07"></label></td>
+                                                <td colspan="2"><label id="plan-ct-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Takt Time</td>
+                                                <td colspan="2">Cycle Time</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="tt-SADF07"></label></td>
+                                                <td colspan="2"><label id="ct-SADF07"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-SADF07"></label></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-SADF07"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                <td style="text-align:center;"><label id="frekuensi-henkaten-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-henkaten-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-SADF07"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-SADF07"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-SADF07"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-SADF07"></label>
+                                                    <label id="minutes-total-SADF07"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-SADF07"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Part Name</td>
+                                                <td><label id="part-name-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-SADF07"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-SADF07"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-SADF07" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-SADF07"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-SADF07" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-SADF07" class="btn btn-primary">Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-SADF08" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-SADF08"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-SADF08">
+                                <input type='hidden' id='flg-panel-SADF08' value=0>
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-SADF08' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-SADF08"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-SADF08"></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td>
+                                                <div id="oee_SADF08" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="availability_SADF08" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="performance_SADF08" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="quality_SADF08" class='gauge'></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="time-line" id="timeline-SADF08"></div>
+
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-SADF08"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="plan-tt-SADF08"></label></td>
+                                                <td colspan="2"><label id="plan-ct-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Takt Time</td>
+                                                <td colspan="2">Cycle Time</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="tt-SADF08"></label></td>
+                                                <td colspan="2"><label id="ct-SADF08"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-SADF08"></label></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-SADF08"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                <td style="text-align:center;"><label id="frekuensi-henkaten-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-henkaten-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-SADF08"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-SADF08"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-SADF08"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-SADF08"></label>
+                                                    <label id="minutes-total-SADF08"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-SADF08"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Part Name</td>
+                                                <td><label id="part-name-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-SADF08"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-SADF08"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-SADF08" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-SADF08"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-SADF08" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-SADF08" class="btn btn-primary">Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-SADF09" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-SADF09"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-SADF09">
+                                <input type='hidden' id='flg-panel-SADF09' value=0>
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-SADF09' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-SADF09"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-SADF09"></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td>
+                                                <div id="oee_SADF09" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="availability_SADF09" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="performance_SADF09" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="quality_SADF09" class='gauge'></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="time-line" id="timeline-SADF09"></div>
+
+                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-SADF09"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="plan-tt-SADF09"></label></td>
+                                                <td colspan="2"><label id="plan-ct-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Takt Time</td>
+                                                <td colspan="2">Cycle Time</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="tt-SADF09"></label></td>
+                                                <td colspan="2"><label id="ct-SADF09"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
+                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="plant-operating-time-SADF09"></label></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-downtime-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="planned-production-time-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="unplanned-downtime-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label id="production-runtime-SADF09"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label id="frekuensi-dandori-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-dandori-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                <td style="text-align:center;"><label id="frekuensi-henkaten-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-henkaten-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label id="frekuensi-breakdown-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-breakdown-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label id="frekuensi-shortage-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-shortage-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label id="frekuensi-quality-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-quality-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label id="frekuensi-others-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-others-SADF09"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label id="frekuensi-bridging-SADF09"></label></td>
+                                                <td style="text-align:center;"><label id="minutes-bridging-SADF09"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                    <label id="frekuensi-total-SADF09"></label>
+                                                    <label id="minutes-total-SADF09"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-SADF09"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Part Name</td>
+                                                <td><label id="part-name-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-SADF09"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-SADF09"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-SADF09" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-SADF09"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-SADF09" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-comment-SADF09" class="btn btn-primary">Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="popup">
+            <div class="modal fade" id="myModal-video" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style='z-index: 2040;'>
+                <div class="modal-dialog-cctv">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-vid"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <video id="video-player" preload="none" width=100% controls="controls" controlsList="nodownload" autoplay>
+                                    <source id="video-source" type="video/mp4" >
+                                </video>
+                            <span style='font-weight:600;' id="modal-caption-vid"></span>&bull;<span style='font-weight:200;font-style:italic;color:#6d6d6d;' id="modal-caption-vid-detail"></span>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="footerwrap">
+        <div class="col-sm-6 col-lg-12">
+            <p>Revy Version 1.1 &copy; 2020 &#8212; Developed By MIS</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

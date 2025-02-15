@@ -47,16 +47,24 @@ app.get("/welding_doorframe", function (req, res) {
   res.sendFile("views/revy/welding_doorframe.html", { root: __dirname });
 });
 
+app.get("/subassy_doorframe", function (req, res) {
+  res.sendFile("views/revy/subassy_doorframe.html", { root: __dirname });
+});
+
+app.get("/bending_doorframe", function (req, res) {
+  res.sendFile("views/revy/bending_doorframe.html", { root: __dirname });
+});
+
+app.get("/welding_doorframe", function (req, res) {
+  res.sendFile("views/revy/welding_doorframe.html", { root: __dirname });
+});
+
 app.get("/bodyparts", function (req, res) {
   res.sendFile("views/revy/bodyparts.html", { root: __dirname });
 });
 
 app.get("/doorlock", function (req, res) {
   res.sendFile("views/revy/doorlock.html", { root: __dirname });
-});
-
-app.get("/welding_doorframe", function (req, res) {
-  res.sendFile("views/revy/welding_doorframe.html", { root: __dirname });
 });
 
 app.get("/stamping_ctype", function (req, res) {
@@ -114,13 +122,16 @@ setInterval(function () {
           var bot = 0;
 
           for (var i = 0; i < result.length; i++) {
+            prolog_message_whatapps = "";
             add_message_whatapps = "";
 
             if (result[i].flg_status == 2) {
+              prolog_message_whatapps += "Terjadi breakdown > 30 menit di Line *"+ result[i].work_center +"*";
               add_message_whatapps += "Waiting Duration : " + result[i].waiting_duration;
             }
 
             if (result[i].flg_status == 3) {
+              prolog_message_whatapps += "Breakdown di Line *"+ result[i].work_center +"* sedang diperbaiki";
               add_message_whatapps += "Waiting Duration : " + result[i].waiting_duration;
               add_message_whatapps += "\n" + "Repair Duration : " + result[i].repair_duration;
               add_message_whatapps += "\n" + "Repaired By : " + result[i].follower;
@@ -149,7 +160,7 @@ setInterval(function () {
 
             if (bot) {
               message_whatapps +=
-                "Berikut Line yang mengalami line stop Breakdown lebih dari 30 menit" +
+                prolog_message_whatapps +
                 "\n\n" +
                 "Id Number : " +
                 result[i].id +
