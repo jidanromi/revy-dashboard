@@ -14,28 +14,34 @@
     <link href="css/timeline.css" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/bending_doorframe.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/bending_doorframe.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
 
-    <style type="text/css">
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
+<body>
 
+<header>
     <div class="navbar-nav navbar-inverse navbar-fixed-top">
         <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div style="margin:10px">
+                        <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
+                    </div>
+                </div>
+                <div class="col-sm-8">
                 <ul class="nav navbar-nav">
                     <div class="dropdown">
                         <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
@@ -76,8 +82,13 @@
                     <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
                 </ul>
             </div>
+            <div class="col-sm-2">
+                <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
+            </div>
         </div>
     </div>
+</div>
+</header>
 
     <div class="container">
 
@@ -86,7 +97,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-BDDF02" data-toggle="modal" class="half-unit" id="half-unit-BDDF02">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-BDDF02"></span>
                             <bold id="percentage-BDDF02"></bold><span id="line-BDDF02">Loading...</span></p>
@@ -101,7 +112,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-BDDF03" data-toggle="modal" class="half-unit" id="half-unit-BDDF03">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-BDDF03"></span>
                             <bold id="percentage-BDDF03"></bold><span id="line-BDDF03">Loading...</span></p>
@@ -116,7 +127,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-BDDF04" data-toggle="modal" class="half-unit" id="half-unit-BDDF04">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-BDDF04"></span>
                             <bold id="percentage-BDDF04"></bold><span id="line-BDDF04">Loading...</span></p>
@@ -1029,3 +1040,7 @@
 </body>
 
 </html>
+
+<script>
+    startTime();
+</script>

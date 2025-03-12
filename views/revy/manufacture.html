@@ -14,28 +14,34 @@
     <link href="css/timeline.css" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/manufacture.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/manufacture.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
 
-    <style type="text/css">
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
 <body>
-    <div class="navbar-nav navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
+
+    <header>
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div style="margin:10px">
+                            <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
+                        </div>
+                    </div>
+                    <div class="col-sm-8">
                 <ul class="nav navbar-nav">
                     <div class="dropdown">
                         <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
@@ -76,8 +82,13 @@
                     <li class="active"><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
                 </ul>
             </div>
+            <div class="col-sm-2">
+                <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
+            </div>
         </div>
     </div>
+</div>
+</header>
 
     <div class="container">
 
@@ -86,7 +97,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-MADS01" data-toggle="modal" class="half-unit" id="half-unit-MADS01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-MADS01"></span>
                             <bold id="percentage-MADS01"></bold><span id="line-MADS01">Loading...</span></p>
@@ -101,7 +112,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-MADS02" data-toggle="modal" class="half-unit" id="half-unit-MADS02">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-MADS02"></span>
                             <bold id="percentage-MADS02"></bold><span id="line-MADS02">Loading...</span></p>
@@ -116,7 +127,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-MADS03" data-toggle="modal" class="half-unit" id="half-unit-MADS03">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-MADS03"></span>
                             <bold id="percentage-MADS03"></bold><span id="line-MADS03">Loading...</span></p>
@@ -131,7 +142,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-MADS04" data-toggle="modal" class="half-unit" id="half-unit-MADS04">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-MADS04"></span>
                             <bold id="percentage-MADS04"></bold><span id="line-MADS04">Loading...</span></p>
@@ -150,7 +161,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-HTCD01" data-toggle="modal" class="half-unit" id="half-unit-HTCD01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-HTCD01"></span>
                             <bold id="percentage-HTCD01"></bold><span id="line-HTCD01">Loading...</span></p>
@@ -165,7 +176,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-HTDS01" data-toggle="modal" class="half-unit" id="half-unit-HTDS01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-HTDS01"></span>
                             <bold id="percentage-HTDS01"></bold><span id="line-HTDS01">Loading...</span></p>
@@ -180,7 +191,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-HTDS02" data-toggle="modal" class="half-unit" id="half-unit-HTDS02">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-HTDS02"></span>
                             <bold id="percentage-HTDS02"></bold><span id="line-HTDS02">Loading...</span></p>
@@ -195,7 +206,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-HTST01" data-toggle="modal" class="half-unit" id="half-unit-HTST01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-HTST01"></span>
                             <bold id="percentage-HTST01"></bold><span id="line-HTST01">Loading...</span></p>
@@ -203,25 +214,6 @@
                             <p class="overtime" id="shift-HTST01"></p>
                         </div>
                         <marquee><span class="message" id="status-HTST01"></span></marquee>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="row">
-
-            <div class="col-sm-3 col-lg-3">
-                <div href="#myModal-WECR02" data-toggle="modal" class="half-unit" id="half-unit-WECR02">
-                    <dtitle id="ot"></dtitle>
-                    <hr>
-                    <div class="cont">
-                        <p><span id="img-WECR02"></span>
-                            <bold id="percentage-WECR02"></bold><span id="line-WECR02">Loading...</span></p>
-                        <div class="text">
-                            <p class="overtime" id="shift-WECR02"></p>
-                        </div>
-                        <marquee><span class="message" id="status-WECR02"></span></marquee>
                     </div>
                 </div>
             </div>
@@ -2812,3 +2804,7 @@
 </body>
 
 </html>
+
+<script>
+    startTime();
+</script>

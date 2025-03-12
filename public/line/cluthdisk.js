@@ -123,7 +123,7 @@ function ASCD01OnMessageArrived(message) {
           "SHIFT " + data.shift + " " + data.shift_type
         );
 
-        $("#img-" + work_center).html('<img src="img/cross.png"/>');
+        $("#img-" + work_center).html('<img src="img/cross.svg"/>');
 
         $("#live-video-" + work_center).attr("src", src_image);
         $("#btn-report-perf-" + work_center).attr("href", url_report);
@@ -179,12 +179,12 @@ function ASCD01OnMessageArrived(message) {
 
         if (data.flg_ls != 1) {
           if (data.percent >= 90) {
-            img = '<img src="img/round.png"/>';
+            img = '<img src="img/round.svg"/>';
           } else if (data.percent >= 80 && data.percent < 90) {
-            img = '<img src="img/triangle.png"/>';
+            img = '<img src="img/triangle.svg"/>';
             status = "NO RECOVERY";
           } else {
-            img = '<img src="img/cross.png"/>';
+            img = '<img src="img/cross.svg"/>';
             status = "NO RECOVERY";
           }
 
@@ -261,7 +261,7 @@ function ASCD01OnMessageArrived(message) {
             "background-image",
             "url('../img/sep-half.png')"
           );
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
           $("#status-" + work_center).text("");
         } else {
           if (data.id_ls == "LS14") {
@@ -281,7 +281,7 @@ function ASCD01OnMessageArrived(message) {
               "url('../img/sep-half.png')"
             );
           }
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
         }
       }
       break;
@@ -455,7 +455,7 @@ function ASCD02OnMessageArrived(message) {
           "SHIFT " + data.shift + " " + data.shift_type
         );
 
-        $("#img-" + work_center).html('<img src="img/cross.png"/>');
+        $("#img-" + work_center).html('<img src="img/cross.svg"/>');
 
         $("#live-video-" + work_center).attr("src", src_image);
         $("#btn-report-perf-" + work_center).attr("href", url_report);
@@ -511,12 +511,12 @@ function ASCD02OnMessageArrived(message) {
 
         if (data.flg_ls != 1) {
           if (data.percent >= 90) {
-            img = '<img src="img/round.png"/>';
+            img = '<img src="img/round.svg"/>';
           } else if (data.percent >= 80 && data.percent < 90) {
-            img = '<img src="img/triangle.png"/>';
+            img = '<img src="img/triangle.svg"/>';
             status = "NO RECOVERY";
           } else {
-            img = '<img src="img/cross.png"/>';
+            img = '<img src="img/cross.svg"/>';
             status = "NO RECOVERY";
           }
 
@@ -593,7 +593,7 @@ function ASCD02OnMessageArrived(message) {
             "background-image",
             "url('../img/sep-half.png')"
           );
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
           $("#status-" + work_center).text("");
         } else {
           if (data.id_ls == "LS14") {
@@ -613,7 +613,7 @@ function ASCD02OnMessageArrived(message) {
               "url('../img/sep-half.png')"
             );
           }
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
         }
       }
       break;
@@ -787,7 +787,7 @@ function ASCD03OnMessageArrived(message) {
           "SHIFT " + data.shift + " " + data.shift_type
         );
 
-        $("#img-" + work_center).html('<img src="img/cross.png"/>');
+        $("#img-" + work_center).html('<img src="img/cross.svg"/>');
 
         $("#live-video-" + work_center).attr("src", src_image);
         $("#btn-report-perf-" + work_center).attr("href", url_report);
@@ -843,12 +843,12 @@ function ASCD03OnMessageArrived(message) {
 
         if (data.flg_ls != 1) {
           if (data.percent >= 90) {
-            img = '<img src="img/round.png"/>';
+            img = '<img src="img/round.svg"/>';
           } else if (data.percent >= 80 && data.percent < 90) {
-            img = '<img src="img/triangle.png"/>';
+            img = '<img src="img/triangle.svg"/>';
             status = "NO RECOVERY";
           } else {
-            img = '<img src="img/cross.png"/>';
+            img = '<img src="img/cross.svg"/>';
             status = "NO RECOVERY";
           }
 
@@ -925,7 +925,7 @@ function ASCD03OnMessageArrived(message) {
             "background-image",
             "url('../img/sep-half.png')"
           );
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
           $("#status-" + work_center).text("");
         } else {
           if (data.id_ls == "LS14") {
@@ -945,7 +945,7 @@ function ASCD03OnMessageArrived(message) {
               "url('../img/sep-half.png')"
             );
           }
-          $("#img-" + work_center).html('<img src="img/cross.png"/>');
+          $("#img-" + work_center).html('<img src="img/cross.svg"/>');
         }
       }
       break;

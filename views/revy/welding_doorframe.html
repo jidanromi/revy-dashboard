@@ -14,28 +14,34 @@
     <link href="css/timeline.css" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/welding_doorframe.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/welding_doorframe.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
 
-    <style type="text/css">
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
+<body>
 
+<header>
     <div class="navbar-nav navbar-inverse navbar-fixed-top">
         <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div style="margin:10px">
+                        <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
+                    </div>
+                </div>
+                <div class="col-sm-8">
                 <ul class="nav navbar-nav">
                     <div class="dropdown">
                         <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
@@ -52,8 +58,6 @@
                         <div id="doorframe_dd" class="dropdown-content">
                             <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
                             <li style="background:whitesmoke;color:#2d2d2d;"><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                            <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
-                            <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
                             <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
                             <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
                             <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
@@ -78,8 +82,13 @@
                     <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
                 </ul>
             </div>
+            <div class="col-sm-2">
+                <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
+            </div>
         </div>
     </div>
+</div>
+</header>
 
     <div class="container">
 
@@ -88,7 +97,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-WEDF01" data-toggle="modal" class="half-unit" id="half-unit-WEDF01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-WEDF01"></span>
                             <bold id="percentage-WEDF01"></bold><span id="line-WEDF01">Loading...</span></p>
@@ -103,7 +112,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-WEDF04" data-toggle="modal" class="half-unit" id="half-unit-WEDF04">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-WEDF04"></span>
                             <bold id="percentage-WEDF04"></bold><span id="line-WEDF04">Loading...</span></p>
@@ -118,7 +127,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-WEDF08" data-toggle="modal" class="half-unit" id="half-unit-WEDF08">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-WEDF08"></span>
                             <bold id="percentage-WEDF08"></bold><span id="line-WEDF08">Loading...</span></p>
@@ -133,7 +142,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-WEDF10" data-toggle="modal" class="half-unit" id="half-unit-WEDF10">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-WEDF10"></span>
                             <bold id="percentage-WEDF10"></bold><span id="line-WEDF10">Loading...</span></p>
@@ -152,7 +161,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-WEDF15" data-toggle="modal" class="half-unit" id="half-unit-WEDF15">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-WEDF15"></span>
                             <bold id="percentage-WEDF15"></bold><span id="line-WEDF15">Loading...</span></p>
@@ -1619,3 +1628,6 @@
 </body>
 
 </html>
+<script>
+    startTime();
+</script>

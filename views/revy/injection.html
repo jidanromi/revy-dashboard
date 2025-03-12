@@ -14,72 +14,83 @@
     <link href="css/timeline.css" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/injection.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/injection.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
 
-    <style type="text/css">
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
 
-    <!-- NAVIGATION MENU -->
+<body>
+
+<header>
     <div class="navbar-nav navbar-inverse navbar-fixed-top">
         <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                    <div class="dropdown">
-                        <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
-                        <div id="unitpart_dd" class="dropdown-content">
-                            <li><a href="/cluthcover"><i class="icon-th icon-white"></i>Cluth Cover</a></li>
-                            <li><a href="/cluthdisk"><i class="icon-th icon-white"></i>Cluth Disk</a></li>
-                            <li><a href="/"><i class="icon-th icon-white"></i>Imani & Hybrid</a></li>
-                        </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <div style="margin:10px">
+                        <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
                     </div>
-                    <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                    <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
-                    <div class="dropdown">
-                        <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
-                        <div id="doorframe_dd" class="dropdown-content">
-                            <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                            <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                            <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
-                            <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
-                            <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                </div>
+                <div class="col-sm-8">
+                    <ul class="nav navbar-nav">
+                        <div class="dropdown">
+                            <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
+                            <div id="unitpart_dd" class="dropdown-content">
+                                <li><a href="/cluthcover"><i class="icon-th icon-white"></i>Cluth Cover</a></li>
+                                <li><a href="/cluthdisk"><i class="icon-th icon-white"></i>Cluth Disk</a></li>
+                                <li><a href="/"><i class="icon-th icon-white"></i>Imani & Hybrid</a></li>
+                            </div>
                         </div>
-                    </div>
-                    <div class="dropdown">
-                        <button style="background:#1d1d1d;color:whitesmoke;" onclick="myFunction_injection()" class="dropbtn">Injection</button>
-                        <div id="Injection_dd" class="dropdown-content">
-                            <li><a href="/injection70"><i class="icon-th icon-white"></i>70T</a></li>
-                            <li><a href="/injection280"><i class="icon-th icon-white"></i> 280T</a></li>
-                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/injection"><i class="icon-th icon-white"></i>650T</a></li>
+                        <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                        <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                        <div class="dropdown">
+                            <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                            <div id="doorframe_dd" class="dropdown-content">
+                                <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
+                                <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
+                                <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                            </div>
                         </div>
-                    </div>
-                    <div class="dropdown">
-                        <button onclick="myFunction()" class="dropbtn">Stamping</button>
-                        <div id="Stamping_dd" class="dropdown-content">
-                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i>C-Type</a></li>
-                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i>K-Type</a></li>
-                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i>Manual</a></li>
+                        <div class="dropdown">
+                            <button style="background:#1d1d1d;color:whitesmoke;" onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                            <div id="Injection_dd" class="dropdown-content">
+                                <li><a href="/injection70"><i class="icon-th icon-white"></i>70T</a></li>
+                                <li><a href="/injection280"><i class="icon-th icon-white"></i> 280T</a></li>
+                                <li style="background:whitesmoke;color:#2d2d2d;"><a href="/injection"><i class="icon-th icon-white"></i>650T</a></li>
+                            </div>
                         </div>
-                    </div>
-                    <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+                        <div class="dropdown">
+                            <button onclick="myFunction()" class="dropbtn">Stamping</button>
+                            <div id="Stamping_dd" class="dropdown-content">
+                                <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i>C-Type</a></li>
+                                <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i>K-Type</a></li>
+                                <li><a href="/stamping_manual"><i class="icon-th icon-white"></i>Manual</a></li>
+                            </div>
+                        </div>
+                        <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
 
-                </ul>
+                    </ul>
+                </div>
+                <div class="col-sm-2">
+                    <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
+                </div>
             </div>
         </div>
     </div>
+</header>
 
     <!-- container -->
     <div class="container">
@@ -89,7 +100,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003A" data-toggle="modal" class="half-unit" id="half-unit-PC003A">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003A"></span>
                             <bold id="percentage-PC003A"></bold><span id="line-PC003A">Loading...</span></p>
@@ -104,7 +115,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003B" data-toggle="modal" class="half-unit" id="half-unit-PC003B">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003B"></span>
                             <bold id="percentage-PC003B"></bold><span id="line-PC003B">Loading...</span></p>
@@ -119,7 +130,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003C" data-toggle="modal" class="half-unit" id="half-unit-PC003C">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003C"></span>
                             <bold id="percentage-PC003C"></bold><span id="line-PC003C">Loading...</span></p>
@@ -134,7 +145,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003D" data-toggle="modal" class="half-unit" id="half-unit-PC003D">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003D"></span>
                             <bold id="percentage-PC003D"></bold><span id="line-PC003D">Loading...</span></p>
@@ -153,7 +164,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003E" data-toggle="modal" class="half-unit" id="half-unit-PC003E">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003E"></span>
                             <bold id="percentage-PC003E"></bold><span id="line-PC003E">Loading...</span></p>
@@ -168,7 +179,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003F" data-toggle="modal" class="half-unit" id="half-unit-PC003F">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003F"></span>
                             <bold id="percentage-PC003F"></bold><span id="line-PC003F">Loading...</span></p>
@@ -183,7 +194,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003G" data-toggle="modal" class="half-unit" id="half-unit-PC003G">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003G"></span>
                             <bold id="percentage-PC003G"></bold><span id="line-PC003G">Loading...</span></p>
@@ -198,7 +209,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-PC003I" data-toggle="modal" class="half-unit" id="half-unit-PC003I">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-PC003I"></span>
                             <bold id="percentage-PC003I"></bold><span id="line-PC003I">Loading...</span></p>
@@ -2518,3 +2529,7 @@
 </body>
 
 </html>
+
+<script>
+    startTime();
+</script>

@@ -99,8 +99,24 @@ app.get("/rollforming", function (req, res) {
   res.sendFile("views/revy/rollforming.html", { root: __dirname });
 });
 
+app.get("/machine", function (req, res) {
+  res.sendFile("views/linestop/machine_linestop.html", { root: __dirname });
+});
+
+app.get("/jig", function (req, res) {
+  res.sendFile("views/linestop/jig_linestop.html", { root: __dirname });
+});
+
+app.get("/mold", function (req, res) {
+  res.sendFile("views/linestop/mold_linestop.html", { root: __dirname });
+});
+
+app.get("/dies", function (req, res) {
+  res.sendFile("views/linestop/dies_linestop.html", { root: __dirname });
+});
+
 app.get("/lemmon", function (req, res) {
-  res.sendFile("views/lemmon/lemmon.html", { root: __dirname });
+  res.sendFile("views/linestop/machine_linestop.html", { root: __dirname });
 });
 
 var pool = mysql.createPool(db_display);
@@ -182,17 +198,12 @@ setInterval(function () {
                 "\n" +
                 add_message_whatapps;
 
-              // mqtt_client.publish(
-              //   "PRODUCTION/DISPLAY/LINESTOP/ALL",
-              //   JSON.stringify(message_whatapps)
-              // );
-
               mqtt_client.publish(
                 "/chatbot/sendmessage",
                 JSON.stringify({
                   to: "62818118406-1469409159@g.us",
                   message: message_whatapps,
-                })
+                }),{ retain: false }
               );
 
               bot = 0;

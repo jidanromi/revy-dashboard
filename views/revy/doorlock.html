@@ -14,28 +14,35 @@
     <link href="css/timeline.css" rel="stylesheet" />
     <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/doorlock.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/doorlock.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
 
-    <style type="text/css">
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
 
+<body>
+  
+<header>
     <div class="navbar-nav navbar-inverse navbar-fixed-top">
         <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
+            <div class="row">
+                <div class="col-sm-2">
+                    <div style="margin:10px">
+                        <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
+                    </div>
+                </div>
+                <div class="col-sm-8">
                 <ul class="nav navbar-nav">
                     <div class="dropdown">
                         <button onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
@@ -77,8 +84,13 @@
 
                 </ul>
             </div>
+            <div class="col-sm-2">
+                <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
+            </div>
         </div>
     </div>
+</div>
+</header>
 
     <div class="container">
 
@@ -87,7 +99,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL03" data-toggle="modal" class="half-unit" id="half-unit-ASDL03">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL03"></span>
                             <bold id="percentage-ASDL03"></bold><span id="line-ASDL03">Loading...</span></p>
@@ -100,24 +112,9 @@
             </div>
 
             <div class="col-sm-3 col-lg-3">
-                <div href="#myModal-ASDL15" data-toggle="modal" class="half-unit" id="half-unit-ASDL15">
-                    <dtitle id="ot"></dtitle>
-                    <hr>
-                    <div class="cont">
-                        <p><span id="img-ASDL15"></span>
-                            <bold id="percentage-ASDL15"></bold><span id="line-ASDL15">Loading...</span></p>
-                        <div class="text">
-                            <p class="overtime" id="shift-ASDL15"></p>
-                        </div>
-                        <marquee><span class="message" id="status-ASDL15"></span></marquee>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL05" data-toggle="modal" class="half-unit" id="half-unit-ASDL05">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL05"></span>
                             <bold id="percentage-ASDL05"></bold><span id="line-ASDL05">Loading...</span></p>
@@ -132,7 +129,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL06" data-toggle="modal" class="half-unit" id="half-unit-ASDL06">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL06"></span>
                             <bold id="percentage-ASDL06"></bold><span id="line-ASDL06">Loading...</span></p>
@@ -144,14 +141,10 @@
                 </div>
             </div>
 
-        </div>
-
-        <div class="row">
-
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL07" data-toggle="modal" class="half-unit" id="half-unit-ASDL07">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL07"></span>
                             <bold id="percentage-ASDL07"></bold><span id="line-ASDL07">Loading...</span></p>
@@ -163,10 +156,14 @@
                 </div>
             </div>
 
+        </div>
+
+        <div class="row">
+
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL08" data-toggle="modal" class="half-unit" id="half-unit-ASDL08">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL08"></span>
                             <bold id="percentage-ASDL08"></bold><span id="line-ASDL08">Loading...</span></p>
@@ -181,7 +178,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL09" data-toggle="modal" class="half-unit" id="half-unit-ASDL09">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL09"></span>
                             <bold id="percentage-ASDL09"></bold><span id="line-ASDL09">Loading...</span></p>
@@ -196,7 +193,7 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL10" data-toggle="modal" class="half-unit" id="half-unit-ASDL10">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL10"></span>
                             <bold id="percentage-ASDL10"></bold><span id="line-ASDL10">Loading...</span></p>
@@ -208,14 +205,10 @@
                 </div>
             </div>
 
-        </div>
-
-        <div class="row">
-
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASDL12" data-toggle="modal" class="half-unit" id="half-unit-ASDL12">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASDL12"></span>
                             <bold id="percentage-ASDL12"></bold><span id="line-ASDL12">Loading...</span></p>
@@ -223,6 +216,25 @@
                             <p class="overtime" id="shift-ASDL12"></p>
                         </div>
                         <marquee><span class="message" id="status-ASDL12"></span></marquee>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm-3 col-lg-3">
+                <div href="#myModal-ASDL15" data-toggle="modal" class="half-unit" id="half-unit-ASDL15">
+                    <dtitle id="ot"></dtitle>
+                    <!--<hr>-->
+                    <div class="cont">
+                        <p><span id="img-ASDL15"></span>
+                            <bold id="percentage-ASDL15"></bold><span id="line-ASDL15">Loading...</span></p>
+                        <div class="text">
+                            <p class="overtime" id="shift-ASDL15"></p>
+                        </div>
+                        <marquee><span class="message" id="status-ASDL15"></span></marquee>
                     </div>
                 </div>
             </div>
@@ -2816,3 +2828,7 @@
 </body>
 
 </html>
+
+<script>
+    startTime();
+</script>

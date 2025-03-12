@@ -8,92 +8,103 @@
     <meta name="description" content="">
     <meta name="author" content="loop3r">
 
+    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+
     <link href="css/bootstrap.css" rel="stylesheet">
     <link href="css/main.css" rel="stylesheet">
     <link href="css/font-style.css" rel="stylesheet">
     <link href="css/timeline.css" rel="stylesheet" />
-    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
 
-    <script type="text/javascript" src="js/jquery-latest.js"></script>
-    <script type="text/javascript" src="js/bootstrap.js"></script>
-    <script type="text/javascript" src="js/video_streamer.js"></script>
-    <script type="text/javascript" src="js/mqttws31.min.js"></script>
-    <script type="text/javascript" src="line/imani.js"></script>
-    <script type="text/javascript" src="js/raphael-min.js"></script>
-    <script type="text/javascript" src="js/justgage.min.js"></script>
-
-    <style type="text/css">
+    <script src="js/jquery-latest.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/video_streamer.js"></script>
+    <script src="js/mqttws31.min.js"></script>
+    <script src="line/imani.js"></script>
+    <script src="js/raphael-min.js"></script>
+    <script src="js/justgage.min.js"></script>
+    <script src="js/timer.js"></script>
+    
+    <style>
         body {
-            padding-top: 70px;
+            padding-top: 80px;
         }
     </style>
 
 </head>
 
 <body>
-
-    <div class="navbar-nav navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="#" ><img src="img/aisin-loggo.svg" width="65%"/></a>
-              </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                    <div class="dropdown">
-                        <button style="background:#1d1d1d;color:whitesmoke;" onclick="unitPartDropDown()" class="dropbtn">Unit Part</button>
-                        <div id="unitpart_dd" class="dropdown-content">
-                            <li><a href="/cluthcover"><i class="icon-th icon-white"></i>Cluth Cover</a></li>
-                            <li><a href="/cluthdisk"><i class="icon-th icon-white"></i>Cluth Disk</a></li>
-                            <li style="background:whitesmoke;color:#2d2d2d;"><a href="/"><i class="icon-th icon-white"></i>Imani & Hybrid</a></li>
+    <header>
+        <div class="navbar-nav navbar-inverse navbar-fixed-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div style="margin:10px">
+                            <img src="img/aisin-loggo.svg" width="65%" alt="logo-aisin" />
                         </div>
                     </div>
-                    <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
-                    <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
-                    <div class="dropdown">
-                        <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
-                        <div id="doorframe_dd" class="dropdown-content">
-                            <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
-                            <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
-                            <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a></li>
-                            <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a></li>
-                            <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
-                        </div>
+                    <div class="col-sm-8">
+                        <ul class="nav navbar-nav">
+                            <div class="dropdown">
+                                <button style="background:#1d1d1d;color:whitesmoke;" onclick="unitPartDropDown()"
+                                    class="dropbtn">Unit Part</button>
+                                <div id="unitpart_dd" class="dropdown-content">
+                                    <li><a href="/cluthcover"><i class="icon-th icon-white"></i>Cluth Cover</a></li>
+                                    <li><a href="/cluthdisk"><i class="icon-th icon-white"></i>Cluth Disk</a></li>
+                                    <li style="background:whitesmoke;color:#2d2d2d;"><a href="/"><i
+                                                class="icon-th icon-white"></i>Imani & Hybrid</a></li>
+                                </div>
+                            </div>
+                            <li><a href="/bodyparts"><i class="icon-folder-open icon-white"></i> Body Parts</a></li>
+                            <li><a href="/doorlock"><i class="icon-th icon-white"></i> Door Lock</a></li>
+                            <div class="dropdown">
+                                <button onclick="myFunction_doorframe()" class="dropbtn">Door Frame</button>
+                                <div id="doorframe_dd" class="dropdown-content">
+                                    <li><a href="/doorframe"><i class="icon-th icon-white"></i>Assembly</a></li>
+                                    <li><a href="/welding_doorframe"><i class="icon-th icon-white"></i>Welding</a></li>
+                                    <li><a href="/subassy_doorframe"><i class="icon-th icon-white"></i>Subassy Doorframe</a> </li>
+                                    <li><a href="/bending_doorframe"><i class="icon-th icon-white"></i>Bending Doorframe</a> </li>
+                                    <li><a href="/rollforming"><i class="icon-th icon-white"></i>Rollforming</a></li>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
+                                <div id="Injection_dd" class="dropdown-content">
+                                    <li><a href="/injection70"><i class="icon-th icon-white"></i>70T</a></li>
+                                    <li><a href="/injection280"><i class="icon-th icon-white"></i> 280T</a></li>
+                                    <li><a href="/injection"><i class="icon-th icon-white"></i>650T</a></li>
+                                </div>
+                            </div>
+                            <div class="dropdown">
+                                <button onclick="myFunction()" class="dropbtn">Stamping</button>
+                                <div id="Stamping_dd" class="dropdown-content">
+                                    <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i>C-Type</a></li>
+                                    <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i>K-Type</a></li>
+                                    <li><a href="/stamping_manual"><i class="icon-th icon-white"></i>Manual</a></li>
+                                </div>
+                            </div>
+                            <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
+                        </ul>
                     </div>
-                    <div class="dropdown">
-                        <button onclick="myFunction_injection()" class="dropbtn">Injection</button>
-                        <div id="Injection_dd" class="dropdown-content">
-                            <li><a href="/injection70"><i class="icon-th icon-white"></i>70T</a></li>
-                            <li><a href="/injection280"><i class="icon-th icon-white"></i> 280T</a></li>
-                            <li><a href="/injection"><i class="icon-th icon-white"></i>650T</a></li>
-                        </div>
+                    <div class="col-sm-2">
+                        <h2 class="timer" style="color:white; font-weight: 600;">00:00:00</h2>
                     </div>
-                    <div class="dropdown">
-                        <button onclick="myFunction()" class="dropbtn">Stamping</button>
-                        <div id="Stamping_dd" class="dropdown-content">
-                            <li><a href="/stamping_ctype"><i class="icon-th icon-white"></i>C-Type</a></li>
-                            <li><a href="/stamping_ktype"><i class="icon-th icon-white"></i>K-Type</a></li>
-                            <li><a href="/stamping_manual"><i class="icon-th icon-white"></i>Manual</a></li>
-                        </div>
-                    </div>
-                    <li><a href="/manufacture"><i class="icon-th icon-white"></i> Manufacture</a></li>
-
-                </ul>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
 
     <div class="container">
-
 
         <div class="row">
 
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASIM01" data-toggle="modal" class="half-unit" id="half-unit-ASIM01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASIM01"></span>
-                            <bold id="percentage-ASIM01"></bold><span id="line-ASIM01">Loading...</span></p>
+                            <bold id="percentage-ASIM01"></bold><span id="line-ASIM01">Loading...</span>
+                        </p>
                         <div class="text">
                             <p class="overtime" id="shift-ASIM01"></p>
                         </div>
@@ -105,10 +116,11 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASIM02" data-toggle="modal" class="half-unit" id="half-unit-ASIM02">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASIM02"></span>
-                            <bold id="percentage-ASIM02"></bold><span id="line-ASIM02">Loading...</span></p>
+                            <bold id="percentage-ASIM02"></bold><span id="line-ASIM02">Loading...</span>
+                        </p>
                         <div class="text">
                             <p class="overtime" id="shift-ASIM02"></p>
                         </div>
@@ -120,10 +132,11 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASIM03" data-toggle="modal" class="half-unit" id="half-unit-ASIM03">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASIM03"></span>
-                            <bold id="percentage-ASIM03"></bold><span id="line-ASIM03">Loading...</span></p>
+                            <bold id="percentage-ASIM03"></bold><span id="line-ASIM03">Loading...</span>
+                        </p>
                         <div class="text">
                             <p class="overtime" id="shift-ASIM03"></p>
                         </div>
@@ -135,10 +148,11 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASIM04" data-toggle="modal" class="half-unit" id="half-unit-ASIM04">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASIM04"></span>
-                            <bold id="percentage-ASIM04"></bold><span id="line-ASIM04">Loading...</span></p>
+                            <bold id="percentage-ASIM04"></bold><span id="line-ASIM04">Loading...</span>
+                        </p>
                         <div class="text">
                             <p class="overtime" id="shift-ASIM04"></p>
                         </div>
@@ -154,10 +168,11 @@
             <div class="col-sm-3 col-lg-3">
                 <div href="#myModal-ASHV01" data-toggle="modal" class="half-unit" id="half-unit-ASHV01">
                     <dtitle id="ot"></dtitle>
-                    <hr>
+                    <!--<hr>-->
                     <div class="cont">
                         <p><span id="img-ASHV01"></span>
-                            <bold id="percentage-ASHV01"></bold><span id="line-ASHV01">Loading...</span></p>
+                            <bold id="percentage-ASHV01"></bold><span id="line-ASHV01">Loading...</span>
+                        </p>
                         <div class="text">
                             <p class="overtime" id="shift-ASHV01"></p>
                         </div>
@@ -166,11 +181,29 @@
                 </div>
             </div>
 
+            <div class="col-sm-3 col-lg-3">
+                <div href="#myModal-ASCH01" data-toggle="modal" class="half-unit" id="half-unit-ASCH01">
+                    <dtitle id="ot"></dtitle>
+                    <!--<hr>-->
+                    <div class="cont">
+                        <p>
+                            <span id="img-ASCH01"></span>
+                            <bold id="percentage-ASCH01"></bold><span id="line-ASCH01">Loading...</span>
+                        </p>
+                        <div class="text">
+                            <p class="overtime" id="shift-ASCH01"></p>
+                        </div>
+                        <marquee><span class="message" id="status-ASCH01"></span></marquee>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <div class="popup">
 
-            <div class="modal fade" id="myModal-ASHV01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal fade" id="myModal-ASHV01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -185,49 +218,63 @@
                                     <table class="table display" width="100%">
                                         <tbody>
                                             <tr style="background: #4B4B4B;color:#fff;">
-                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
                                             </tr>
                                             <tr>
                                                 <td style='border-top:0px solid #000;padding:0px;' colspan="12">
                                                     <img alt="video not founded" id='live-video-ASHV01' width='100%'>
                                                 </td>
                                             </tr>
-                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASHV01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-ASHV01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASHV01"></a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -252,10 +299,12 @@
                                             </td>
                                         </tr>
                                     </table>
-            
+
                                     <div class="time-line" id="timeline-ASHV01"></div>
-            
-                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
                                                 <td width=50%>Target per Shift</td>
@@ -275,12 +324,16 @@
                                             </tr>
                                         </tbody>
                                     </table>
-            
-                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
-                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2"><label id="plan-tt-ASHV01"></label></td>
@@ -296,102 +349,137 @@
                                             </tr>
                                         </tbody>
                                     </table>
-            
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
-                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
                                             </tr>
                                             <tr>
                                                 <td>Plant Operating Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="plant-operating-time-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASHV01"></label></td>
                                             </tr>
-            
+
                                             <tr>
                                                 <td>Planned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-downtime-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Planned Production Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-production-time-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Unplanned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="unplanned-downtime-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Production Runtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="production-runtime-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASHV01"></label></td>
                                             </tr>
                                         </tbody>
                                     </table>
-            
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
                                             </tr>
                                             <tr>
                                                 <td>Dandori</td>
-                                                <td style="text-align:center;"><label id="frekuensi-dandori-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-dandori-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Henkaten</td>
-                                                <td style="text-align:center;"><label id="frekuensi-henkaten-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-henkaten-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Breakdown</td>
-                                                <td style="text-align:center;"><label id="frekuensi-breakdown-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-breakdown-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Mat. Shortage</td>
-                                                <td style="text-align:center;"><label id="frekuensi-shortage-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-shortage-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Quality</td>
-                                                <td style="text-align:center;"><label id="frekuensi-quality-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-quality-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Others</td>
-                                                <td style="text-align:center;"><label id="frekuensi-others-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-others-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASHV01"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
                                                 <td>Bridging</td>
-                                                <td style="text-align:center;"><label id="frekuensi-bridging-ASHV01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-bridging-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASHV01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASHV01"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
-                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
                                                     <label id="frekuensi-total-ASHV01"></label>
                                                     <label id="minutes-total-ASHV01"></label>
                                                 </td>
                                             </tr>
                                         </tbody>
                                     </table>
-            
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
                                             </tr>
                                             <tr>
                                                 <td>P/N - B/N</td>
-                                                <td><label id="part-no-ASHV01"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-ASHV01"></label></td>
+                                                <td><label id="part-no-ASHV01"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASHV01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Part Name</td>
@@ -411,7 +499,7 @@
                                             </tr>
                                         </tbody>
                                     </table>
-            
+
                                 </div>
                                 <!--/PRODUCTION DETAIL-->
                                 <!--COMMENT-->
@@ -446,15 +534,18 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a target="_blank" id="btn-report-perf-ASHV01" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-report-perf-ASHV01" class="btn btn-success">Report
+                                Performance</a>
                             <a target="_blank" id="btn-comment-ASHV01" class="btn btn-primary">Add Comment</a>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="myModal-ASIM01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal fade" id="myModal-ASIM01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -469,49 +560,63 @@
                                     <table class="table display" width="100%">
                                         <tbody>
                                             <tr style="background: #4B4B4B;color:#fff;">
-                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
                                             </tr>
                                             <tr>
                                                 <td style='border-top:0px solid #000;padding:0px;' colspan="12">
                                                     <img alt="video not founded" id='live-video-ASIM01' width=100%>
                                                 </td>
                                             </tr>
-                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASIM01"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-ASIM01"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASIM01"></a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -539,7 +644,9 @@
 
                                     <div class="time-line" id="timeline-ASIM01"></div>
 
-                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
                                                 <td width=50%>Target per Shift</td>
@@ -560,11 +667,15 @@
                                         </tbody>
                                     </table>
 
-                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
-                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2"><label id="plan-tt-ASIM01"></label></td>
@@ -581,86 +692,117 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
-                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
                                             </tr>
                                             <tr>
                                                 <td>Plant Operating Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="plant-operating-time-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASIM01"></label></td>
                                             </tr>
 
                                             <tr>
                                                 <td>Planned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-downtime-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Planned Production Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-production-time-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Unplanned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="unplanned-downtime-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Production Runtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="production-runtime-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASIM01"></label></td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
                                             </tr>
                                             <tr>
                                                 <td>Dandori</td>
-                                                <td style="text-align:center;"><label id="frekuensi-dandori-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-dandori-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Henkaten</td>
-                                                <td style="text-align:center;"><label id="frekuensi-henkaten-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-henkaten-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Breakdown</td>
-                                                <td style="text-align:center;"><label id="frekuensi-breakdown-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-breakdown-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Mat. Shortage</td>
-                                                <td style="text-align:center;"><label id="frekuensi-shortage-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-shortage-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Quality</td>
-                                                <td style="text-align:center;"><label id="frekuensi-quality-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-quality-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Others</td>
-                                                <td style="text-align:center;"><label id="frekuensi-others-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-others-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASIM01"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
                                                 <td>Bridging</td>
-                                                <td style="text-align:center;"><label id="frekuensi-bridging-ASIM01"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-bridging-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASIM01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASIM01"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
-                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
                                                     <label id="frekuensi-total-ASIM01"></label>
                                                     <label id="minutes-total-ASIM01"></label>
                                                 </td>
@@ -668,14 +810,18 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
                                             </tr>
                                             <tr>
                                                 <td>P/N - B/N</td>
-                                                <td><label id="part-no-ASIM01"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-ASIM01"></label></td>
+                                                <td><label id="part-no-ASIM01"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASIM01"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Part Name</td>
@@ -730,15 +876,18 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a target="_blank" id="btn-report-perf-ASIM01" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-report-perf-ASIM01" class="btn btn-success">Report
+                                Performance</a>
                             <a target="_blank" id="btn-comment-ASIM01" class="btn btn-primary">Add Comment</a>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="myModal-ASIM02" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal fade" id="myModal-ASIM02" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -753,49 +902,63 @@
                                     <table class="table display" width="100%">
                                         <tbody>
                                             <tr style="background: #4B4B4B;color:#fff;">
-                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
                                             </tr>
                                             <tr>
                                                 <td style='border-top:0px solid #000;padding:0px;' colspan="12">
                                                     <img alt="video not founded" id='live-video-ASIM02' width=100%>
                                                 </td>
                                             </tr>
-                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASIM02"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-ASIM02"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASIM02"></a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -823,7 +986,9 @@
 
                                     <div class="time-line" id="timeline-ASIM02"></div>
 
-                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
                                                 <td width=50%>Target per Shift</td>
@@ -844,11 +1009,15 @@
                                         </tbody>
                                     </table>
 
-                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
-                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2"><label id="plan-tt-ASIM02"></label></td>
@@ -865,86 +1034,117 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
-                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
                                             </tr>
                                             <tr>
                                                 <td>Plant Operating Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="plant-operating-time-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASIM02"></label></td>
                                             </tr>
 
                                             <tr>
                                                 <td>Planned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-downtime-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Planned Production Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-production-time-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Unplanned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="unplanned-downtime-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Production Runtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="production-runtime-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASIM02"></label></td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
                                             </tr>
                                             <tr>
                                                 <td>Dandori</td>
-                                                <td style="text-align:center;"><label id="frekuensi-dandori-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-dandori-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Henkaten</td>
-                                                <td style="text-align:center;"><label id="frekuensi-henkaten-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-henkaten-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Breakdown</td>
-                                                <td style="text-align:center;"><label id="frekuensi-breakdown-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-breakdown-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Mat. Shortage</td>
-                                                <td style="text-align:center;"><label id="frekuensi-shortage-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-shortage-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Quality</td>
-                                                <td style="text-align:center;"><label id="frekuensi-quality-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-quality-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Others</td>
-                                                <td style="text-align:center;"><label id="frekuensi-others-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-others-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASIM02"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
                                                 <td>Bridging</td>
-                                                <td style="text-align:center;"><label id="frekuensi-bridging-ASIM02"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-bridging-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASIM02"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASIM02"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
-                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
                                                     <label id="frekuensi-total-ASIM02"></label>
                                                     <label id="minutes-total-ASIM02"></label>
                                                 </td>
@@ -952,14 +1152,18 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
                                             </tr>
                                             <tr>
                                                 <td>P/N - B/N</td>
-                                                <td><label id="part-no-ASIM02"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-ASIM02"></label></td>
+                                                <td><label id="part-no-ASIM02"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASIM02"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Part Name</td>
@@ -1014,15 +1218,18 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a target="_blank" id="btn-report-perf-ASIM02" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-report-perf-ASIM02" class="btn btn-success">Report
+                                Performance</a>
                             <a target="_blank" id="btn-comment-ASIM02" class="btn btn-primary">Add Comment</a>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="myModal-ASIM03" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal fade" id="myModal-ASIM03" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -1037,49 +1244,63 @@
                                     <table class="table display" width="100%">
                                         <tbody>
                                             <tr style="background: #4B4B4B;color:#fff;">
-                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
                                             </tr>
                                             <tr>
                                                 <td style='border-top:0px solid #000;padding:0px;' colspan="12">
                                                     <img alt="video not founded" id='live-video-ASIM03' width=100%>
                                                 </td>
                                             </tr>
-                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASIM03"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-ASIM03"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASIM03"></a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -1107,7 +1328,9 @@
 
                                     <div class="time-line" id="timeline-ASIM03"></div>
 
-                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
                                                 <td width=50%>Target per Shift</td>
@@ -1128,11 +1351,15 @@
                                         </tbody>
                                     </table>
 
-                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
-                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2"><label id="plan-tt-ASIM03"></label></td>
@@ -1149,86 +1376,117 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
-                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
                                             </tr>
                                             <tr>
                                                 <td>Plant Operating Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="plant-operating-time-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASIM03"></label></td>
                                             </tr>
 
                                             <tr>
                                                 <td>Planned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-downtime-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Planned Production Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-production-time-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Unplanned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="unplanned-downtime-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Production Runtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="production-runtime-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASIM03"></label></td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
                                             </tr>
                                             <tr>
                                                 <td>Dandori</td>
-                                                <td style="text-align:center;"><label id="frekuensi-dandori-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-dandori-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Henkaten</td>
-                                                <td style="text-align:center;"><label id="frekuensi-henkaten-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-henkaten-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Breakdown</td>
-                                                <td style="text-align:center;"><label id="frekuensi-breakdown-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-breakdown-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Mat. Shortage</td>
-                                                <td style="text-align:center;"><label id="frekuensi-shortage-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-shortage-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Quality</td>
-                                                <td style="text-align:center;"><label id="frekuensi-quality-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-quality-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Others</td>
-                                                <td style="text-align:center;"><label id="frekuensi-others-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-others-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASIM03"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
                                                 <td>Bridging</td>
-                                                <td style="text-align:center;"><label id="frekuensi-bridging-ASIM03"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-bridging-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASIM03"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASIM03"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
-                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
                                                     <label id="frekuensi-total-ASIM03"></label>
                                                     <label id="minutes-total-ASIM03"></label>
                                                 </td>
@@ -1236,14 +1494,18 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
                                             </tr>
                                             <tr>
                                                 <td>P/N - B/N</td>
-                                                <td><label id="part-no-ASIM03"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-ASIM03"></label></td>
+                                                <td><label id="part-no-ASIM03"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASIM03"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Part Name</td>
@@ -1298,15 +1560,18 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a target="_blank" id="btn-report-perf-ASIM03" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-report-perf-ASIM03" class="btn btn-success">Report
+                                Performance</a>
                             <a target="_blank" id="btn-comment-ASIM03" class="btn btn-primary">Add Comment</a>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="modal fade" id="myModal-ASIM04" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal fade" id="myModal-ASIM04" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -1321,49 +1586,63 @@
                                     <table class="table display" width="100%">
                                         <tbody>
                                             <tr style="background: #4B4B4B;color:#fff;">
-                                                <th style='border-top:0px solid #000;' colspan="12"><img src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
                                             </tr>
                                             <tr>
                                                 <td style='border-top:0px solid #000;padding:0px;' colspan="12">
                                                     <img alt="video not founded" id='live-video-ASIM04' width=100%>
                                                 </td>
                                             </tr>
-                                            <tr style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam1-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam2-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam3-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam4-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam5-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam6-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam7-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam8-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam9-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam10-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam11-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASIM04"></a>
                                                 </td>
                                                 <td style="width:40px;border-top:0px solid #000;">
-                                                    <a href="#myModal-video" onclick='get_video(this);' data-toggle="modal" class="jam12-ASIM04"></a>
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASIM04"></a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -1391,7 +1670,9 @@
 
                                     <div class="time-line" id="timeline-ASIM04"></div>
 
-                                    <table style='text-align:center;' class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
                                                 <td width=50%>Target per Shift</td>
@@ -1412,11 +1693,15 @@
                                         </tbody>
                                     </table>
 
-                                    <table style='text-align:center;' class="table table-striped table-bordered table-condensed display" cellspacing="0" width="100%">
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Cust. Requirement</td>
-                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">Target Production</td>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
                                             </tr>
                                             <tr>
                                                 <td colspan="2"><label id="plan-tt-ASIM04"></label></td>
@@ -1433,86 +1718,117 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">Production Timeline</td>
-                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">&nbsp;&nbsp;</td>
-                                                <td width=33% style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>Duration</td>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
                                             </tr>
                                             <tr>
                                                 <td>Plant Operating Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="plant-operating-time-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASIM04"></label></td>
                                             </tr>
 
                                             <tr>
                                                 <td>Planned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-downtime-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Planned Production Time</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="planned-production-time-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Unplanned Downtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="unplanned-downtime-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Production Runtime</td>
                                                 <td style="text-align:center;">&nbsp;&nbsp;</td>
-                                                <td style="text-align:center;"><label id="production-runtime-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASIM04"></label></td>
                                             </tr>
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Frequency</th>
-                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">Duration</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
                                             </tr>
                                             <tr>
                                                 <td>Dandori</td>
-                                                <td style="text-align:center;"><label id="frekuensi-dandori-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-dandori-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Henkaten</td>
-                                                <td style="text-align:center;"><label id="frekuensi-henkaten-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-henkaten-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Breakdown</td>
-                                                <td style="text-align:center;"><label id="frekuensi-breakdown-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-breakdown-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Mat. Shortage</td>
-                                                <td style="text-align:center;"><label id="frekuensi-shortage-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-shortage-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Quality</td>
-                                                <td style="text-align:center;"><label id="frekuensi-quality-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-quality-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Others</td>
-                                                <td style="text-align:center;"><label id="frekuensi-others-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-others-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASIM04"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
                                                 <td>Bridging</td>
-                                                <td style="text-align:center;"><label id="frekuensi-bridging-ASIM04"></label></td>
-                                                <td style="text-align:center;"><label id="minutes-bridging-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASIM04"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASIM04"></label></td>
                                             </tr>
                                             <tr style='display:none;'>
-                                                <td colspan="4" style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">Total Unplanned Downtime
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
                                                     <label id="frekuensi-total-ASIM04"></label>
                                                     <label id="minutes-total-ASIM04"></label>
                                                 </td>
@@ -1520,14 +1836,18 @@
                                         </tbody>
                                     </table>
 
-                                    <table class="table table-striped table-condensed display" cellspacing="0" width="100%">
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
                                         <tbody>
                                             <tr>
-                                                <td colspan="2" style="background: #4B4B4B;color:#fff;font-weight: 600;">Production Detail</td>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
                                             </tr>
                                             <tr>
                                                 <td>P/N - B/N</td>
-                                                <td><label id="part-no-ASIM04"></label>&nbsp;&nbsp;&nbsp;<label id="back-no-ASIM04"></label></td>
+                                                <td><label id="part-no-ASIM04"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASIM04"></label></td>
                                             </tr>
                                             <tr>
                                                 <td>Part Name</td>
@@ -1582,9 +1902,353 @@
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <a target="_blank" id="btn-report-perf-ASIM04" class="btn btn-success">Report Performance</a>
+                            <a target="_blank" id="btn-report-perf-ASIM04" class="btn btn-success">Report
+                                Performance</a>
                             <a target="_blank" id="btn-comment-ASIM04" class="btn btn-primary">Add Comment</a>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" style='margin-left:30%;margin-right:20px;'>Close</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="myModal-ASCH01" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="modal-title-ASCH01"></h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group" id="modal-content-ASCH01">
+                                <input type='hidden' id='flg-panel-ASCH01' value=0>
+                                <!--VIDEO-->
+                                <div class="col-sm-12" style="width:100%;margin-top:10px;">
+                                    <table class="table display" width="100%">
+                                        <tbody>
+                                            <tr style="background: #4B4B4B;color:#fff;">
+                                                <th style='border-top:0px solid #000;' colspan="12"><img
+                                                        src='img/play.png' width="20"> Live Streaming & Playback </th>
+                                            </tr>
+                                            <tr>
+                                                <td style='border-top:0px solid #000;padding:0px;' colspan="12">
+                                                    <img alt="video not founded" id='live-video-ASCH01' width=100%>
+                                                </td>
+                                            </tr>
+                                            <tr
+                                                style="background: #4B4B4B;color:#fff;text-align:center;font-weight:600">
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam1-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam2-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam3-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam4-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam5-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam6-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam7-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam8-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam9-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam10-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam11-ASCH01"></a>
+                                                </td>
+                                                <td style="width:40px;border-top:0px solid #000;">
+                                                    <a href="#myModal-video" onclick='get_video(this);'
+                                                        data-toggle="modal" class="jam12-ASCH01"></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <!--VIDEO-->
+                                <!--PRODUCTION DETAIL-->
+                                <div class="col-sm-12" style="width:100%;margin-top:-10px;">
+                                    <table style='text-align:center;margin-bottom:10px;' width="100%;">
+                                        <tr>
+                                            <td>
+                                                <div id="oee_ASCH01" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="availability_ASCH01" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="performance_ASCH01" class='gauge'></div>
+                                            </td>
+                                            <td>
+                                                <div id="quality_ASCH01" class='gauge'></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <div class="time-line" id="timeline-ASCH01"></div>
+
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50%>Target per Shift</td>
+                                                <td><label id="target-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Target Runtime</td>
+                                                <td><label id="target-runtime-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total OK</td>
+                                                <td><label id="total-ok-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total NG</td>
+                                                <td><label id="total-ng-ASCH01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table style='text-align:center;'
+                                        class="table table-striped table-bordered table-condensed display"
+                                        cellspacing="0" width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=50% style="background: #4B4B4B;color:#fff;font-weight:600"
+                                                    colspan="2">Cust. Requirement</td>
+                                                <td style="background: #4B4B4B;color:#fff;font-weight:600" colspan="2">
+                                                    Target Production</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="plan-tt-ASCH01"></label></td>
+                                                <td colspan="2"><label id="plan-ct-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Takt Time</td>
+                                                <td colspan="2">Cycle Time</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2"><label id="tt-ASCH01"></label></td>
+                                                <td colspan="2"><label id="ct-ASCH01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td width=33% style="font-weight:600;background: #4B4B4B;color:#fff;">
+                                                    Production Timeline</td>
+                                                <td width=33%
+                                                    style="font-weight:600;background: #4B4B4B;color:#fff;text-align:center;">
+                                                    &nbsp;&nbsp;</td>
+                                                <td width=33%
+                                                    style='font-weight:600;background: #4B4B4B;color:#fff;text-align:center;'>
+                                                    Duration</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Plant Operating Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label
+                                                        id="plant-operating-time-ASCH01"></label></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>Planned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-downtime-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Planned Production Time</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label
+                                                        id="planned-production-time-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Unplanned Downtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label
+                                                        id="unplanned-downtime-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Production Runtime</td>
+                                                <td style="text-align:center;">&nbsp;&nbsp;</td>
+                                                <td style="text-align:center;"><label
+                                                        id="production-runtime-ASCH01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;">Unplanned Downtime
+                                                </th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Frequency</th>
+                                                <th width=33% style="background: #4B4B4B;color:#fff;text-align:center;">
+                                                    Duration</th>
+                                            </tr>
+                                            <tr>
+                                                <td>Dandori</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-dandori-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-dandori-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Henkaten</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-henkaten-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-henkaten-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Breakdown</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-breakdown-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-breakdown-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mat. Shortage</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-shortage-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-shortage-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Quality</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-quality-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-quality-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Others</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-others-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-others-ASCH01"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td>Bridging</td>
+                                                <td style="text-align:center;"><label
+                                                        id="frekuensi-bridging-ASCH01"></label></td>
+                                                <td style="text-align:center;"><label
+                                                        id="minutes-bridging-ASCH01"></label></td>
+                                            </tr>
+                                            <tr style='display:none;'>
+                                                <td colspan="4"
+                                                    style="background: #4B4B4B;color:#fff;text-align: center;font-weight: 600;">
+                                                    Total Unplanned Downtime
+                                                    <label id="frekuensi-total-ASCH01"></label>
+                                                    <label id="minutes-total-ASCH01"></label>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <table class="table table-striped table-condensed display" cellspacing="0"
+                                        width="100%">
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="2"
+                                                    style="background: #4B4B4B;color:#fff;font-weight: 600;">Production
+                                                    Detail</td>
+                                            </tr>
+                                            <tr>
+                                                <td>P/N - B/N</td>
+                                                <td><label id="part-no-ASCH01"></label>&nbsp;&nbsp;&nbsp;<label
+                                                        id="back-no-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Part Name</td>
+                                                <td><label id="part-name-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Man Power</td>
+                                                <td><label id="mp-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Lastman</td>
+                                                <td><label id="lastman-ASCH01"></label></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Total Dandori</td>
+                                                <td><label id="dandori-ASCH01"></label></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                                <!--/PRODUCTION DETAIL-->
+                                <!--COMMENT-->
+                                <div class="col-sm-12" style="width:100%;font-size:10pt;">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-md-13">
+                                                <div class="portlet portlet-default">
+                                                    <div class="portlet-heading" style="background:#4B4B4B;">
+                                                        <div class="portlet-title">
+                                                            <h6 class='title-comment'>Issues & Corrective Action </h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-collapse" style='padding-top:20px;'>
+                                                        <div class="portlet-body">
+                                                            <div id="comment-ASCH01" style="font-size:9pt;">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-lg-12" style='text-align:center;'>
+                                                            <span class="text-muted small" id="date-ASCH01"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--COMMENT-->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <a target="_blank" id="btn-report-perf-ASCH01" class="btn btn-success">Report
+                                Performance</a>
+                            <a target="_blank" id="btn-comment-ASCH01" class="btn btn-primary">Add Comment</a>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"
+                                style='margin-left:30%;margin-right:20px;'>Close</button>
                         </div>
                     </div>
                 </div>
@@ -1593,7 +2257,8 @@
         </div>
 
         <div class="popup">
-            <div class="modal fade" id="myModal-video" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style='z-index: 2040;'>
+            <div class="modal fade" id="myModal-video" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+                aria-hidden="true" style='z-index: 2040;'>
                 <div class="modal-dialog-cctv">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -1601,10 +2266,13 @@
                             <h4 class="modal-title" id="modal-title-vid"></h4>
                         </div>
                         <div class="modal-body">
-                            <video id="video-player" preload="none" width=100% controls="controls" controlsList="nodownload" autoplay>
-                                    <source id="video-source" type="video/mp4" >
-                                </video>
-                            <span style='font-weight:600;' id="modal-caption-vid"></span>&bull;<span style='font-weight:200;font-style:italic;color:#6d6d6d;' id="modal-caption-vid-detail"></span>
+                            <video id="video-player" preload="none" width=100% controls="controls"
+                                controlsList="nodownload" autoplay>
+                                <source id="video-source" type="video/mp4">
+                            </video>
+                            <span style='font-weight:600;' id="modal-caption-vid"></span>&bull;<span
+                                style='font-weight:200;font-style:italic;color:#6d6d6d;'
+                                id="modal-caption-vid-detail"></span>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
@@ -1625,3 +2293,7 @@
 </body>
 
 </html>
+
+<script>
+    startTime();
+</script>
