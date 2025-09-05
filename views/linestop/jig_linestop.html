@@ -1,109 +1,466 @@
 <!DOCTYPE html>
 <html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MANTRA Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PLASIM INDONESIA" />
+    <meta name="author" content="AISID" />
+    <link rel="shortcut icon" type="image/png" href="img/icon-lemmon.png" />
 
-<head>
-  <meta charset="utf-8" />
-  <title>Mantra Dashboard</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="lemmon" />
-  <meta name="author" content="loop3r" />
-  <link rel="shortcut icon" type="image/png" href="img/icon-lemmon.png" />
+    <link href="css/bootstrap.css" rel="stylesheet" />
+    <link href="css/dashboard.css" rel="stylesheet" />
 
-  <link href="css/bootstrap.css" rel="stylesheet" />
-  <link href="css/dashboard.css" rel="stylesheet" />
+    <!-- SweetAlert2 untuk notifikasi -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <!-- Font Awesome untuk ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Animate.css untuk animasi -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
 
-  <script src="js/jquery.min.js"></script>
-  <script src="/socket.io/socket.io.js"></script>
-  <script>
-    var socket = io.connect();
-    socket.on("LINESTOP/DETAIL_DATA", function (breakdowns) {
+    <script src="js/jquery.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-      var tr = ''
-      breakdowns.forEach(breakdown => {
-        if (breakdown.problem_desc.toLowerCase() == 'jig') {
-
-          tr += "<tr style='font-weight:600;'>";
-
-          if (breakdown.problem_duration_second >= 7200) {
-            color = "background:#A72185;color:#ffffff;";
-          } else {
-            if (breakdown.flg_status == 3) {
-              color = "background:#2F318B;color:#ffffff;";
-            } else if (breakdown.flg_status == 2) {
-              color = "background:#ec3838;color:#ffffff;";
-            } else {
-              color = "background:#FFF842;color:#403E10;";
-            }
-          }
-          tr +=
-            "<td style='" + color + "'>" + breakdown.work_center + "</td>";
-          tr += "<td>" + breakdown.problem_start + "</td>";
-          tr += "<td>" + breakdown.problem_desc + "</td>";
-          tr += "<td>" + breakdown.problem_duration + "</td>";
-          tr += "<td>" + breakdown.follower + "</td>";
-          tr += "</tr>";
+    <style>
+      /* Animasi sirine */
+      @keyframes siren-yellow {
+        0%,
+        100% {
+          box-shadow: 0 0 10px 5px rgba(244, 182, 23, 0.7);
         }
-      });
+        50% {
+          box-shadow: 0 0 20px 10px rgba(244, 182, 23, 0.9);
+        }
+      }
 
-      $("#data-linestop").html(tr);
+      @keyframes siren-blue {
+        0%,
+        100% {
+          box-shadow: 0 0 10px 5px rgba(3, 107, 196, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 20px 10px rgba(3, 107, 196, 0.9);
+        }
+      }
 
-    });
-  </script>
-</head>
+      @keyframes siren-red {
+        0%,
+        100% {
+          box-shadow: 0 0 10px 5px rgba(239, 72, 79, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 20px 10px rgba(239, 72, 79, 0.9);
+        }
+      }
 
-<body>
-  <header>
-    <div class="navbar-fixed-top">
-      <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <div style="flex: 1; text-align: left;">
-            <img src="img/aisin-loggo.svg" alt="logo-aisin" />
-          </div>
-          <div style="flex: 1; text-align: center;">
-            <h1>MANTRA</h1>
-          </div>
-          <div style="flex: 1; text-align: right;">
-            <h2 id="date"></h2>
+      @keyframes siren-purple {
+        0%,
+        100% {
+          box-shadow: 0 0 10px 5px rgba(178, 8, 235, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 20px 10px rgba(178, 8, 235, 0.9);
+        }
+      }
+
+      .siren-yellow {
+        animation: siren-yellow 1s infinite;
+      }
+
+      .siren-blue {
+        animation: siren-blue 1s infinite;
+      }
+
+      .siren-red {
+        animation: siren-red 1s infinite;
+      }
+
+      .siren-purple {
+        animation: siren-purple 1s infinite;
+      }
+
+      /* Gaya untuk konten notifikasi */
+      .swal2-title {
+        font-size: 1.5em !important;
+      }
+
+      .swal2-html-container {
+        font-size: 1.2em !important;
+      }
+
+      .siren-icon {
+        font-size: 3em;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Konten HTML yang sama seperti sebelumnya -->
+    <header>
+      <div class="navbar-fixed-top">
+        <div class="container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div style="flex: 1; text-align: left">
+              <img src="img/aisin-loggo.svg" alt="logo-aisin" />
+              <span style="font-weight: bold; margin-left: 10px"></span>
+            </div>
+            <div style="flex: 1; text-align: center">
+              <h1>MANTRA</h1>
+            </div>
+            <div style="flex: 1; text-align: right">
+              <h2 id="date"></h2>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <div style="padding-top: 70px"></div>
+    <div style="padding-top: 70px"></div>
 
-  <table cellspacing="0" cellpadding="0" class="container-table">
-    <thead>
-      <tr>
-        <th class="grey">LINE</th>
-        <th class="grey">STARTED AT</th>
-        <th class="grey">LS</th>
-        <th class="grey">DURATION</th>
-        <th class="grey">FOLLOWUP BY</th>
-      </tr>
-    </thead>
-    <tbody id="data-linestop"></tbody>
-  </table>
-</body>
-<footer>
-  <div class="footer-flex">
-    <div style="background: #f4b617; color: #403E10; padding: 5px 0 5px 0">
-      <span>Stand By</span>
-    </div>
-    <div style="background: #036bc4; padding: 5px 0 5px 0">
-      <span>On Repair</span>
-    </div>
-    <div style="background: #ef484f; padding: 5px 0 5px 0">
-      <span>Need Followup</span>
-    </div>
-    <div style="background: #c106fa; padding: 5px 0 5px 0">
-      <span>> 2 Hours</span>
-    </div>
-  </div>
-</footer>
+    <table cellspacing="0" cellpadding="0" class="container-table">
+      <thead>
+        <tr>
+          <th class="grey">LINE</th>
+          <th class="grey">STARTED AT</th>
+          <th class="grey">LS</th>
+          <th class="grey">DURATION</th>
+          <th class="grey">FOLLOWUP BY</th>
+        </tr>
+      </thead>
+      <tbody id="data-linestop"></tbody>
+    </table>
 
+    <footer>
+      <div class="footer-flex">
+        <div style="background: #f4b617; color: #403e10; padding: 5px 0 5px 0">
+          <span>Stand By</span>
+        </div>
+        <div style="background: #036bc4; padding: 5px 0 5px 0">
+          <span>On Repair</span>
+        </div>
+        <div style="background: #ef484f; padding: 5px 0 5px 0">
+          <span>Need Followup</span>
+        </div>
+        <div style="background: #b208eb; padding: 5px 0 5px 0">
+          <span>> 2 Hours</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Data dummy
+      // const dummyData = [
+      //   {
+      //     work_center: "ASC001",
+      //     problem_start: "2025-03-25 10:00:00",
+      //     problem_desc: "Jig",
+      //     problem_duration: "",
+      //     problem_duration_second: 1800,
+      //     flg_status: 1, // Stand By
+      //     follower: ""
+      //   },
+      //   {
+      //     work_center: "ASC002",
+      //     problem_start: "2025-03-25 11:00:00",
+      //     problem_desc: "Jig",
+      //     problem_duration: "45 mins",
+      //     problem_duration_second: 2700,
+      //     flg_status: 3, // On Repair
+      //     follower: "Teknisi A"
+      //   },
+      //   {
+      //     work_center: "ASC003",
+      //     problem_start: "2025-03-25 12:00:00",
+      //     problem_desc: "Jig",
+      //     problem_duration: "",
+      //     problem_duration_second: 900,
+      //     flg_status: 2, // Need Followup
+      //     follower: ""
+      //   },
+      //   {
+      //     work_center: "ASC004",
+      //     problem_start: "2025-03-25 13:10:22",
+      //     problem_desc: "Jig",
+      //     problem_duration: "",
+      //     problem_duration_second: 1200,
+      //     flg_status: 2, // Need Followup
+      //     follower: ""
+      //   },
+      //   {
+      //     work_center: "ASC005",
+      //     problem_start: "2025-03-25 11:40:22",
+      //     problem_desc: "Jig",
+      //     problem_duration: "130 mins",
+      //     problem_duration_second: 7200,
+      //     flg_status: 3, // On Repair (> 2 jam)
+      //     follower: "Teknisi B"
+      //   },
+      // ];
+
+      let dummyData = [];
+
+      // Variabel untuk menyimpan data problem jig sebelumnya
+      let previousJigProblems = [];
+      let firstLoad = true;
+
+      // Fungsi untuk mendapatkan waktu saat ini dalam format "YYYY-MM-DD HH:mm:ss"
+      function getCurrentTimestamp() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+        const seconds = String(now.getSeconds()).padStart(2, "0");
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+      }
+
+      // Fungsi untuk menampilkan notifikasi problem jig dengan efek sirine
+      function showJigProblemNotification(problem) {
+        let statusText = "";
+        let iconClass = "";
+        let iconHtml = "";
+        let sirenClass = "";
+
+        switch (problem.flg_status) {
+          case 1: // Stand By
+            statusText = "Stand By";
+            iconClass = "text-warning";
+            iconHtml = '<i class="fas fa-exclamation-triangle"></i>';
+            sirenClass = "siren-yellow";
+            break;
+          case 2: // Need Followup
+            statusText = "Need Followup";
+            iconClass = "text-danger";
+            iconHtml = '<i class="fas fa-exclamation-circle"></i>';
+            sirenClass = "siren-red";
+            break;
+          case 3: // On Repair
+            statusText = "On Repair";
+            iconClass = "text-primary";
+            iconHtml = '<i class="fas fa-tools"></i>';
+            sirenClass = "siren-blue";
+            break;
+        }
+
+        // Jika durasi lebih dari 2 jam (7200 detik)
+        if (problem.problem_duration_second >= 7200) {
+          statusText = "Critical (> 2 Hours)";
+          iconClass = "text-purple";
+          iconHtml = '<i class="fas fa-skull-crossbones"></i>';
+          sirenClass = "siren-purple";
+        }
+
+        Swal.fire({
+          title: `<div class="${iconClass} siren-icon">${iconHtml}</div>Problem Jig Terdeteksi!`,
+          html: `<div class="animate__animated animate__pulse ${sirenClass}" style="padding: 20px; border-radius: 10px;">
+                 <b>Line:</b> ${problem.work_center}<br>
+                 <b>Status:</b> <strong>${statusText}</strong><br>
+                 <b>Mulai:</b> ${problem.problem_start}<br>
+                 <b>Durasi:</b> ${problem.problem_duration || "Sedang berjalan"}
+               </div>`,
+          icon: "info",
+          confirmButtonText: "OK",
+          background: "#1e1e1e",
+          color: "#ffffff",
+          allowOutsideClick: false,
+          timer: 10000,
+          timerProgressBar: true,
+          customClass: {
+            popup: "animate__animated animate__bounceIn",
+          },
+        });
+      }
+
+      // Fungsi untuk memeriksa problem jig baru
+      function checkNewJigProblems(currentProblems) {
+        const currentJigProblems = currentProblems.filter(
+          (p) => p.problem_desc.toLowerCase() === "jig"
+        );
+
+        // Pada load pertama, tampilkan semua problem jig yang ada
+        if (firstLoad) {
+          currentJigProblems.forEach((problem) => {
+            showJigProblemNotification(problem);
+          });
+          firstLoad = false;
+        } else {
+          // Cari problem jig yang baru muncul
+          const newProblems = currentJigProblems.filter(
+            (currentProblem) =>
+              !previousJigProblems.some(
+                (prevProblem) =>
+                  prevProblem.work_center === currentProblem.work_center &&
+                  prevProblem.problem_start === currentProblem.problem_start
+              )
+          );
+
+          // Tampilkan notifikasi untuk setiap problem baru
+          newProblems.forEach((problem) => {
+            showJigProblemNotification(problem);
+          });
+        }
+
+        // Simpan problem jig saat ini untuk pembandingan berikutnya
+        previousJigProblems = currentJigProblems;
+      }
+
+      // Fungsi untuk menampilkan data
+      function displayData() {
+        let tr = "";
+        console.log("Data:", dummyData);
+
+        dummyData.forEach((breakdown) => {
+          if (!breakdown.problem_start) {
+            breakdown.problem_start = getCurrentTimestamp();
+          }
+
+          if (breakdown.problem_desc.toLowerCase() === "jig") {
+            tr += "<tr style='font-weight:600;'>";
+
+            let color =
+              breakdown.problem_duration_second >= 7200
+                ? "background:#b208eb;color:#ffffff;"
+                : breakdown.flg_status === 3
+                ? "background:#036bc4;color:#ffffff;"
+                : breakdown.flg_status === 2
+                ? "background:#ef484f;color:#ffffff;"
+                : "background:#f4b617;color:#403E10;";
+
+            tr += `<td style='${color}'>${breakdown.work_center}</td>`;
+            tr += `<td>${breakdown.problem_start}</td>`;
+            tr += `<td>${breakdown.problem_desc}</td>`;
+            tr += `<td>${breakdown.problem_duration}</td>`;
+            tr += `<td>${breakdown.follower}</td>`;
+            tr += "</tr>";
+          }
+        });
+
+        document.getElementById("data-linestop").innerHTML = tr;
+
+        // Periksa apakah ada problem jig baru
+        checkNewJigProblems(dummyData);
+      }
+
+      // Fungsi untuk menampilkan waktu
+      function startTime() {
+        var today = new Date();
+        var h = today.getHours();
+        var m = today.getMinutes();
+        var s = today.getSeconds();
+        if (h < 10) h = "0" + h;
+        if (m < 10) m = "0" + m;
+        if (s < 10) s = "0" + s;
+        $("#date").html(h + ":" + m + ":" + s);
+        var t = setTimeout(startTime, 500);
+      }
+
+      // Panggil fungsi untuk menampilkan data
+      window.onload = function () {
+        startTime();
+        displayData();
+
+        // Daftar work_center yang diperbolehkan
+        const allowedWorkCenters = [
+          "ASCC01",
+          "ASCC02",
+          "ASCC03",
+          "ASCC04",
+          "ASCC05",
+          "ASHV01",
+          "ASIM01",
+          "ASIM02",
+          "ASIM03",
+          "ASIM04",
+        ];
+
+        // Daftar nama follower yang bisa dipilih
+        const followers = ["Rizqon", "Badar"];
+
+        // Daftar status yang diperbolehkan
+        const allowedStatuses = [1, 2, 3]; // Stand By = 1, Need Followup = 2, On Repair = 3
+
+        // Untuk simulasi, kita akan menambahkan data baru setiap 15 detik
+        setInterval(function () {
+          // Pilih work_center secara acak dari daftar yang diperbolehkan
+          const randomWorkCenter =
+            allowedWorkCenters[
+              Math.floor(Math.random() * allowedWorkCenters.length)
+            ];
+
+          // Pilih follower secara acak dari daftar followers
+          const randomFollower =
+            followers[Math.floor(Math.random() * followers.length)];
+
+          // Pilih status secara acak dari daftar status yang diperbolehkan
+          const randomStatus =
+            allowedStatuses[Math.floor(Math.random() * allowedStatuses.length)];
+
+          let problem_duration = "";
+          let problem_duration_second = Math.floor(Math.random() * 10000);
+          let follower = "";
+
+          // Tentukan durasi dan follower berdasarkan status
+          if (randomStatus === 1) {
+            // Stand By: Tidak ada durasi, karena status Stand By tidak memiliki durasi
+            problem_duration = "";
+            follower = "";
+          } else if (randomStatus === 2) {
+            // Need Followup: Tidak ada durasi dan follower
+            problem_duration = "";
+            follower = "";
+          } else if (randomStatus === 3) {
+            // On Repair: Durasi akan lebih dari 120 menit jika statusnya On Repair
+            let durationInMinutes = Math.floor(Math.random() * 180); // Durasi acak antara 0 dan 180 menit
+            if (durationInMinutes < 120) {
+              durationInMinutes = 120; // Batasi durasi On Repair minimal 120 menit
+            }
+            problem_duration = durationInMinutes + " mins";
+            follower = randomFollower; // On Repair memiliki follower
+          }
+
+          const newProblem = {
+            work_center: randomWorkCenter,
+            problem_start: getCurrentTimestamp(),
+            problem_desc: "Jig",
+            problem_duration: problem_duration,
+            problem_duration_second: problem_duration_second,
+            flg_status: randomStatus, // Pilih status secara acak
+            follower: follower, // Nama follower yang diambil secara acak
+          };
+
+          // Tambahkan data baru ke dummyData
+          dummyData.push(newProblem);
+
+          // Tampilkan data terbaru
+          displayData();
+        }, 20000); // Menambahkan data setiap 20 detik
+
+        // Menghapus data paling atas setiap 60 detik
+        setInterval(function () {
+          if (dummyData.length > 0) {
+            dummyData.shift(); // Menghapus data pertama (paling atas)
+          }
+          displayData(); // Menampilkan data setelah penghapusan
+        }, 15000); // Setiap 15 detik
+      };
+    </script>
+  </body>
 </html>
-
-<script>
-  startTime();
-</script>

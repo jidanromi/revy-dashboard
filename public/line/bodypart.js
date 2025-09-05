@@ -34,7 +34,7 @@ var gauge_qua_ASRH01;
 var gauge_oee_ASRH01;
 
 const mqtt_server = "mqtt.aisin-indonesia.co.id";
-const mqtt_port = 8081;
+const mqtt_port = 3000;
 
 const link_report =
   "https://ais.aisin-indonesia.co.id/v1/index.php/pes_new/report_prod_date_c/search_prod_entry/";
